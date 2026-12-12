@@ -565,6 +565,63 @@ th.ef-th { padding:8px 8px 8px 12px; }
 .ina-btn { border:1px solid #fecaca; background:#fff; color:#b91c1c; border-radius:7px; padding:4px 10px; font-size:11.5px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap; }
 .ina-btn:hover { background:#fef2f2; border-color:#dc2626; }
 .ina-adv { font-size:9.5px; font-weight:800; color:#7c2d12; background:#ffedd5; border-radius:10px; padding:1px 6px; margin-left:6px; vertical-align:1px; }
+/* ── Projeção do DRE ── */
+.proj-status { font-size:11.5px; color:#78716c; background:#f5f5f4; border-radius:999px; padding:5px 11px; white-space:nowrap; }
+.proj-status.sv { color:#92400e; background:#fef3c7; }
+.proj-status.ok { color:#166534; background:#dcfce7; }
+.proj-status.err { color:#991b1b; background:#fee2e2; }
+.btn-pdf.proj-btn-xl, .btn-pdf.btn-xl { background:#15803d; }
+.btn-pdf.proj-btn-xl:hover, .btn-pdf.btn-xl:hover { background:#166534; }
+.proj-tool { border:1px solid #e7e5e4; background:#fff; color:#44403c; border-radius:8px; padding:7px 12px; font-size:12px; font-weight:600; cursor:pointer; font-family:inherit; white-space:nowrap; }
+.proj-tool:hover { border-color:#ea580c; color:#9a3412; background:#fff7ed; }
+.proj-tool-del:hover { border-color:#dc2626; color:#b91c1c; background:#fef2f2; }
+.proj-preencher { margin-top:12px; padding:12px 14px; border:1px solid #fed7aa; background:#fffbf5; border-radius:10px; }
+.proj-preencher-tit { font-size:12px; font-weight:700; color:#9a3412; margin-bottom:8px; }
+.proj-preencher-row { display:flex; flex-wrap:wrap; align-items:flex-end; gap:14px; }
+.proj-pct-in { display:inline-flex; align-items:center; gap:4px; font-size:12px; color:#57534e; }
+.proj-pct-in input { width:70px; text-align:right; padding:6px 8px; border:1px solid #e7e5e4; border-radius:7px; font-family:'DM Mono',monospace; font-size:12px; }
+.proj-card { padding:0; overflow:hidden; margin-bottom:18px; }
+.proj-ajuda { display:flex; flex-wrap:wrap; gap:6px 22px; padding:12px 16px; font-size:11.5px; color:#78716c; border-bottom:1px solid #f1f0ee; background:#fafaf9; }
+.proj-ajuda b { color:#44403c; }
+.proj-scroll { overflow:auto; max-height:72vh; }
+.proj-nota { font-size:11px; color:#a8a29e; padding:10px 16px 12px; border-top:1px solid #f1f0ee; }
+.proj-table { font-family:'Inter',system-ui,sans-serif; border-collapse:separate; border-spacing:0; }
+.proj-table th { position:sticky; top:0; z-index:3; padding:6px 8px; font-size:10px; letter-spacing:.5px; }
+.proj-table thead tr:nth-child(2) th { top:29px; }
+.proj-table th.proj-mes { text-align:center; background:#1c1917; color:#f5f5f4; border-left:1px solid #44403c; border-bottom:none; }
+.proj-table th.proj-mes.tem-real i { display:inline-block; width:6px; height:6px; border-radius:50%; background:#4ade80; margin-left:6px; vertical-align:1px; }
+.proj-table th.proj-tot-h { background:#9a3412; }
+.proj-table th.proj-sub { background:#f5f5f4; color:#57534e; font-size:9.5px; text-align:right; border-bottom:2px solid #e7e5e4; }
+.proj-table th.proj-sub.p { color:#9a3412; border-left:1px solid #e7e5e4; }
+.proj-table th.proj-sub.r { color:#166534; }
+.proj-table th.proj-sub.proj-tot { background:#fff7ed; }
+.proj-table th.proj-conta, .proj-table td.proj-conta { position:sticky; left:0; z-index:2; background:#fff; min-width:240px; max-width:300px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; box-shadow:1px 0 0 #e7e5e4; }
+.proj-table thead th.proj-conta { z-index:4; background:#1c1917; color:#f5f5f4; text-align:left; vertical-align:bottom; }
+.proj-table td { font-family:'Inter',system-ui,sans-serif; font-variant-numeric:tabular-nums; font-size:12px; padding:3px 8px; border-bottom:1px solid #f5f4f2; }
+.proj-table td.proj-in-td { padding:2px 3px; border-left:1px solid #f1f0ee; }
+.proj-table .proj-in { width:100%; min-width:96px; text-align:right; font-family:'Inter',system-ui,sans-serif; font-variant-numeric:tabular-nums; font-size:12px; padding:4px 7px; border:1px solid transparent; border-radius:5px; background:#fffbeb; color:#1c1917; }
+.proj-table .proj-in::placeholder { color:#d6d3d1; }
+.proj-table .proj-in:hover { border-color:#fde68a; }
+.proj-table .proj-in:focus { outline:none; border-color:#f59e0b; background:#fff; box-shadow:0 0 0 3px #fef3c7; }
+.proj-table td.proj-real { color:#166534; }
+.proj-table td.proj-pct { font-size:11px; font-weight:700; color:#a8a29e; min-width:62px; }
+.proj-table td.proj-pct.fav { color:#15803d; }
+.proj-table td.proj-pct.desf { color:#b91c1c; }
+.proj-table td.proj-dif.fav .dfc-val-pos, .proj-table td.proj-dif.fav .dfc-val-neg { color:#15803d; }
+.proj-table td.proj-dif.desf .dfc-val-pos, .proj-table td.proj-dif.desf .dfc-val-neg { color:#b91c1c; }
+.proj-table tr.proj-grp td { font-weight:700; background:#fafaf9; }
+.proj-table tr.proj-grp td.proj-conta { background:#fafaf9; color:#1c1917; padding-left:12px; }
+.proj-table tr.proj-dir td.proj-conta { color:#1c1917; font-weight:600; padding-left:12px; }
+.proj-table tr.proj-cat td.proj-conta { padding-left:30px; color:#57534e; font-size:12px; }
+.proj-table tr.dre-row-subtotal td, .proj-table tr.dre-row-subtotal td.proj-conta { background:#fff7ed; }
+.proj-table tr.dre-row-subtotal td.proj-conta { color:#ea580c; text-transform:uppercase; font-size:11.5px; letter-spacing:.3px; }
+.proj-table tr.dre-row-final td, .proj-table tr.dre-row-final td.proj-conta { background:#1c1917; color:#fff; font-size:12.5px; }
+.proj-table tr.dre-row-final td .dfc-val-pos { color:#86efac; }
+.proj-table tr.dre-row-final td .dfc-val-neg { color:#fca5a5; }
+.proj-table tr.dre-row-final td.proj-pct.fav { color:#86efac; }
+.proj-table tr.dre-row-final td.proj-pct.desf { color:#fca5a5; }
+.proj-table tr.dre-row-percent td.proj-conta { padding-left:30px; }
+.proj-hint { font-size:10px; color:#a8a29e; font-weight:500; text-transform:none; letter-spacing:0; }
 /* ── Inadimplência anual (Jan–Dez) ── */
 .inaa-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
 @media (max-width:1100px) { .inaa-grid { grid-template-columns:1fr; } }
@@ -678,6 +735,53 @@ th.ef-th { padding:8px 8px 8px 12px; }
   width:7px; height:7px; border-radius:50%; background:#16a34a;
   margin-left:auto; flex-shrink:0; box-shadow:0 0 0 3px rgba(22,163,74,.18);
 }
+/* ══ MENU LATERAL — seções lógicas, ícones, busca ══ */
+.sidebar { background:#fcfbfa; }
+.nav { padding:10px 10px 14px; scrollbar-width:thin; scrollbar-color:#e7e5e4 transparent; }
+.nav::-webkit-scrollbar { width:6px; } .nav::-webkit-scrollbar-thumb { background:#e7e5e4; border-radius:3px; }
+.nav-busca { position:sticky; top:-10px; z-index:2; display:flex; align-items:center; gap:7px; margin:-10px -10px 8px; padding:10px 12px 8px; background:#fcfbfa; }
+.nav-busca svg { position:absolute; left:21px; width:14px; height:14px; color:#a8a29e; pointer-events:none; }
+.nav-busca input { flex:1; min-width:0; padding:7px 44px 7px 30px; font-size:12px; border:1px solid #e7e5e4; border-radius:8px; background:#fff; color:#1c1917; font-family:inherit; }
+.nav-busca input:focus { outline:none; border-color:#fdba74; box-shadow:0 0 0 3px #ffedd5; }
+.nav-busca input::-webkit-search-cancel-button { display:none; }
+.nav-busca kbd { position:absolute; right:20px; font-family:inherit; font-size:9.5px; font-weight:600; color:#a8a29e; background:#f5f5f4; border:1px solid #e7e5e4; border-radius:4px; padding:1px 4px; pointer-events:none; }
+.nav-vazio { display:none; font-size:12px; color:#a8a29e; text-align:center; padding:14px 6px; }
+.nav.buscando .nav-vazio.on { display:block; }
+.nav-item, .nav-sub-item { position:relative; }
+.nav-item .nav-txt, .nav-sub-item .nav-txt { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.nav-item { padding:8px 10px; font-size:13px; font-weight:600; color:#44403c; }
+.nav-item svg { width:17px; height:17px; color:#78716c; }
+.nav-item.active svg { color:#ea580c; }
+#nav-dashboard { margin-bottom:6px; }
+.nav-item.active::before, .nav-sub-item.active::before { content:""; position:absolute; left:0; top:7px; bottom:7px; width:3px; border-radius:3px; background:var(--gc, #ea580c); }
+/* cabeçalho de seção */
+.nav-group-header { margin-top:10px; padding:7px 8px; font-size:10.5px; letter-spacing:.9px; color:#57534e; gap:8px; justify-content:flex-start; border-top:1px solid #f1efed; border-radius:0 0 8px 8px; padding-top:11px; }
+.nav-group-header:hover { background:#f5f4f2; }
+.nav-group-header .ngh-txt { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ngh-ico { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:6px; background:color-mix(in srgb, var(--gc) 13%, #fff); color:var(--gc); flex-shrink:0; }
+.ngh-ico svg { width:12.5px; height:12.5px; stroke-width:2.4; }
+.nav-group-arrow { display:inline-flex; color:#a8a29e; }
+.nav-group-arrow svg { width:13px; height:13px; }
+.nav-group-items { overflow:hidden; transition:max-height .22s ease; }
+.nav-sub-item { padding:7px 10px 7px 14px; font-size:12.5px; color:#57534e; gap:10px; }
+.nav-sub-item svg { width:15px; height:15px; color:#a8a29e; transition:color .15s; }
+.nav-sub-item:hover svg { color:var(--gc, #57534e); }
+.nav-sub-item.active { background:color-mix(in srgb, var(--gc, #ea580c) 10%, #fff); color:color-mix(in srgb, var(--gc, #ea580c) 82%, #000); font-weight:600; }
+.nav-sub-item.active svg { color:var(--gc, #ea580c); }
+.nav-sub-item.nav-destaque svg, .nav-sub-item.nav-advogado svg { color:inherit; }
+/* rótulo da administração */
+.nav-label { display:flex; align-items:center; gap:8px; margin-top:10px; padding:11px 8px 5px; border-top:1px solid #f1efed; font-size:10.5px; letter-spacing:.9px; color:#57534e; font-weight:700; }
+.nav-admin { font-weight:500; font-size:12.5px; padding-left:14px; }
+.nav-admin svg { width:15px; height:15px; }
+/* busca ativa: abre tudo e esconde o que não bate */
+.nav.buscando .nav-group-items { max-height:none !important; }
+.nav.buscando .nav-group-items.collapsed { max-height:none !important; }
+.nav.buscando .nav-fora { display:none !important; }
+.nav.buscando .nav-group-header.nav-fora { display:none !important; }
+.nav-tag { font-size:9px; font-weight:700; letter-spacing:.4px; color:#9a3412; background:#ffedd5; border-radius:4px; padding:1px 5px; flex-shrink:0; }
+.nav-sub-item.nav-acao .nav-txt { color:#9a3412; font-weight:600; }
+.nav-sub-item mark, .nav-item mark { background:#fed7aa; color:inherit; border-radius:2px; padding:0 1px; }
+/* menu recolhido em modo "oculto": mantém tudo igual */
 /* badge receber */
 .badge-receber { background:#dcfce7; color:#166534; }
 .badge-apagar  { background:#fee2e2; color:#991b1b; }
@@ -1488,172 +1592,154 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
       </select>
     </div>
 
-    <nav class="nav">
-      <!-- Dashboard -->
-      <div class="nav-item active" onclick="showPage('dashboard')" id="nav-dashboard" style="margin-bottom:8px;">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-        Dashboard
+    <nav class="nav" id="nav-principal">
+      <div class="nav-busca">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="nav-busca" placeholder="Buscar tela…" autocomplete="off" oninput="navFiltrar(this.value)" onkeydown="navBuscaTecla(event)" aria-label="Buscar tela no menu" />
+        <kbd>Ctrl K</kbd>
       </div>
-      <div class="nav-item" onclick="showPage('dre-demonstrativo')" id="nav-dre-demonstrativo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        Demonstrativo (DRE)
-      </div>
-      <div class="nav-item" onclick="showPage('fluxo-futuro')" id="nav-fluxo-futuro">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
-        Fluxo de Caixa Futuro
-      </div>
-      <div class="nav-item" onclick="showPage('fluxo-diario')" id="nav-fluxo-diario">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        Fluxo de Caixa Diário
-      </div>
-      <div class="nav-item" onclick="showPage('dfc-demonstrativo')" id="nav-dfc-demonstrativo" style="margin-bottom:8px;">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        Demonstrativo (DFC)
+      <div class="nav-vazio" id="nav-vazio">Nenhuma tela encontrada</div>
+
+      <div class="nav-item active" onclick="showPage('dashboard')" id="nav-dashboard" data-busca="dashboard inicio painel visao geral indicadores" title="Dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span class="nav-txt">Dashboard</span>
       </div>
 
-      <!-- GRUPO: Contas a Pagar -->
-      <div class="nav-group-header open" onclick="toggleNavGroup('grp-pagar',this)">
-        <span>📦 Contas a Pagar</span>
-        <span class="nav-group-arrow">▶</span>
+      <div class="nav-group-header open" onclick="toggleNavGroup('grp-rel',this)" style="--gc:#2563eb">
+        <span class="ngh-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="5" rx=".5"/><rect x="12" y="8" width="3" height="9" rx=".5"/><rect x="17" y="5" width="3" height="12" rx=".5"/></svg></span><span class="ngh-txt">Relatórios</span><span class="nav-group-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
       </div>
-      <div class="nav-group-items" id="grp-pagar" style="max-height:400px">
-        <div class="nav-sub-item" onclick="showPage('bancos')" id="nav-bancos">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-          Bancos / Caixas
+      <div class="nav-group-items" id="grp-rel" style="--gc:#2563eb">
+        <div class="nav-sub-item" onclick="showPage('dre-demonstrativo')" id="nav-dre-demonstrativo" data-busca="dre · demonstrativo resultado lucro demonstracao exercicio" title="DRE · Demonstrativo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 17v-3M12 17v-6M16 17v-9"/></svg><span class="nav-txt">DRE · Demonstrativo</span>
         </div>
-        <div class="nav-sub-item" onclick="showPage('transferencias')" id="nav-transferencias">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-          Transferência entre Contas
+        <div class="nav-sub-item" onclick="showPage('dre-projecao')" id="nav-dre-projecao" data-busca="projeção do dre orcamento orcado realizado meta budget 2027" title="Projeção do DRE">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg><span class="nav-txt">Projeção do DRE</span>
         </div>
-        <div class="nav-sub-item" onclick="showPage('fornecedores')" id="nav-fornecedores">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          Despesas/Fornecedores
+        <div class="nav-sub-item" onclick="showPage('dre-evolucao')" id="nav-dre-evolucao" data-busca="evolução por grupo grafico mensal grupos" title="Evolução por grupo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg><span class="nav-txt">Evolução por grupo</span>
         </div>
-        <div class="nav-sub-item" onclick="showPage('produtos')" id="nav-produtos">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-          Itens (Compra)
+        <div class="nav-sub-item" onclick="showPage('dre-analise-cat')" id="nav-dre-analise-cat" data-busca="análise por categoria categorias" title="Análise por categoria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.6A9 9 0 0 1 20.4 9H15z"/></svg><span class="nav-txt">Análise por categoria</span>
         </div>
-        <div class="nav-sub-item" onclick="showPage('lancamentos')" id="nav-lancamentos">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
-          Lançamentos a Pagar
-        </div>
-        <div class="nav-sub-item" onclick="showPage('apagar')" id="nav-apagar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          Contas a Pagar
-        </div>
-        <div class="nav-sub-item" onclick="showPage('pagas')" id="nav-pagas">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          Contas Pagas
-        </div>
-        <div class="nav-sub-item" onclick="showPage('custos-fixos')" id="nav-custos-fixos">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-          Custos Fixos
+        <div class="nav-sub-item nav-acao nav-oculto" onclick="abrirApresentacaoPptx()" id="nav-apresentacao" style="display:none" data-busca="apresentacao pptx powerpoint diretoria slides relatorio" title="Gerar apresentação em PowerPoint para a diretoria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><polyline points="7 12 10 9 13 11 17 7"/></svg><span class="nav-txt">Apresentação</span><span class="nav-tag">PPTX</span>
         </div>
       </div>
 
-      <!-- GRUPO: Contas a Receber -->
-      <div class="nav-group-header open" onclick="toggleNavGroup('grp-receber',this)" style="margin-top:4px;">
-        <span>💰 Contas a Receber</span>
-        <span class="nav-group-arrow">▶</span>
+      <div class="nav-group-header open" onclick="toggleNavGroup('grp-caixa',this)" style="--gc:#0891b2">
+        <span class="ngh-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.1 0 2.9 6 1.4 6 4.3 0 1.2-1.3 2.1-3 2.1-1.5 0-2.7-.6-3.1-1.6M12 6.5v1.5M12 16v1.5"/></svg></span><span class="ngh-txt">Fluxo de caixa</span><span class="nav-group-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
       </div>
-      <div class="nav-group-items" id="grp-receber" style="max-height:400px">
-        <div class="nav-sub-item" onclick="showPage('clientes')" id="nav-clientes">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          Clientes
+      <div class="nav-group-items" id="grp-caixa" style="--gc:#0891b2">
+        <div class="nav-sub-item" onclick="showPage('dfc-demonstrativo')" id="nav-dfc-demonstrativo" data-busca="fluxo de caixa (dfc) demonstrativo regime de caixa realizado" title="Fluxo de caixa (DFC)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4M3 8l4-4 4 4"/><path d="M17 4v16M13 16l4 4 4-4"/></svg><span class="nav-txt">Fluxo de caixa (DFC)</span>
         </div>
-        <div class="nav-sub-item" onclick="showPage('prodvenda')" id="nav-prodvenda">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          Produtos de Venda
+        <div class="nav-sub-item" onclick="showPage('fluxo-futuro')" id="nav-fluxo-futuro" data-busca="fluxo futuro projetado previsto vencimentos saldo" title="Fluxo futuro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M12 12.5v3.5l2.5 1.5"/></svg><span class="nav-txt">Fluxo futuro</span>
         </div>
-        <div class="nav-sub-item" onclick="showPage('lancreceber')" id="nav-lancreceber">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
-          Lançamentos a Receber
+        <div class="nav-sub-item" onclick="showPage('fluxo-diario')" id="nav-fluxo-diario" data-busca="fluxo diário dia a dia" title="Fluxo diário">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h2M11 13h2M15 13h2M7 17h2M11 17h2"/></svg><span class="nav-txt">Fluxo diário</span>
         </div>
-        <div class="nav-sub-item" onclick="showPage('areceber')" id="nav-areceber">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          Contas a Receber
+        <div class="nav-sub-item" onclick="showPage('bancos')" id="nav-bancos" data-busca="bancos e caixas contas saldo extrato" title="Bancos e caixas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16M12 3l9 5H3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg><span class="nav-txt">Bancos e caixas</span>
         </div>
-        <div class="nav-sub-item" onclick="showPage('inadimplencia')" id="nav-inadimplencia">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          Inadimplência
-        </div>
-        <div class="nav-sub-item" onclick="showPage('inadimplencia-anual')" id="nav-inadimplencia-anual">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><polyline points="7 17 10 14 13 16 17 12"/></svg>
-          Inadimplência anual
-        </div>
-        <div class="nav-sub-item nav-destaque" onclick="showPage('cobranca')" id="nav-cobranca">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5a2 2 0 0 1 2-2h3.28a1 1 0 0 1 .95.68l1.5 4.5a1 1 0 0 1-.5 1.2l-2.26 1.1a12 12 0 0 0 5.55 5.55l1.1-2.26a1 1 0 0 1 1.2-.5l4.5 1.5a1 1 0 0 1 .68.95V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5z"/></svg>
-          Cobrança
-          <span class="nav-destaque-pino"></span>
-        </div>
-        <div class="nav-sub-item nav-advogado" onclick="showPage('cobranca-advogado')" id="nav-cobranca-advogado">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0z"/><path d="M19 7l-3 7a3.5 3.5 0 0 0 6 0z"/><path d="M8 21h8"/></svg>
-          Cobrança Advogado
-          <span class="nav-advogado-pino"></span>
-        </div>
-        <div class="nav-sub-item" onclick="showPage('recebido')" id="nav-recebido">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          Contas Recebidas
-        </div>
-        <div class="nav-sub-item" onclick="showPage('pedidoscancelados')" id="nav-pedidoscancelados">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-          Pedidos Cancelados
-        </div>
-        <div class="nav-sub-item" onclick="showPage('reposicao')" id="nav-reposicao">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-          Reposição
+        <div class="nav-sub-item" onclick="showPage('transferencias')" id="nav-transferencias" data-busca="transferências entre contas" title="Transferências">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg><span class="nav-txt">Transferências</span>
         </div>
       </div>
 
-      <!-- GRUPO: DFC -->
-      <div class="nav-group-header open" onclick="toggleNavGroup('grp-dfc',this)" style="margin-top:4px;">
-        <span>📊 DFC</span>
-        <span class="nav-group-arrow">▶</span>
+      <div class="nav-group-header open" onclick="toggleNavGroup('grp-pagar',this)" style="--gc:#dc2626">
+        <span class="ngh-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span><span class="ngh-txt">Contas a pagar</span><span class="nav-group-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
       </div>
-      <div class="nav-group-items" id="grp-dfc" style="max-height:400px">
-        <div class="nav-sub-item" onclick="showPage('dfc-categorias')" id="nav-dfc-categorias">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-          Categorias
+      <div class="nav-group-items" id="grp-pagar" style="--gc:#dc2626">
+        <div class="nav-sub-item" onclick="showPage('lancamentos')" id="nav-lancamentos" data-busca="lançamentos a pagar compras despesas novo lancamento" title="Lançamentos a pagar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15h6"/></svg><span class="nav-txt">Lançamentos a pagar</span>
         </div>
-        <div class="nav-sub-item nav-oculto" onclick="showPage('dfc-lancamentos')" id="nav-dfc-lancamentos" style="display:none">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
-          Lançamentos
+        <div class="nav-sub-item" onclick="showPage('apagar')" id="nav-apagar" data-busca="contas a pagar em aberto vencimentos boletos" title="Contas a pagar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span class="nav-txt">Contas a pagar</span>
         </div>
-      </div>
-
-      <!-- GRUPO: DRE -->
-      <div class="nav-group-header open" onclick="toggleNavGroup('grp-dre',this)" style="margin-top:4px;">
-        <span>📈 DRE</span>
-        <span class="nav-group-arrow">▶</span>
-      </div>
-      <div class="nav-group-items" id="grp-dre" style="max-height:400px">
-        <div class="nav-sub-item" onclick="showPage('dre-grupos')" id="nav-dre-grupos">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          Grupos
+        <div class="nav-sub-item" onclick="showPage('pagas')" id="nav-pagas" data-busca="contas pagas pagamentos baixados" title="Contas pagas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span class="nav-txt">Contas pagas</span>
         </div>
-        <div class="nav-sub-item" onclick="showPage('dre-analise-cat')" id="nav-dre-analise-cat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-          Análise por Categoria
-        </div>
-        <div class="nav-sub-item" onclick="showPage('dre-evolucao')" id="nav-dre-evolucao">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
-          Evolução por Grupo
+        <div class="nav-sub-item" onclick="showPage('custos-fixos')" id="nav-custos-fixos" data-busca="custos fixos recorrentes mensais" title="Custos fixos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span class="nav-txt">Custos fixos</span>
         </div>
       </div>
 
-      <!-- Admin -->
-      <div class="nav-label" id="nav-label-admin" style="display:none;margin-top:8px;">Administração</div>
-      <div class="nav-item" id="nav-item-empresas" onclick="showPage('empresas')" style="display:none">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><line x1="9" y1="9" x2="9" y2="9.01"/><line x1="9" y1="12" x2="9" y2="12.01"/><line x1="9" y1="15" x2="9" y2="15.01"/></svg>
-        Empresas
+      <div class="nav-group-header open" onclick="toggleNavGroup('grp-receber',this)" style="--gc:#16a34a">
+        <span class="ngh-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7L7 17"/><path d="M16 17H7V8"/></svg></span><span class="ngh-txt">Contas a receber</span><span class="nav-group-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
       </div>
-      <div class="nav-item" id="nav-item-auditoria" onclick="showPage('auditoria')" style="display:none">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        Auditoria
+      <div class="nav-group-items" id="grp-receber" style="--gc:#16a34a">
+        <div class="nav-sub-item" onclick="showPage('lancreceber')" id="nav-lancreceber" data-busca="lançamentos (venda) vendas pedidos novo lancamento" title="Lançamentos (venda)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15h6"/></svg><span class="nav-txt">Lançamentos (venda)</span>
+        </div>
+        <div class="nav-sub-item" onclick="showPage('areceber')" id="nav-areceber" data-busca="contas a receber em aberto vencimentos" title="Contas a receber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="nav-txt">Contas a receber</span>
+        </div>
+        <div class="nav-sub-item" onclick="showPage('recebido')" id="nav-recebido" data-busca="contas recebidas recebimentos baixados" title="Contas recebidas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M9 15l2 2 4-4"/></svg><span class="nav-txt">Contas recebidas</span>
+        </div>
+        <div class="nav-sub-item" onclick="showPage('pedidoscancelados')" id="nav-pedidoscancelados" data-busca="pedidos cancelados cancelamentos" title="Pedidos cancelados">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg><span class="nav-txt">Pedidos cancelados</span>
+        </div>
+        <div class="nav-sub-item" onclick="showPage('reposicao')" id="nav-reposicao" data-busca="reposição estoque" title="Reposição">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v6h-6"/><path d="M3 20v-6h6"/><path d="M20.5 10A8.5 8.5 0 0 0 5 7.5M3.5 14A8.5 8.5 0 0 0 19 16.5"/></svg><span class="nav-txt">Reposição</span>
+        </div>
       </div>
-      <div class="nav-item" id="nav-item-usuarios" onclick="showPage('usuarios')" style="display:none">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        Gestão de Usuários
+
+      <div class="nav-group-header open" onclick="toggleNavGroup('grp-cob',this)" style="--gc:#c2410c">
+        <span class="ngh-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16h.01"/></svg></span><span class="ngh-txt">Cobrança e risco</span><span class="nav-group-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="nav-group-items" id="grp-cob" style="--gc:#c2410c">
+        <div class="nav-sub-item nav-destaque" onclick="showPage('cobranca')" id="nav-cobranca" data-busca="cobrança atrasados ligar whatsapp" title="Cobrança">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h3.28a1 1 0 0 1 .95.68l1.5 4.5a1 1 0 0 1-.5 1.2l-2.26 1.1a12 12 0 0 0 5.55 5.55l1.1-2.26a1 1 0 0 1 1.2-.5l4.5 1.5a1 1 0 0 1 .68.95V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5z"/></svg><span class="nav-txt">Cobrança</span><span class="nav-destaque-pino"></span>
+        </div>
+        <div class="nav-sub-item nav-advogado" onclick="showPage('cobranca-advogado')" id="nav-cobranca-advogado" data-busca="cobrança advogado juridico" title="Cobrança advogado">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0z"/><path d="M19 7l-3 7a3.5 3.5 0 0 0 6 0z"/><path d="M8 21h8"/></svg><span class="nav-txt">Cobrança advogado</span><span class="nav-advogado-pino"></span>
+        </div>
+        <div class="nav-sub-item" onclick="showPage('inadimplencia')" id="nav-inadimplencia" data-busca="inadimplência vencidos atraso devedores" title="Inadimplência">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg><span class="nav-txt">Inadimplência</span>
+        </div>
+        <div class="nav-sub-item" onclick="showPage('inadimplencia-anual')" id="nav-inadimplencia-anual" data-busca="inadimplência anual jan dez mensal" title="Inadimplência anual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><polyline points="7 17 10 14 13 16 17 12"/></svg><span class="nav-txt">Inadimplência anual</span>
+        </div>
+      </div>
+
+      <div class="nav-group-header open" onclick="toggleNavGroup('grp-cad',this)" style="--gc:#64748b">
+        <span class="ngh-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v6c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-6"/><path d="M4 11.5v6c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-6"/></svg></span><span class="ngh-txt">Cadastros</span><span class="nav-group-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="nav-group-items" id="grp-cad" style="--gc:#64748b">
+        <div class="nav-sub-item" onclick="showPage('clientes')" id="nav-clientes" data-busca="clientes cadastro" title="Clientes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span class="nav-txt">Clientes</span>
+        </div>
+        <div class="nav-sub-item" onclick="showPage('fornecedores')" id="nav-fornecedores" data-busca="fornecedores e despesas cadastro" title="Fornecedores e despesas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13v10H1z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg><span class="nav-txt">Fornecedores e despesas</span>
+        </div>
+        <div class="nav-sub-item" onclick="showPage('prodvenda')" id="nav-prodvenda" data-busca="produtos de venda cadastro" title="Produtos de venda">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="nav-txt">Produtos de venda</span>
+        </div>
+        <div class="nav-sub-item" onclick="showPage('produtos')" id="nav-produtos" data-busca="itens de compra cadastro insumos" title="Itens de compra">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span class="nav-txt">Itens de compra</span>
+        </div>
+        <div class="nav-sub-item" onclick="showPage('dfc-categorias')" id="nav-dfc-categorias" data-busca="categorias plano de contas dfc" title="Categorias">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span class="nav-txt">Categorias</span>
+        </div>
+        <div class="nav-sub-item" onclick="showPage('dre-grupos')" id="nav-dre-grupos" data-busca="grupos do dre estrutura plano de contas" title="Grupos do DRE">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span class="nav-txt">Grupos do DRE</span>
+        </div>
+        <div class="nav-sub-item nav-oculto" onclick="showPage('dfc-lancamentos')" id="nav-dfc-lancamentos" data-busca="lançamentos dfc " title="Lançamentos DFC" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15h6"/></svg><span class="nav-txt">Lançamentos DFC</span>
+        </div>
+      </div>
+
+      <!-- Administração (só admin) -->
+      <div class="nav-label" id="nav-label-admin" style="display:none"><span class="ngh-ico" style="--gc:#1c1917"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Administração</div>
+      <div class="nav-item nav-admin" id="nav-item-empresas" onclick="showPage('empresas')" data-busca="empresas filiais" title="Empresas" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg><span class="nav-txt">Empresas</span>
+      </div>
+      <div class="nav-item nav-admin" id="nav-item-auditoria" onclick="showPage('auditoria')" data-busca="auditoria log historico" title="Auditoria" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="nav-txt">Auditoria</span>
+      </div>
+      <div class="nav-item nav-admin" id="nav-item-usuarios" onclick="showPage('usuarios')" data-busca="usuarios permissoes acesso perfis" title="Gestão de usuários" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M2 21a8 8 0 0 1 12.5-6.6"/><circle cx="18" cy="17" r="2.5"/><path d="M18 13v1.5M18 19.5V21M14.5 17H16M20 17h1.5"/></svg><span class="nav-txt">Gestão de usuários</span>
       </div>
     </nav>
     <div class="sidebar-footer">
@@ -2346,7 +2432,8 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
           <div class="page-title">Fluxo de Caixa Diário <span class="empresa-tag"></span></div>
           <div class="page-sub" style="margin-bottom:0">Receita, despesa e resultado de cada dia do mês</div>
         </div>
-        <button class="btn-pdf" onclick="imprimirFluxoDiario()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> PDF</button>
+        <div style="display:flex;gap:8px"><button class="btn-pdf btn-xl" onclick="exportarFluxoDiarioExcel(this)" title="Baixar como está na tela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8l8 8M16 8l-8 8"/></svg> Excel</button>
+        <button class="btn-pdf" onclick="imprimirFluxoDiario()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> PDF</button></div>
       </div>
 
       <div class="card" style="padding:14px 20px;margin-bottom:16px;">
@@ -2987,6 +3074,7 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
             <option value="">Selecione</option>
           </select>
           <span style="font-size:12px;color:#78716c;">Realizado (regime de caixa) — valores a pagar e a receber em aberto não entram.</span>
+          <button class="btn-pdf btn-xl" style="margin-left:auto" onclick="exportarDfcExcel(this)" title="Baixar o fluxo de caixa como está na tela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8l8 8M16 8l-8 8"/></svg> Excel</button>
         </div>
       </div>
 
@@ -3003,6 +3091,62 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
     </div>
 
     <!-- ══ DRE GRUPOS ══ -->
+    <!-- ══ PROJEÇÃO DO DRE (orçado × realizado) ══ -->
+    <div class="page" id="page-dre-projecao">
+      <div class="page-header">
+        <div><div class="page-title">Projeção do DRE <span class="empresa-tag"></span></div>
+        <div class="page-sub" style="margin-bottom:0">Lance o orçamento mês a mês e acompanhe, ao lado, o realizado e o % de atingimento</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <span class="proj-status" id="proj-status"></span>
+          <button class="btn-pdf proj-btn-xl" onclick="exportarProjecaoExcel(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8l8 8M16 8l-8 8"/></svg> Excel</button>
+        </div>
+      </div>
+
+      <div class="card dre-tb">
+        <div class="dre-tb-row">
+          <label class="dre-tb-field"><span class="dre-tb-lbl">Ano da projeção</span>
+            <select id="proj-ano" onchange="renderDreProjecao()" style="width:100px"></select></label>
+          <label class="dre-tb-field"><span class="dre-tb-lbl">Período</span>
+            <select id="proj-periodo" onchange="renderDreProjecao()" style="width:170px">
+              <option value="todos">Ano inteiro (Jan–Dez)</option>
+              <option value="ytd">Acumulado até o último mês realizado</option>
+              <option value="s1">1º semestre</option><option value="s2">2º semestre</option>
+              <option value="t1">1º trimestre</option><option value="t2">2º trimestre</option><option value="t3">3º trimestre</option><option value="t4">4º trimestre</option>
+              <option value="m1">Janeiro</option><option value="m2">Fevereiro</option><option value="m3">Março</option><option value="m4">Abril</option><option value="m5">Maio</option><option value="m6">Junho</option>
+              <option value="m7">Julho</option><option value="m8">Agosto</option><option value="m9">Setembro</option><option value="m10">Outubro</option><option value="m11">Novembro</option><option value="m12">Dezembro</option>
+            </select></label>
+          <span class="dre-tb-sep" aria-hidden="true"></span>
+          <label class="dre-tb-check"><input type="checkbox" id="proj-mostrar-real" checked onchange="renderDreProjecao()" />Mostrar realizado e %</label>
+          <label class="dre-tb-check"><input type="checkbox" id="proj-mostrar-cat" checked onchange="renderDreProjecao()" />Mostrar categorias</label>
+          <span class="dre-tb-sep" aria-hidden="true"></span>
+          <button type="button" class="proj-tool" onclick="projAbrirPreencher()">⚡ Preencher a partir do realizado</button>
+          <button type="button" class="proj-tool proj-tool-del" onclick="projLimpar()">Limpar projeção</button>
+        </div>
+        <div class="proj-preencher" id="proj-preencher" hidden>
+          <div class="proj-preencher-tit">Preencher a projeção com o realizado de outro ano, mês a mês, aplicando um reajuste</div>
+          <div class="proj-preencher-row">
+            <label class="dre-tb-field"><span class="dre-tb-lbl">Ano base</span><select id="proj-pre-base" style="width:96px"></select></label>
+            <label class="dre-tb-field"><span class="dre-tb-lbl">Reajuste nas receitas</span><span class="proj-pct-in"><input id="proj-pre-rec" type="text" inputmode="decimal" value="0" /> %</span></label>
+            <label class="dre-tb-field"><span class="dre-tb-lbl">Reajuste nos custos e despesas</span><span class="proj-pct-in"><input id="proj-pre-desp" type="text" inputmode="decimal" value="0" /> %</span></label>
+            <label class="dre-tb-check"><input type="checkbox" id="proj-pre-vazios" checked />Só preencher campos vazios</label>
+            <button type="button" class="btn btn-primary" onclick="projAplicarPreencher()">Aplicar</button>
+            <button type="button" class="btn btn-secondary" onclick="projAbrirPreencher(false)">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card proj-card">
+        <div class="proj-ajuda">
+          <span><b>Como lançar:</b> digite valores positivos nas células amarelas, inclusive custos e despesas, que são subtraídos automaticamente. Enter ou ↓ desce para a próxima linha.</span>
+          <span>Digitar na coluna <b>Total proj.</b> distribui o valor igualmente pelos 12 meses.</span>
+          <span><b>% ating.</b> = realizado ÷ projetado. Verde é favorável: receita e resultado acima do projetado, custos e despesas abaixo.</span>
+        </div>
+        <div class="proj-scroll" id="proj-tabela-wrap"></div>
+        <div class="proj-nota" id="proj-nota"></div>
+      </div>
+    </div>
+
     <div class="page" id="page-dre-grupos">
       <div class="page-header">
         <div><div class="page-title">DRE — Grupos</div><div class="page-sub" style="margin-bottom:0">Cadastre os grupos que compõem a estrutura da Demonstração de Resultado do Exercício. "Entrada/Saída" são grupos que recebem lançamentos; "Subtotal" e "Percentual" são linhas calculadas automaticamente (ex: ROL, Margem de Contribuição, EBITDA, LAIR).</div></div>
@@ -3056,7 +3200,7 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
 
     <!-- ══ DRE DEMONSTRATIVO ══ -->
     <div class="page" id="page-dre-demonstrativo">
-      <div class="page-header"><div><div class="page-title">Demonstração de Resultado do Exercício (DRE) <span class="empresa-tag"></span></div><div class="page-sub" style="margin-bottom:0">Visão mensal de Janeiro a Dezembro com acumulado do ano</div></div><button class="btn-pdf" onclick="imprimirDre()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> PDF</button></div>
+      <div class="page-header"><div><div class="page-title">Demonstração de Resultado do Exercício (DRE) <span class="empresa-tag"></span></div><div class="page-sub" style="margin-bottom:0">Visão mensal de Janeiro a Dezembro com acumulado do ano</div></div><div style="display:flex;gap:8px"><button class="btn-pdf btn-xl" onclick="exportarDreExcel(this)" title="Baixar o DRE como está na tela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8l8 8M16 8l-8 8"/></svg> Excel</button><button class="btn-pdf" onclick="imprimirDre()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> PDF</button></div></div>
 
       <!-- Filtros do DRE (barra compacta) -->
       <div class="card dre-tb">
@@ -3330,7 +3474,7 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
 
     <!-- ══ FLUXO DE CAIXA FUTURO ══ -->
     <div class="page" id="page-fluxo-futuro">
-      <div class="page-header"><div><div class="page-title">Fluxo de Caixa Futuro</div><div class="page-sub" style="margin-bottom:0">Projeção dia a dia de entradas e saídas previstas (por vencimento)</div></div></div>
+      <div class="page-header"><div><div class="page-title">Fluxo de Caixa Futuro</div><div class="page-sub" style="margin-bottom:0">Projeção dia a dia de entradas e saídas previstas (por vencimento)</div></div><button class="btn-pdf btn-xl" onclick="exportarFluxoFuturoExcel(this)" title="Baixar como está na tela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8l8 8M16 8l-8 8"/></svg> Excel</button></div>
       <div class="card" style="margin-bottom:16px">
         <div class="filter-row" style="align-items:flex-end">
           <div class="form-group"><label>Período</label>
@@ -4905,6 +5049,7 @@ const PAGES_CONFIG = [
   { id:'dre-demonstrativo', label:'DRE Demonstrativo',   grupo:'dre'     },
   { id:'dre-analise-cat',   label:'DRE Análise por Categoria', grupo:'dre' },
   { id:'dre-evolucao',      label:'DRE Evolução por Grupo', grupo:'dre' },
+  { id:'dre-projecao',      label:'DRE Projeção (orçado × realizado)', grupo:'dre' },
 ];
 
 // ══════════════════════════════════════════
@@ -5684,7 +5829,7 @@ function showPage(p) {
   }
   if (p !== 'usuarios' && p !== 'empresas' && currentUser && currentUser.role !== 'admin') {
     const allowed = currentUser.pages || [];
-    if (!allowed.includes(p) && !(p === 'inadimplencia-anual' && allowed.includes('inadimplencia'))) { alert('Acesso não permitido para seu perfil.'); return; }
+    if (!allowed.includes(p) && !(p === 'inadimplencia-anual' && allowed.includes('inadimplencia')) && !(p === 'dre-projecao' && allowed.includes('dre-demonstrativo'))) { alert('Acesso não permitido para seu perfil.'); return; }
   }
   document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.nav-item, .nav-sub-item').forEach(el => el.classList.remove('active'));
@@ -5692,6 +5837,7 @@ function showPage(p) {
   if(pg) pg.classList.add('active');
   if (typeof event !== 'undefined' && event && event.currentTarget) event.currentTarget.classList.add('active');
   _paginaAtual = p;
+  try { navMarcarAtivo(p); } catch (e) {}
   if (p === 'dashboard')    { renderFraseDoDia(); carregarDreMetas().then(carregarVarEstoque).then(carregarDreGrupoClasses).then(renderDashboard); setTimeout(loadMetaInputs, 100); }
   if (p === 'lancamentos')    renderLancamentos();
   if (p === 'apagar')         renderApagar();
@@ -5722,6 +5868,7 @@ function showPage(p) {
   if (p === 'dre-demonstrativo') { carregarVarEstoque().then(carregarDreGrupoClasses).then(renderDre); }
   if (p === 'dre-analise-cat')   { popularCategoriasAnalise(); renderAnaliseCategoria(); }
   if (p === 'dre-evolucao')      { populateDreYearSelects(); carregarVarEstoque().then(renderEvolucaoGrupos); }
+  if (p === 'dre-projecao')      { populateDreYearSelects(); carregarVarEstoque().then(carregarDreProjecao).then(renderDreProjecao); }
   if (p === 'usuarios')          renderUsuariosAdmin();
   if (p === 'empresas')          renderEmpresas();
 }
@@ -5735,6 +5882,7 @@ function renderPaginaAtual() {
   const pg = document.getElementById('page-' + p);
   if (pg) pg.classList.add('active');
   if (nav) nav.classList.add('active');
+  try { navMarcarAtivo(p); } catch (e) {}
   if (p === 'dashboard')    { renderFraseDoDia(); carregarDreMetas().then(carregarVarEstoque).then(carregarDreGrupoClasses).then(renderDashboard); setTimeout(loadMetaInputs, 100); }
   if (p === 'lancamentos')    renderLancamentos();
   if (p === 'apagar')         renderApagar();
@@ -5765,6 +5913,7 @@ function renderPaginaAtual() {
   if (p === 'dre-demonstrativo') { carregarVarEstoque().then(carregarDreGrupoClasses).then(renderDre); }
   if (p === 'dre-analise-cat')   { popularCategoriasAnalise(); renderAnaliseCategoria(); }
   if (p === 'dre-evolucao')      { populateDreYearSelects(); carregarVarEstoque().then(renderEvolucaoGrupos); }
+  if (p === 'dre-projecao')      { populateDreYearSelects(); carregarVarEstoque().then(carregarDreProjecao).then(renderDreProjecao); }
   if (p === 'usuarios')          renderUsuariosAdmin();
   if (p === 'empresas')          renderEmpresas();
 }
@@ -10198,10 +10347,10 @@ function applyNavPermissions() {
     if (paginaOculta(pg)) { item.style.display = 'none'; return; }
     if (pg === 'usuarios' || pg === 'empresas') return;
     if (isAdmin) { item.style.display = ''; return; }
-    item.style.display = (allowed.includes(pg) || (pg === 'inadimplencia-anual' && allowed.includes('inadimplencia'))) ? '' : 'none';
+    item.style.display = (allowed.includes(pg) || (pg === 'inadimplencia-anual' && allowed.includes('inadimplencia')) || (pg === 'dre-projecao' && allowed.includes('dre-demonstrativo'))) ? '' : 'none';
   });
   // Ocultar cabeçalho do grupo se todos os itens estiverem ocultos
-  ['grp-pagar','grp-receber','grp-dfc','grp-dre'].forEach(grpId => {
+  [...document.querySelectorAll('#nav-principal .nav-group-items')].map(g => g.id).forEach(grpId => {
     const grp = document.getElementById(grpId);
     if(!grp) return;
     const visivel = grp.querySelectorAll('.nav-sub-item:not([style*="none"])').length > 0;
@@ -10210,7 +10359,7 @@ function applyNavPermissions() {
   });
   // Se dashboard não permitido, mostrar primeira página permitida
   if (!isAdmin && allowed && !allowed.includes('dashboard')) {
-    const first = document.querySelector('.nav-item[style=""]');
+    const first = [...document.querySelectorAll('#nav-principal .nav-item, #nav-principal .nav-sub-item')].find(el => el.style.display !== 'none' && !el.classList.contains('nav-oculto'));
     if (first) first.click();
   }
 }
@@ -11316,13 +11465,104 @@ function clearRecebidoFiltros() {
 // ══════════════════════════════════════════════════════════
 // NAV TOGGLE GRUPOS
 // ══════════════════════════════════════════════════════════
+// ══ MENU LATERAL: grupos com memória, busca (Ctrl+K) e destaque da tela atual ══
+const NAV_GRUPOS_KEY = 'nones_nav_grupos';
+function _navEstado() { try { return JSON.parse(localStorage.getItem(NAV_GRUPOS_KEY) || '{}') || {}; } catch (e) { return {}; } }
 function toggleNavGroup(id, header) {
-  const el=document.getElementById(id);
-  if(!el) return;
-  const collapsed=el.classList.contains('collapsed');
-  if(collapsed){ el.style.maxHeight=el.scrollHeight+'px'; el.classList.remove('collapsed'); header.classList.add('open'); }
-  else { el.style.maxHeight=el.scrollHeight+'px'; requestAnimationFrame(()=>{ el.style.maxHeight='0'; }); el.classList.add('collapsed'); header.classList.remove('open'); }
+  const el = document.getElementById(id);
+  if (!el) return;
+  const nav = document.getElementById('nav-principal');
+  if (nav && nav.classList.contains('buscando')) return;
+  const fechar = !el.classList.contains('collapsed');
+  _navAplicarGrupo(el, header, fechar, true);
+  const st = _navEstado(); st[id] = fechar ? 0 : 1;
+  try { localStorage.setItem(NAV_GRUPOS_KEY, JSON.stringify(st)); } catch (e) {}
 }
+function _navAplicarGrupo(el, header, fechar, animar) {
+  if (!el) return;
+  header = header || el.previousElementSibling;
+  if (fechar) {
+    el.style.maxHeight = el.scrollHeight + 'px';
+    if (animar) requestAnimationFrame(() => { el.style.maxHeight = '0px'; }); else el.style.maxHeight = '0px';
+    el.classList.add('collapsed'); if (header) header.classList.remove('open');
+  } else {
+    el.classList.remove('collapsed'); if (header) header.classList.add('open');
+    el.style.maxHeight = el.scrollHeight + 'px';
+    const fim = () => { if (!el.classList.contains('collapsed')) el.style.maxHeight = 'none'; el.removeEventListener('transitionend', fim); };
+    if (animar) el.addEventListener('transitionend', fim); else el.style.maxHeight = 'none';
+  }
+}
+function navRestaurarGrupos() {
+  const st = _navEstado();
+  document.querySelectorAll('#nav-principal .nav-group-items').forEach(el => {
+    _navAplicarGrupo(el, null, st[el.id] === 0, false);
+  });
+}
+// Marca a tela atual no menu e abre o grupo dela (sem mudar o que o usuário salvou)
+function navMarcarAtivo(p) {
+  document.querySelectorAll('.nav-item, .nav-sub-item').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById('nav-' + p) || document.getElementById('nav-item-' + p);
+  if (!el) return;
+  el.classList.add('active');
+  const grp = el.closest('.nav-group-items');
+  if (grp && grp.classList.contains('collapsed')) _navAplicarGrupo(grp, null, false, false);
+  if (typeof el.scrollIntoView === 'function') { try { el.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+}
+function _navNorm(t) { return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+function navFiltrar(q) {
+  const nav = document.getElementById('nav-principal');
+  if (!nav) return;
+  const termo = _navNorm(q).trim();
+  nav.classList.toggle('buscando', !!termo);
+  const itens = nav.querySelectorAll('.nav-item, .nav-sub-item');
+  let n = 0;
+  itens.forEach(el => {
+    const txtEl = el.querySelector('.nav-txt');
+    if (txtEl && !txtEl.dataset.orig) txtEl.dataset.orig = txtEl.textContent;
+    if (txtEl) txtEl.textContent = txtEl.dataset.orig;
+    if (!termo) { el.classList.remove('nav-fora'); return; }
+    const permitido = el.style.display !== 'none';
+    const bate = permitido && termo.split(/\s+/).every(t => _navNorm((txtEl ? txtEl.dataset.orig : '') + ' ' + (el.dataset.busca || '')).includes(t));
+    el.classList.toggle('nav-fora', !bate);
+    if (bate) {
+      n++;
+      if (txtEl) {
+        const orig = txtEl.dataset.orig, i = _navNorm(orig).indexOf(termo.split(/\s+/)[0]);
+        if (i >= 0) txtEl.innerHTML = esc(orig.slice(0, i)) + '<mark>' + esc(orig.slice(i, i + termo.split(/\s+/)[0].length)) + '</mark>' + esc(orig.slice(i + termo.split(/\s+/)[0].length));
+      }
+    }
+  });
+  nav.querySelectorAll('.nav-group-items').forEach(g => {
+    const algum = [...g.querySelectorAll('.nav-sub-item')].some(el => !el.classList.contains('nav-fora') && el.style.display !== 'none');
+    const h = g.previousElementSibling;
+    if (h) h.classList.toggle('nav-fora', !!termo && !algum);
+  });
+  const lbl = document.getElementById('nav-label-admin');
+  if (lbl) lbl.classList.toggle('nav-fora', !!termo && ![...nav.querySelectorAll('.nav-admin')].some(el => !el.classList.contains('nav-fora') && el.style.display !== 'none'));
+  const vazio = document.getElementById('nav-vazio');
+  if (vazio) vazio.classList.toggle('on', !!termo && !n);
+}
+function navBuscaTecla(ev) {
+  if (ev.key === 'Escape') { ev.target.value = ''; navFiltrar(''); ev.target.blur(); }
+  if (ev.key === 'Enter') {
+    const primeiro = [...document.querySelectorAll('#nav-principal .nav-item, #nav-principal .nav-sub-item')]
+      .find(el => !el.classList.contains('nav-fora') && el.style.display !== 'none');
+    if (primeiro) { primeiro.click(); ev.target.value = ''; navFiltrar(''); ev.target.blur(); }
+  }
+}
+document.addEventListener('keydown', ev => {
+  if ((ev.ctrlKey || ev.metaKey) && (ev.key === 'k' || ev.key === 'K')) {
+    const inp = document.getElementById('nav-busca');
+    if (inp && document.getElementById('app') && getComputedStyle(document.getElementById('app')).display !== 'none') {
+      ev.preventDefault();
+      if (document.body.classList.contains('menu-oculto')) document.body.classList.add('menu-espiando');
+      inp.focus(); inp.select();
+    }
+  }
+});
+document.addEventListener('DOMContentLoaded', () => { try { navRestaurarGrupos(); } catch (e) {} });
+if (document.readyState !== 'loading') { try { navRestaurarGrupos(); } catch (e) {} }
+
 
 
 // ══════════════════════════════════════════════════════════════════
@@ -11789,6 +12029,8 @@ function renderDfc() {
   let difAno = 0; for (let m = 1; m <= ultimoMes; m++) difAno += diferenca[m];
 
   _dfcDetalhe = { ano, itens, grupos, difItens };
+  // Retrato dos números (usado pela apresentação PPTX)
+  window._dfcSnap = { ano, grupos, dados, totEnt, totSai, liquido, saldoIni, saldoIniMes, saldoFimMes, diferenca, ultimoMes, entradaGrupos, saidaGrupos };
 
   // Formatadores
   const Z = v => Math.abs(v) < 0.005;
@@ -13805,7 +14047,7 @@ function imprimirEvolucao(orient) {
 }
 
 // ══════════════════════════════════════════════════════════════════
-// APRESENTAÇÃO PPTX — Evolução por Grupo do DRE + Inadimplência
+// APRESENTAÇÃO PPTX — Resumo, DRE, Orçado × Realizado, Grupos, Caixa (realizado e projetado), Inadimplência
 // O mês escolhido vale só para a montagem da apresentação (não altera
 // os filtros das telas). Gráficos nativos do PowerPoint (editáveis),
 // com rótulos em valor completo (R$ 12.661,93).
@@ -13826,11 +14068,16 @@ function _pptCarregarLib() {
 
 // ── Tela de configuração da apresentação ──
 const PPT_SECOES = [
+  { id: 'res', ico: '📌', tit: 'Resumo executivo', desc: 'Os principais números em uma página, com destaques automáticos do período' },
   { id: 'dre', ico: '📑', tit: 'DRE — Demonstração do Resultado', desc: 'DRE do mês (com mês anterior e acumulado) e DRE mensal de Jan até o mês' },
-  { id: 'evo', ico: '📈', tit: 'Evolução por Grupo do DRE', desc: 'Resumo dos grupos e um slide por grupo com o gráfico mensal' },
+  { id: 'orc', ico: '🎯', tit: 'Orçado × Realizado', desc: 'Projeção do DRE comparada ao realizado e orçamento do ano seguinte' },
+  { id: 'evo', ico: '📈', tit: 'Análise dos grupos do DRE', desc: 'Resumo dos grupos e um slide por grupo com o gráfico mensal' },
   { id: 'cat', ico: '🧩', tit: 'Composição por categoria', desc: 'Gráfico empilhado e tabela de categorias de cada grupo', dep: 'evo' },
+  { id: 'dfc', ico: '💰', tit: 'Fluxo de Caixa realizado', desc: 'Entradas, saídas e saldo dos bancos mês a mês (regime de caixa)' },
+  { id: 'ffp', ico: '🔮', tit: 'Fluxo de Caixa projetado', desc: 'Próximos 90 dias pelos vencimentos: saldo semana a semana e menor saldo' },
   { id: 'fd',  ico: '📅', tit: 'Fluxo de Caixa Diário', desc: 'Receitas × despesas do mês por semana e tabela dia a dia' },
-  { id: 'ina', ico: '⚠️', tit: 'Inadimplência', desc: 'Indicadores, faixas de atraso, maiores devedores e evolução de 12 meses' }
+  { id: 'ina', ico: '⚠️', tit: 'Inadimplência', desc: 'Indicadores, faixas de atraso, maiores devedores e evolução de 12 meses' },
+  { id: 'inaa', ico: '📆', tit: 'Inadimplência mês a mês', desc: 'O que venceu, como foi pago e o que segue em aberto; D+30 contra o ano anterior' }
 ];
 const PPT_PREFS_KEY = 'nones_ppt_prefs';
 function _pptPrefs() { try { return JSON.parse(localStorage.getItem(PPT_PREFS_KEY) || '{}') || {}; } catch (e) { return {}; } }
@@ -13919,7 +14166,12 @@ function _pptResumo() {
   let n = 3; // capa, agenda, encerramento
   let nGr = 0;
   try { const d = _evCalcular(parseInt(ano)); nGr = d.grupos.filter(g => d.vg[g.id].slice(1, m + 1).some(v => Math.abs(v) > 0.005)).length; } catch (e) {}
+  if (on('res')) n += 1;
   if (on('dre')) n += 3;
+  if (on('orc')) n += 4;
+  if (on('dfc')) n += 3;
+  if (on('ffp')) n += 3;
+  if (on('inaa')) n += 3;
   if (on('evo')) n += 2 + nGr * (on('cat') ? 2 : 1);
   if (on('fd')) n += 3;
   if (on('ina')) n += 5;
@@ -14041,6 +14293,71 @@ function _pptFluxoDiario(ano, mes, base) {
   return { dias, lista, semanas, totR, totD, mov, melhor, pior };
 }
 
+// ── DFC (regime de caixa): usa o próprio cálculo da tela e devolve a tela como estava ──
+function _pptDfcDados(ano) {
+  const sel = document.getElementById('dfc-ano');
+  if (!sel || typeof renderDfc !== 'function') return null;
+  const ant = sel.value;
+  if (![...sel.options].some(o => o.value === String(ano))) sel.add(new Option(String(ano), String(ano)));
+  let snap = null;
+  try { sel.value = String(ano); window._dfcSnap = null; renderDfc(); snap = window._dfcSnap; }
+  catch (e) { console.error(e); }
+  finally { sel.value = ant; try { if (ant) renderDfc(); } catch (e) {} }
+  return snap;
+}
+
+// ── Fluxo de caixa projetado: próximos N dias pelo vencimento (mesma regra da tela Fluxo Futuro) ──
+function _pptFluxoProjetado(dias) {
+  const hoje = today();
+  const addD = (d, n) => { const [y, m, dd] = d.split('-').map(Number); const x = new Date(y, m - 1, dd + n); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
+  const fim = addD(hoje, dias - 1);
+  const saldoIni = (db.bancos || []).reduce((s, b) => s + (typeof getBancoSaldo === 'function' ? getBancoSaldo(b) : 0), 0);
+  const porDia = {};
+  for (let i = 0; i < dias; i++) porDia[addD(hoje, i)] = { r: 0, p: 0 };
+  let vencRec = 0, vencPag = 0;
+  getParcelasReceber(false).forEach(p => {
+    const d = p.venc || p.dtvenda; if (!d) return;
+    if (porDia[d]) porDia[d].r += p.valParc || 0;
+    else if (d < hoje) vencRec += (typeof _saldoCob === 'function' ? _saldoCob(p) : (p.valParc || 0));
+  });
+  getParcelas(false).forEach(p => {
+    const d = p.venc || p.dtcompra; if (!d) return;
+    if (porDia[d]) porDia[d].p += p.valParc || 0;
+    else if (d < hoje) vencPag += p.valParc || 0;
+  });
+  // semanas de 7 dias a partir de hoje
+  const semanas = [];
+  let saldo = saldoIni, menor = { v: saldoIni, d: hoje }, diasNeg = 0, totR = 0, totP = 0;
+  Object.keys(porDia).sort().forEach((d, i) => {
+    if (i % 7 === 0) semanas.push({ ini: d, fim: d, r: 0, p: 0, saldo: 0 });
+    const w = semanas[semanas.length - 1]; w.fim = d;
+    const { r, p } = porDia[d]; w.r += r; w.p += p; totR += r; totP += p;
+    saldo += r - p; w.saldo = saldo;
+    if (saldo < menor.v) menor = { v: saldo, d };
+    if (saldo < -0.005) diasNeg++;
+  });
+  // meses-calendário dentro do horizonte
+  const meses_ = {};
+  Object.keys(porDia).forEach(d => { const k = d.slice(0, 7); const m = meses_[k] = meses_[k] || { r: 0, p: 0 }; m.r += porDia[d].r; m.p += porDia[d].p; });
+  return { hoje, fim, dias, saldoIni, saldoFim: saldo, totR, totP, menor, diasNeg, semanas, meses: meses_, vencRec, vencPag };
+}
+
+// ── Orçado × realizado (Projeção do DRE) ──
+async function _pptOrcamento(ano, mesRef) {
+  try { if (typeof carregarDreProjecao === 'function' && !Object.keys(dreProjecao || {}).length) await carregarDreProjecao(); } catch (e) {}
+  if (typeof _dreRealizado !== 'function') return null;
+  const P = ((dreProjecao || {})[ano] || {}).v || {};
+  if (!Object.keys(P).length) return null;
+  const R = _dreRealizado(ano);
+  const est = _projEstrutura(R);
+  const ytd = Array.from({ length: mesRef }, (_, i) => i + 1);
+  const ano12 = Array.from({ length: 12 }, (_, i) => i + 1);
+  const Cy = _projCalcular(est, P, R, ytd);      // meses 1..mesRef + total acumulado
+  const Ca = _projCalcular(est, P, R, ano12);    // ano inteiro
+  const subt = est.filter(e => e.tipo === 'subtotal');
+  return { ano, est, R, Cy, Ca, finalId: subt.length ? subt[subt.length - 1].g.id : null };
+}
+
 async function gerarApresentacaoPptx() {
   const st = document.getElementById('ppt-status'), btn = document.getElementById('ppt-btn');
   const on = id => !!(document.getElementById('ppt-' + id) || {}).checked;
@@ -14051,9 +14368,10 @@ async function gerarApresentacaoPptx() {
     subt: (document.getElementById('ppt-subt').value || '').trim(),
     autor: (document.getElementById('ppt-autor').value || '').trim(),
     comDreTab: on('dre'), comDre: on('evo'), comTab: on('evo') && on('cat'), comFd: on('fd'), comIna: on('ina'),
+    comRes: on('res'), comOrc: on('orc'), comDfc: on('dfc'), comFfp: on('ffp'), comInaa: on('inaa'),
     fdBase: fdBtn ? fdBtn.dataset.v : 'realizado'
   };
-  try { localStorage.setItem(PPT_PREFS_KEY, JSON.stringify({ nome: cfg.nome, subt: cfg.subt, autor: cfg.autor, dre: on('dre'), evo: on('evo'), cat: on('cat'), fd: on('fd'), ina: on('ina'), fdBase: cfg.fdBase })); } catch (e) {}
+  try { const pr = { nome: cfg.nome, subt: cfg.subt, autor: cfg.autor, fdBase: cfg.fdBase }; PPT_SECOES.forEach(sc => { pr[sc.id] = on(sc.id); }); localStorage.setItem(PPT_PREFS_KEY, JSON.stringify(pr)); } catch (e) {}
   btn.disabled = true; st.textContent = 'Carregando o gerador de PowerPoint…';
   try {
     await _pptCarregarLib();
@@ -14067,7 +14385,7 @@ async function gerarApresentacaoPptx() {
   } finally { btn.disabled = false; }
 }
 
-async function _pptMontar({ ano, mesRef, nome, subt, autor, comDreTab, comDre, comTab, comFd, comIna, fdBase }) {
+async function _pptMontar({ ano, mesRef, nome, subt, autor, comDreTab, comDre, comTab, comFd, comIna, fdBase, comRes, comOrc, comDfc, comFfp, comInaa }) {
   const C = { lar: 'EA580C', lar2: 'F97316', esc: '1C1917', txt: '292524', cinza: '78716C', cinza2: 'A8A29E', borda: 'E7E5E4', fundo: 'FAFAF9', verde: '16A34A', verdeE: '15803D', verm: 'DC2626', vermE: 'B91C1C', nVerde: '2E9E3A', nMarrom: '8C3428' };
   const FONTE = 'Calibri';
   const FMT = '"R$" #,##0.00;-"R$" #,##0.00;;', FMT0 = '"R$" #,##0';
@@ -14152,9 +14470,25 @@ async function _pptMontar({ ano, mesRef, nome, subt, autor, comDreTab, comDre, c
   };
   const secoes = [];
   if (comDreTab) secoes.push(['Demonstração do Resultado (DRE)', `Resultado de ${mesNome} e acumulado de ${acumTxt}`]);
+  if (comOrc) secoes.push(['Orçado × Realizado', `Projeção do DRE ${ano} e orçamento ${ano + 1}`]);
   if (comDre) secoes.push(['Evolução por Grupo do DRE', 'Comportamento mensal de receitas e despesas por grupo']);
+  if (comDfc) secoes.push(['Fluxo de Caixa Realizado', `Entradas, saídas e saldo dos bancos · ${acumTxt}`]);
+  if (comFfp) secoes.push(['Fluxo de Caixa Projetado', 'Próximos 90 dias pelos vencimentos']);
   if (comFd) secoes.push(['Fluxo de Caixa Diário', `${fdBase === 'previsto' ? 'Previsto (vencimentos)' : 'Realizado (recebido e pago)'} em ${mesNome}`]);
   if (comIna) secoes.push(['Inadimplência', `Títulos vencidos e não recebidos em ${dataBaseTxt}`]);
+  if (comInaa) secoes.push(['Inadimplência mês a mês', `Jan a ${MESES_ABR[mesRef]}/${ano} e índice D+30`]);
+
+  // ── Dados compartilhados entre o resumo executivo e as seções (calculados uma vez) ──
+  const _dd = {};
+  const getDre = async () => (_dd.dre !== undefined ? _dd.dre : (_dd.dre = await _pptDreDados(ano, mesRef)));
+  const getDfc = () => (_dd.dfc !== undefined ? _dd.dfc : (_dd.dfc = _pptDfcDados(ano)));
+  const getIna = () => (_dd.ina !== undefined ? _dd.ina : (_dd.ina = _pptInadimplencia(dataBase)));
+  const getOrc = async () => (_dd.orc !== undefined ? _dd.orc : (_dd.orc = await _pptOrcamento(ano, mesRef)));
+  const getFfp = () => (_dd.ffp !== undefined ? _dd.ffp : (_dd.ffp = _pptFluxoProjetado(90)));
+  const dm = d => fmtDate(d).slice(0, 5);
+  const sinal = v => v < -0.005 ? '▼ ' : '▲ ';
+  const corSin = v => v < -0.005 ? C.vermE : C.verdeE;
+  const pctAt = (r, p) => (Math.abs(p) > 0.005 ? r / p * 100 : null);
 
   // ══════════ CAPA ══════════
   {
@@ -14172,7 +14506,7 @@ async function _pptMontar({ ano, mesRef, nome, subt, autor, comDreTab, comDre, c
     if (subt) s.addText(subt, { x: 0.85, y: 4.45, w: 6.6, h: 0.5, fontFace: FONTE, fontSize: 20, color: 'E7E5E4' });
     s.addShape(pptx.ShapeType.roundRect, { x: 0.9, y: 5.15, w: 2.9, h: 0.5, rectRadius: 0.25, fill: { color: C.lar }, line: { color: C.lar, width: 0 } });
     s.addText(`${mesNome.toUpperCase()}  ·  ${ano}`, { x: 0.9, y: 5.15, w: 2.9, h: 0.5, align: 'center', fontFace: FONTE, fontSize: 14, bold: true, color: 'FFFFFF', charSpacing: 2 });
-    s.addText(secoes.map(x => x[0].replace(' (DRE)', '').replace(' do DRE', '')).join('  ·  '), { x: 0.85, y: 5.8, w: 6.7, h: 0.35, fontFace: FONTE, fontSize: 11, color: C.cinza2 });
+    s.addText(secoes.map(x => x[0].replace(' (DRE)', '').replace(' do DRE', '').replace('Fluxo de Caixa ', 'Caixa ')).join('  ·  '), { x: 0.85, y: 5.75, w: 6.7, h: 0.6, fontFace: FONTE, fontSize: secoes.length > 5 ? 9.5 : 11, color: C.cinza2, valign: 'top', fit: 'shrink' });
     // rodapé
     s.addShape(pptx.ShapeType.line, { x: 0.9, y: 6.55, w: 6.5, h: 0, line: { color: '44403C', width: 0.75 } });
     s.addText([
@@ -14189,7 +14523,20 @@ async function _pptMontar({ ano, mesRef, nome, subt, autor, comDreTab, comDre, c
   {
     const s = pptx.addSlide({ masterName: 'NONES' });
     titulo(s, `Apresentação de resultados · ${periodoTxt}`, 'Agenda', null);
-    const n = secoes.length, gap = 0.25, w = (12.43 - gap * (n - 1)) / n;
+    const n = secoes.length;
+    if (n > 5) {
+      const cols = Math.ceil(n / 2), gap = 0.22, w = (12.43 - gap * (cols - 1)) / cols, h = 2.45;
+      secoes.forEach((sc, i) => {
+        const x = 0.45 + (i % cols) * (w + gap), y = 1.5 + Math.floor(i / cols) * (h + 0.22);
+        const esc_ = i === 0;
+        s.addShape(pptx.ShapeType.roundRect, { x, y, w, h, rectRadius: 0.1, fill: { color: esc_ ? C.esc : C.fundo }, line: { color: esc_ ? C.esc : C.borda, width: 0.75 } });
+        s.addText(String(i + 1).padStart(2, '0'), { x: x + 0.22, y: y + 0.15, w: w - 0.4, h: 0.7, fontFace: FONTE, fontSize: 34, bold: true, color: C.lar });
+        s.addShape(pptx.ShapeType.rect, { x: x + 0.25, y: y + 0.88, w: 0.55, h: 0.045, fill: { color: C.lar }, line: { color: C.lar, width: 0 } });
+        s.addText(sc[0], { x: x + 0.22, y: y + 0.98, w: w - 0.4, h: 0.75, fontFace: FONTE, fontSize: 14, bold: true, color: esc_ ? 'FFFFFF' : C.esc, valign: 'top', fit: 'shrink' });
+        s.addText(sc[1], { x: x + 0.22, y: y + 1.68, w: w - 0.4, h: 0.68, fontFace: FONTE, fontSize: 9.5, color: esc_ ? 'D6D3D1' : C.cinza, valign: 'top', fit: 'shrink' });
+      });
+    } else {
+    const gap = 0.25, w = (12.43 - gap * (n - 1)) / n;
     secoes.forEach((sc, i) => {
       const x = 0.45 + i * (w + gap);
       s.addShape(pptx.ShapeType.roundRect, { x, y: 1.75, w, h: 4.6, rectRadius: 0.1, fill: { color: i === 0 ? C.esc : C.fundo }, line: { color: i === 0 ? C.esc : C.borda, width: 0.75 } });
@@ -14198,11 +14545,86 @@ async function _pptMontar({ ano, mesRef, nome, subt, autor, comDreTab, comDre, c
       s.addText(sc[0], { x: x + 0.3, y: 3.3, w: w - 0.6, h: 1.0, fontFace: FONTE, fontSize: 19, bold: true, color: i === 0 ? 'FFFFFF' : C.esc, valign: 'top' });
       s.addText(sc[1], { x: x + 0.3, y: 4.35, w: w - 0.6, h: 1.3, fontFace: FONTE, fontSize: 12, color: i === 0 ? 'D6D3D1' : C.cinza, valign: 'top' });
     });
+    }
+  }
+
+  // ══════════ RESUMO EXECUTIVO ══════════
+  if (comRes) {
+    const snap = await getDre();
+    const dfc = getDfc();
+    const ina = getIna();
+    const orc = await getOrc();
+    const ffp = getFfp();
+    const s = pptx.addSlide({ masterName: 'NONES' });
+    titulo(s, `Resumo executivo · ${periodoTxt}`, 'Os números do período em uma página', `Mês de ${mesNome}, acumulado de ${acumTxt} e perspectiva de caixa dos próximos 90 dias`);
+    const L = snap ? snap.linhaCalc : {}, gb = snap ? snap.grupoBaseId : null, fin = snap ? snap.ultimoSubtotalId : null;
+    const v = (id, c) => (id && L[id] ? (L[id][c] || 0) : 0);
+    const recM = v(gb, mesRef), recA = v(gb, 'total'), resM = v(fin, mesRef), resA = v(fin, 'total');
+    const recAnt = mesRef > 1 ? v(gb, mesRef - 1) : null;
+    const varRec = recAnt && Math.abs(recAnt) > 0.005 ? (recM - recAnt) / Math.abs(recAnt) * 100 : null;
+    const nomeRes = fin && snap ? ((snap.grupos.find(g => g.id === fin) || {}).nome || 'Resultado') : 'Resultado';
+    // caixa
+    const mmC = dfc && dfc.ultimoMes ? Math.min(mesRef, dfc.ultimoMes) : 0;
+    let gerA = 0; for (let m = 1; m <= mmC; m++) gerA += dfc.liquido[m] || 0;
+    const saldoFim = mmC ? dfc.saldoFimMes[mmC] : null;
+    // orçamento
+    const oRecP = orc ? (orc.Cy.proj[orc.R.grupoBaseId] || {}).total || 0 : 0, oRecR = orc ? (orc.Cy.real[orc.R.grupoBaseId] || {}).total || 0 : 0;
+    const oResP = orc && orc.finalId ? (orc.Cy.proj[orc.finalId] || {}).total || 0 : 0, oResR = orc && orc.finalId ? (orc.Cy.real[orc.finalId] || {}).total || 0 : 0;
+    const atRec = orc ? pctAt(oRecR, oRecP) : null;
+
+    kpis(s, [
+      { lbl: `Receita bruta · ${MESES_ABR[mesRef]}`, val: brl(recM), cor: C.verdeE, sub: varRec == null ? 'sem mês anterior para comparar' : `${sinal(varRec)}${pct(Math.abs(varRec))} sobre ${MESES_ABR[mesRef - 1]}`, borda: C.verde },
+      { lbl: 'Receita acumulada', val: brl(recA), cor: C.verdeE, sub: `média de ${brl(recA / mesRef)} por mês`, borda: C.verde },
+      { lbl: `${nomeRes} · ${MESES_ABR[mesRef]}`, val: brl(resM), cor: corSin(resM), sub: recM ? `margem de ${pct(resM / recM * 100)}` : '—', borda: resM < 0 ? C.verm : C.verde },
+      { lbl: `${nomeRes} acumulado`, val: brl(resA), cor: corSin(resA), sub: recA ? `margem de ${pct(resA / recA * 100)} · ${acumTxt}` : acumTxt, borda: resA < 0 ? C.verm : C.verde }
+    ], 1.42, 0.98);
+    kpis(s, [
+      { lbl: 'Geração de caixa acumulada', val: mmC ? sinal(gerA) + brl(Math.abs(gerA)) : '—', cor: corSin(gerA), sub: saldoFim != null ? `saldo nos bancos em ${MESES_ABR[mmC]}: ${brl(saldoFim)}` : 'sem dados de caixa', borda: '0891B2' },
+      { lbl: 'Saldo projetado em 90 dias', val: brl(ffp.saldoFim), cor: corSin(ffp.saldoFim), sub: `menor saldo: ${brl(ffp.menor.v)} em ${dm(ffp.menor.d)}`, borda: ffp.menor.v < 0 ? C.verm : '0891B2' },
+      { lbl: 'Inadimplência', val: brl(ina.tot), cor: C.vermE, sub: `índice de ${pct(ina.indice)} no ano · ${ina.clientes} cliente(s)`, borda: C.verm },
+      { lbl: 'Receita × orçado', val: atRec == null ? '—' : pct(atRec), cor: atRec == null ? C.cinza : atRec >= 100 ? C.verdeE : C.vermE, sub: orc ? `${nomeRes}: ${oResP ? pct(pctAt(oResR, oResP) || 0) : '—'} do orçado` : 'sem orçamento lançado para o ano', borda: C.lar }
+    ], 2.55, 0.98);
+
+    // Destaques automáticos
+    const dest = [];
+    if (varRec != null) dest.push([varRec >= 0 ? 'pos' : 'neg', `Receita de ${mesNome}: ${brl(recM)}, ${varRec >= 0 ? 'alta' : 'queda'} de ${pct(Math.abs(varRec))} sobre ${meses[mesRef - 1].toLowerCase()}.`]);
+    if (snap) {
+      dest.push([resA >= 0 ? 'pos' : 'neg', `${nomeRes} acumulado de ${acumTxt}: ${brl(resA)}${recA ? `, margem de ${pct(resA / recA * 100)}` : ''}.`]);
+      if (fin && mesRef > 1) {
+        let mx = 1, mn = 1;
+        for (let m = 1; m <= mesRef; m++) { if (v(fin, m) > v(fin, mx)) mx = m; if (v(fin, m) < v(fin, mn)) mn = m; }
+        dest.push(['neu', `Melhor mês do resultado: ${meses[mx].toLowerCase()} (${brl(v(fin, mx))}); pior mês: ${meses[mn].toLowerCase()} (${brl(v(fin, mn))}).`]);
+      }
+      // conta de custo/despesa que mais subiu no mês
+      if (mesRef > 1) {
+        const saidas = snap.grupos.filter(g => g.tipo === 'saida' && g.id !== snap.varEstGrupoId);
+        let pior = null;
+        saidas.forEach(g => { const a = Math.abs(v(g.id, mesRef - 1)), b = Math.abs(v(g.id, mesRef)); if (a > 0.005 && b - a > 0 && (!pior || b - a > pior.d)) pior = { g, d: b - a, p: (b - a) / a * 100 }; });
+        if (pior) dest.push(['neg', `Maior aumento de custo no mês: ${pior.g.nome} (+${brl(pior.d)}, ${pct(pior.p)} sobre ${MESES_ABR[mesRef - 1]}).`]);
+      }
+    }
+    if (mmC) dest.push([gerA >= 0 ? 'pos' : 'neg', `Caixa: ${gerA >= 0 ? 'gerou' : 'consumiu'} ${brl(Math.abs(gerA))} no acumulado do ano; saldo nos bancos de ${brl(saldoFim)} no fim de ${meses[mmC].toLowerCase()}.`]);
+    dest.push(ffp.diasNeg ? ['neg', `Atenção: o saldo projetado fica negativo em ${ffp.diasNeg} dia(s) nos próximos 90 dias; menor saldo de ${brl(ffp.menor.v)} em ${fmtDate(ffp.menor.d)}.`]
+      : ['pos', `Saldo projetado positivo nos próximos 90 dias; menor saldo de ${brl(ffp.menor.v)} em ${fmtDate(ffp.menor.d)}.`]);
+    if (ina.tot > 0.005) {
+      const top3 = ina.ranking.slice(0, 3).reduce((a, c) => a + c.saldo, 0);
+      dest.push([ina.indice > 5 ? 'neg' : 'neu', `Inadimplência de ${brl(ina.tot)} (${pct(ina.indice)} do que venceu no ano); os 3 maiores devedores concentram ${pct(top3 / ina.tot * 100)}.`]);
+    }
+    if (orc) dest.push([oRecR >= oRecP ? 'pos' : 'neg', `Orçamento: receita acumulada atingiu ${pct(atRec || 0)} do orçado${oResP ? `; resultado em ${pct(pctAt(oResR, oResP) || 0)} do orçado` : ''}.`]);
+
+    caixa(s, 0.45, 3.7, 12.43, 3.2, 'Destaques do período');
+    const runs = [];
+    dest.slice(0, 8).forEach(([t, txt], i) => {
+      const cor = t === 'pos' ? C.verdeE : t === 'neg' ? C.vermE : C.cinza;
+      runs.push({ text: t === 'pos' ? '▲  ' : t === 'neg' ? '▼  ' : '●  ', options: { color: cor, bold: true } });
+      runs.push({ text: txt, options: { color: C.txt, breakLine: i < Math.min(dest.length, 8) - 1 } });
+    });
+    s.addText(runs, { x: 0.65, y: 4.08, w: 12.05, h: 2.75, fontFace: FONTE, fontSize: dest.length > 6 ? 11.5 : 12.5, valign: 'top', paraSpaceAfter: 5, lineSpacingMultiple: 1.05 });
   }
 
   // ══════════ DRE ══════════
   if (comDreTab) {
-    const snap = await _pptDreDados(ano, mesRef);
+    const snap = await getDre();
     divisor('Demonstração do Resultado', `${mesNome} e acumulado de ${acumTxt}`);
     if (!snap) {
       const s = pptx.addSlide({ masterName: 'NONES' });
@@ -14289,6 +14711,118 @@ async function _pptMontar({ ano, mesRef, nome, subt, autor, comDreTab, comDre, c
       }
     }
   }
+  // ════════ ORÇADO × REALIZADO (Projeção do DRE) ════════
+  if (comOrc) {
+    const o = await getOrc();
+    const oNext = await _pptOrcamento(ano + 1, 12);
+    divisor('Orçado × Realizado', o ? `Projeção do DRE ${ano} comparada ao realizado · ${acumTxt}` : `Orçamento ${ano + 1}`);
+    if (!o && !oNext) {
+      const s = pptx.addSlide({ masterName: 'NONES' });
+      titulo(s, 'Orçado × realizado', 'Sem orçamento lançado', `Lance a projeção em DRE → Projeção do DRE (anos ${ano} e ${ano + 1}) para incluir esta seção.`);
+    }
+    const estiloO = (e, fin) => e.g.id === fin ? { fill: { color: C.esc }, color: 'FFFFFF', bold: true }
+      : e.tipo === 'subtotal' ? { fill: { color: 'FFF7ED' }, color: '9A3412', bold: true }
+      : e.tipo === 'percentual' ? { fill: { color: 'FFFFFF' }, color: C.cinza, italic: true }
+      : { fill: { color: 'FFFFFF' }, color: C.txt };
+    const fmtL = (e, x) => x == null || (e.tipo !== 'percentual' && Math.abs(x) < 0.005) ? '—' : (e.tipo === 'percentual' ? pct(x) : brl(x));
+    if (o) {
+      const { Cy, Ca, R, est, finalId } = o;
+      const temReal = m => Object.values(R.vg).some(a => Math.abs(a[m]) > 0.005);
+      const linhasO = est.filter(e => !(e.g.id === R.varId && R.cpvId));
+      // Slide: tabela mês e acumulado
+      {
+        const s = pptx.addSlide({ masterName: 'NONES' });
+        titulo(s, `Orçado × realizado · ${periodoTxt}`, `Projeção do DRE: ${mesNome} e acumulado`, '% ating. = realizado ÷ orçado · verde = favorável (receita e resultado acima, custos abaixo do orçado)');
+        const g = R.grupoBaseId;
+        const rP = (Cy.proj[g] || {}).total || 0, rR = (Cy.real[g] || {}).total || 0;
+        const fP = finalId ? (Cy.proj[finalId] || {}).total || 0 : 0, fR = finalId ? (Cy.real[finalId] || {}).total || 0 : 0;
+        const nomeFin = finalId ? (db.dre_grupos.find(x => x.id === finalId) || {}).nome : 'Resultado';
+        const aR = pctAt(rR, rP), aF = pctAt(fR, fP);
+        kpis(s, [
+          { lbl: 'Receita acumulada · orçado', val: brl(rP), sub: `realizado ${brl(rR)}`, borda: C.cinza },
+          { lbl: 'Receita · atingimento', val: aR == null ? '—' : pct(aR), cor: aR >= 100 ? C.verdeE : C.vermE, sub: `${rR - rP >= 0 ? '+' : '−'}${brl(Math.abs(rR - rP))} vs orçado`, borda: aR >= 100 ? C.verde : C.verm },
+          { lbl: `${nomeFin} · orçado`, val: brl(fP), cor: corSin(fP), sub: `realizado ${brl(fR)}`, borda: C.cinza },
+          { lbl: `${nomeFin} · diferença`, val: (fR - fP >= 0 ? '▲ ' : '▼ ') + brl(Math.abs(fR - fP)), cor: corSin(fR - fP), sub: aF == null || fP <= 0 ? 'realizado − orçado' : `${pct(aF)} do orçado`, borda: fR >= fP ? C.verde : C.verm }
+        ], 1.4, 0.95);
+        const tm = temReal(mesRef);
+        const rows = [[thL('Conta'), tabHead(`Orçado ${MESES_ABR[mesRef]}`), tabHead(`Realizado ${MESES_ABR[mesRef]}`), tabHead('% ating.'), tabHead('Orçado acum.'), tabHead('Realizado acum.'), tabHead('% ating.'), tabHead('Diferença')]];
+        linhasO.forEach(e => {
+          const st = estiloO(e, finalId);
+          const pm = (Cy.proj[e.g.id] || {})[mesRef], rm = (Cy.real[e.g.id] || {})[mesRef];
+          const pa = (Cy.proj[e.g.id] || {}).total, ra = (Cy.real[e.g.id] || {}).total;
+          const atg = (p, r, ok) => {
+            if (!ok || p == null || r == null) return { t: '—', c: C.cinza2 };
+            if (e.tipo === 'percentual') { const d = r - p; return { t: (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(1).replace('.', ',') + ' p.p.', c: d >= 0 ? C.verdeE : C.vermE }; }
+            if (Math.abs(p) < 0.005) return { t: '—', c: C.cinza2 };
+            return { t: pct(r / p * 100), c: r >= p ? C.verdeE : C.vermE };
+          };
+          const am = atg(pm, rm, tm), aa = atg(pa, ra, true);
+          const fin = e.g.id === finalId;
+          const cc = c => fin ? (c === C.verdeE ? '86EFAC' : c === C.vermE ? 'FCA5A5' : 'D6D3D1') : c;
+          const dif = e.tipo === 'percentual' ? null : (ra || 0) - (pa || 0);
+          rows.push([
+            { text: e.g.nome, options: { ...st } },
+            { text: fmtL(e, pm), options: { ...st, align: 'right' } },
+            { text: tm ? fmtL(e, rm) : '—', options: { ...st, align: 'right' } },
+            { text: am.t, options: { ...st, align: 'right', bold: true, color: cc(am.c) } },
+            { text: fmtL(e, pa), options: { ...st, align: 'right' } },
+            { text: fmtL(e, ra), options: { ...st, align: 'right', bold: true } },
+            { text: aa.t, options: { ...st, align: 'right', bold: true, color: cc(aa.c) } },
+            { text: dif == null || Math.abs(dif) < 0.005 ? '—' : (dif >= 0 ? '+ ' : '− ') + brl(Math.abs(dif)), options: { ...st, align: 'right', color: cc(dif == null ? C.cinza : dif >= 0 ? C.verdeE : C.vermE) } }
+          ]);
+        });
+        const rh = Math.min(0.27, 4.35 / rows.length), fs = rh < 0.17 ? 7 : rh < 0.2 ? 8 : rh < 0.23 ? 9 : 10;
+        s.addTable(rows, { x: 0.45, y: 2.5, w: 12.43, h: rh * rows.length, colW: [3.43, 1.3, 1.3, 0.85, 1.45, 1.5, 0.85, 1.75], fontFace: FONTE, fontSize: fs, rowH: rh, valign: 'middle', border: { type: 'solid', color: 'EFEDEB', pt: 0.5 } });
+      }
+      // Slide: gráficos mensais
+      {
+        const s = pptx.addSlide({ masterName: 'NONES' });
+        titulo(s, `Orçado × realizado · ${ano}`, 'Receita e resultado mês a mês', `Barras claras: orçado · barras escuras: realizado (até ${MESES_ABR[mesRef]})`);
+        const lb = MESES_ABR.slice(1);
+        const serie = (L, id, soReal) => lb.map((_, i) => (soReal && (i + 1 > mesRef || !temReal(i + 1))) ? 0 : ((L[id] || {})[i + 1] || 0));
+        caixa(s, 0.45, 1.45, 6.1, 5.45, 'Receita bruta');
+        s.addChart(pptx.ChartType.bar, [
+          { name: 'Orçado', labels: lb, values: serie(Ca.proj, R.grupoBaseId) },
+          { name: 'Realizado', labels: lb, values: serie(Ca.real, R.grupoBaseId, true) }
+        ], { x: 0.55, y: 1.8, w: 5.9, h: 5.05, barDir: 'col', barGapWidthPct: 45, chartColors: ['FDBA74', C.lar], ...eixos, catAxisLabelFontSize: 9,
+          showLegend: true, legendPos: 'b', legendFontFace: FONTE, legendFontSize: 10 });
+        if (finalId) {
+          const nomeFin = (db.dre_grupos.find(x => x.id === finalId) || {}).nome || 'Resultado';
+          caixa(s, 6.78, 1.45, 6.1, 5.45, nomeFin);
+          s.addChart(pptx.ChartType.bar, [
+            { name: 'Orçado', labels: lb, values: serie(Ca.proj, finalId) },
+            { name: 'Realizado', labels: lb, values: serie(Ca.real, finalId, true) }
+          ], { x: 6.88, y: 1.8, w: 5.9, h: 5.05, barDir: 'col', barGapWidthPct: 45, chartColors: ['A8A29E', '1E3A8A'], ...eixos, catAxisLabelFontSize: 9,
+            showLegend: true, legendPos: 'b', legendFontFace: FONTE, legendFontSize: 10 });
+        }
+      }
+    }
+    // Orçamento do ano seguinte
+    if (oNext) {
+      const { Ca, R, est, finalId } = oNext;
+      const real = (() => { try { return _projCalcular(est, {}, _dreRealizado(ano), Array.from({ length: mesRef }, (_, i) => i + 1)); } catch (e) { return null; } })();
+      const s = pptx.addSlide({ masterName: 'NONES' });
+      titulo(s, `Orçamento ${ano + 1}`, `O que está projetado para ${ano + 1}`, `Totais do ano orçado, comparados com o realizado de ${acumTxt}`);
+      const recO = (Ca.proj[R.grupoBaseId] || {}).total || 0, recR = real ? (real.real[R.grupoBaseId] || {}).total || 0 : 0;
+      const rows = [[thL('Conta'), tabHead(`Orçado ${ano + 1}`), tabHead('% receita'), tabHead(`Realizado ${acumTxt.replace('/' + ano, '')}`), tabHead('% receita')]];
+      est.filter(e => !(e.g.id === R.varId && R.cpvId)).forEach(e => {
+        const st = estiloO(e, finalId);
+        const p = (Ca.proj[e.g.id] || {}).total, r = real ? (real.real[e.g.id] || {}).total : null;
+        const pr = (x, base) => e.tipo === 'percentual' || x == null || !base ? '' : pct(Math.abs(x) / Math.abs(base) * 100);
+        rows.push([{ text: e.g.nome, options: { ...st } }, { text: fmtL(e, p), options: { ...st, align: 'right', bold: true } }, { text: pr(p, recO), options: { ...st, align: 'right', color: e.g.id === finalId ? 'D6D3D1' : C.cinza } },
+          { text: fmtL(e, r), options: { ...st, align: 'right' } }, { text: pr(r, recR), options: { ...st, align: 'right', color: e.g.id === finalId ? 'D6D3D1' : C.cinza } }]);
+      });
+      const rh = Math.min(0.27, 5.4 / rows.length), fs = rh < 0.17 ? 7 : rh < 0.2 ? 8 : 9;
+      s.addTable(rows, { x: 0.45, y: 1.45, w: 7.3, h: rh * rows.length, colW: [2.9, 1.35, 0.8, 1.45, 0.8], fontFace: FONTE, fontSize: fs, rowH: rh, valign: 'middle', border: { type: 'solid', color: 'EFEDEB', pt: 0.5 } });
+      caixa(s, 7.95, 1.45, 4.93, 5.45, `Receita e resultado orçados · ${ano + 1}`);
+      const lb = MESES_ABR.slice(1);
+      s.addChart([
+        { type: pptx.ChartType.bar, data: [{ name: 'Receita orçada', labels: lb, values: lb.map((_, i) => (Ca.proj[R.grupoBaseId] || {})[i + 1] || 0) }], options: { chartColors: ['FDBA74'], barGapWidthPct: 40 } },
+        ...(finalId ? [{ type: pptx.ChartType.line, data: [{ name: 'Resultado orçado', labels: lb, values: lb.map((_, i) => (Ca.proj[finalId] || {})[i + 1] || 0) }], options: { chartColors: ['1E3A8A'], lineSize: 2, lineDataSymbol: 'circle', lineDataSymbolSize: 6 } }] : [])
+      ], { x: 8.05, y: 1.8, w: 4.73, h: 5.05, ...eixos, catAxisLabelFontSize: 8.5, valAxisLabelFontSize: 8, showLegend: true, legendPos: 'b', legendFontFace: FONTE, legendFontSize: 9 });
+    }
+  }
+
   // ════════ EVOLUÇÃO POR GRUPO ════════
   if (comDre) {
     const d = _evCalcular(ano);
@@ -14406,6 +14940,134 @@ async function _pptMontar({ ano, mesRef, nome, subt, autor, comDreTab, comDre, c
     });
   }
 
+  // ════════ FLUXO DE CAIXA REALIZADO (DFC) ════════
+  if (comDfc) {
+    const d = getDfc();
+    divisor('Fluxo de Caixa Realizado', `Regime de caixa: o que entrou e saiu das contas · ${acumTxt}`);
+    if (!d || !d.ultimoMes) {
+      const s = pptx.addSlide({ masterName: 'NONES' });
+      titulo(s, 'Fluxo de caixa', 'Sem movimentação de caixa no período', `Não há recebimentos ou pagamentos realizados em ${ano}.`);
+    } else {
+      const mm = Math.min(mesRef, d.ultimoMes);
+      const ms = Array.from({ length: mm }, (_, i) => i + 1);
+      const lb = ms.map(m => MESES_ABR[m]);
+      const sum = f => ms.reduce((s, m) => s + (f(m) || 0), 0);
+      const entA = sum(m => d.totEnt[m]), saiA = sum(m => d.totSai[m]), gerA = entA - saiA;
+      let menorM = 1; ms.forEach(m => { if (d.saldoFimMes[m] < d.saldoFimMes[menorM]) menorM = m; });
+      {
+        const s = pptx.addSlide({ masterName: 'NONES' });
+        titulo(s, `Fluxo de caixa · ${acumTxt}`, 'Entradas, saídas e saldo de caixa', 'Valores efetivamente recebidos e pagos, pelo mês do recebimento/pagamento · saldo conferido com os bancos');
+        kpis(s, [
+          { lbl: 'Entradas acumuladas', val: brl(entA), cor: C.verdeE, sub: `média de ${brl(entA / mm)}/mês`, borda: C.verde },
+          { lbl: 'Saídas acumuladas', val: brl(saiA), cor: C.vermE, sub: entA ? `${pct(saiA / entA * 100)} das entradas` : '—', borda: C.verm },
+          { lbl: 'Geração de caixa', val: sinal(gerA) + brl(Math.abs(gerA)), cor: corSin(gerA), sub: 'entradas − saídas', borda: gerA < 0 ? C.verm : C.verde },
+          { lbl: `Saldo em 31/12/${ano - 1}`, val: brl(d.saldoIni), sub: 'saldo inicial do ano', borda: '1E3A8A' },
+          { lbl: `Saldo no fim de ${MESES_ABR[mm]}`, val: brl(d.saldoFimMes[mm]), cor: corSin(d.saldoFimMes[mm]), sub: `menor saldo do ano: ${MESES_ABR[menorM]} · ${brl(d.saldoFimMes[menorM])}`, borda: '1E3A8A' }
+        ], 1.4, 0.98);
+        caixa(s, 0.45, 2.55, 12.43, 4.35, 'Entradas × saídas por mês e saldo de caixa no fim do mês');
+        s.addChart([
+          { type: pptx.ChartType.bar, data: [{ name: 'Entradas', labels: lb, values: ms.map(m => d.totEnt[m]) }, { name: 'Saídas', labels: lb, values: ms.map(m => d.totSai[m]) }],
+            options: { chartColors: [C.verde, C.verm], barGapWidthPct: 55 } },
+          { type: pptx.ChartType.line, data: [{ name: 'Saldo de caixa (fim do mês)', labels: lb, values: ms.map(m => d.saldoFimMes[m]) }],
+            options: { chartColors: ['1E3A8A'], lineSize: 2.25, lineDataSymbol: 'circle', lineDataSymbolSize: 7, secondaryValAxis: true, secondaryCatAxis: true,
+              showValue: true, dataLabelFormatCode: FMT0, dataLabelPosition: 't', dataLabelFontSize: 8.5, dataLabelFontBold: true, dataLabelColor: '1E3A8A' } }
+        ], { x: 0.6, y: 2.9, w: 12.1, h: 3.95, ...eixos,
+          valAxes: [
+            { showValAxisTitle: false, valAxisLabelFormatCode: FMT0, valAxisLabelFontSize: 9, valAxisLabelColor: C.cinza, valGridLine: { color: 'EFEDEB', size: 0.5 } },
+            { showValAxisTitle: false, valAxisLabelFormatCode: FMT0, valAxisLabelFontSize: 9, valAxisLabelColor: '1E3A8A', valGridLine: { style: 'none' } }
+          ],
+          catAxes: [{ catAxisTitle: '' }, { catAxisHidden: true }],
+          showLegend: true, legendPos: 'b', legendFontFace: FONTE, legendFontSize: 10 });
+      }
+      {
+        const s = pptx.addSlide({ masterName: 'NONES' });
+        titulo(s, `Fluxo de caixa · ${acumTxt}`, 'Demonstrativo do fluxo de caixa', 'Por grupo, mês a mês · regime de caixa');
+        const cab = [thL('Fluxo de caixa'), ...lb.map(tabHead), tabHead('Total')];
+        const linha = (nome, vals, tot, o) => [{ text: nome, options: { ...o } }, ...vals.map(x => ({ text: Math.abs(x) < 0.005 ? '—' : brl(x), options: { ...o, align: 'right', color: o.cor ? o.cor(x) : o.color } })),
+          { text: tot == null ? '' : Math.abs(tot) < 0.005 ? '—' : brl(tot), options: { ...o, align: 'right', bold: true, color: o.cor ? o.cor(tot || 0) : o.color } }];
+        const rows = [cab];
+        rows.push(linha('Saldo inicial', ms.map(m => d.saldoIniMes[m]), null, { italic: true, color: '1E3A8A', fill: { color: 'F8FAFC' } }));
+        rows.push([{ text: 'ENTRADAS', options: { bold: true, color: C.verdeE, fill: { color: 'F0FDF4' } } }, ...ms.map(() => ({ text: '', options: { fill: { color: 'F0FDF4' } } })), { text: '', options: { fill: { color: 'F0FDF4' } } }]);
+        d.entradaGrupos.forEach(g => { const vals = ms.map(m => d.dados[m][g.id] || 0); if (vals.some(x => Math.abs(x) > 0.005)) rows.push(linha('   ' + g.nome, vals, vals.reduce((a, b) => a + b, 0), { color: C.verdeE })); });
+        rows.push(linha('Total de entradas', ms.map(m => d.totEnt[m]), entA, { bold: true, color: C.verdeE, fill: { color: 'FAFAF9' } }));
+        rows.push([{ text: 'SAÍDAS', options: { bold: true, color: C.vermE, fill: { color: 'FEF2F2' } } }, ...ms.map(() => ({ text: '', options: { fill: { color: 'FEF2F2' } } })), { text: '', options: { fill: { color: 'FEF2F2' } } }]);
+        d.saidaGrupos.forEach(g => { const vals = ms.map(m => -(d.dados[m][g.id] || 0)); if (vals.some(x => Math.abs(x) > 0.005)) rows.push(linha('   ' + g.nome, vals, vals.reduce((a, b) => a + b, 0), { color: C.vermE })); });
+        rows.push(linha('Total de saídas', ms.map(m => -d.totSai[m]), -saiA, { bold: true, color: C.vermE, fill: { color: 'FAFAF9' } }));
+        rows.push(linha('Geração de caixa do mês', ms.map(m => d.liquido[m]), gerA, { bold: true, fill: { color: 'F5F5F4' }, cor: x => corSin(x) }));
+        if (ms.some(m => Math.abs(d.diferenca[m] || 0) >= 0.01)) rows.push(linha('Fora das contas bancárias', ms.map(m => d.diferenca[m] || 0), sum(m => d.diferenca[m]), { italic: true, color: 'B45309', fill: { color: 'FFFBEB' } }));
+        rows.push(linha('Saldo de caixa (bancos)', ms.map(m => d.saldoFimMes[m]), d.saldoFimMes[mm], { bold: true, color: '1E3A8A', fill: { color: 'EFF6FF' } }));
+        const nCol = ms.length + 2, wNome = nCol > 10 ? 2.25 : 2.9, wVal = (12.43 - wNome) / (nCol - 1);
+        const rh = Math.min(0.28, 5.35 / rows.length), fs = nCol > 11 ? 7 : nCol > 8 ? 7.8 : 9;
+        s.addTable(rows, { x: 0.45, y: 1.45, w: 12.43, h: rh * rows.length, colW: [wNome, ...Array(nCol - 1).fill(wVal)], fontFace: FONTE, fontSize: Math.min(fs, rh < 0.18 ? 7 : 9), rowH: rh, valign: 'middle', border: { type: 'solid', color: 'EFEDEB', pt: 0.5 } });
+      }
+    }
+  }
+
+  // ════════ FLUXO DE CAIXA PROJETADO (próximos 90 dias) ════════
+  if (comFfp) {
+    const f = getFfp();
+    divisor('Fluxo de Caixa Projetado', `Próximos ${f.dias} dias a partir de ${fmtDate(f.hoje)} · pelos vencimentos em aberto`);
+    const lbW = f.semanas.map(w => `${dm(w.ini)}–${dm(w.fim)}`);
+    {
+      const s = pptx.addSlide({ masterName: 'NONES' });
+      titulo(s, `Fluxo projetado · ${fmtDate(f.hoje)} a ${fmtDate(f.fim)}`, 'Para onde vai o caixa nos próximos 90 dias', 'Saldo atual dos bancos + contas a receber − contas a pagar, pela data de vencimento');
+      kpis(s, [
+        { lbl: 'Saldo hoje (bancos)', val: brl(f.saldoIni), sub: `posição em ${fmtDate(f.hoje)}`, borda: '1E3A8A' },
+        { lbl: 'A receber em 90 dias', val: brl(f.totR), cor: C.verdeE, sub: 'parcelas a vencer', borda: C.verde },
+        { lbl: 'A pagar em 90 dias', val: brl(f.totP), cor: C.vermE, sub: f.totR ? `${pct(f.totP / f.totR * 100)} do a receber` : '—', borda: C.verm },
+        { lbl: `Saldo projetado em ${dm(f.fim)}`, val: brl(f.saldoFim), cor: corSin(f.saldoFim), sub: `${f.saldoFim - f.saldoIni >= 0 ? '▲' : '▼'} ${brl(Math.abs(f.saldoFim - f.saldoIni))} no período`, borda: f.saldoFim < 0 ? C.verm : C.verde },
+        { lbl: 'Menor saldo previsto', val: brl(f.menor.v), cor: corSin(f.menor.v), sub: f.diasNeg ? `em ${fmtDate(f.menor.d)} · ${f.diasNeg} dia(s) negativo(s)` : `em ${fmtDate(f.menor.d)}`, borda: f.menor.v < 0 ? C.verm : C.lar }
+      ], 1.4, 0.98);
+      caixa(s, 0.45, 2.55, 12.43, 4.35, 'A receber × a pagar por semana e saldo projetado no fim de cada semana');
+      s.addChart([
+        { type: pptx.ChartType.bar, data: [{ name: 'A receber', labels: lbW, values: f.semanas.map(w => w.r) }, { name: 'A pagar', labels: lbW, values: f.semanas.map(w => w.p) }],
+          options: { chartColors: [C.verde, C.verm], barGapWidthPct: 50 } },
+        { type: pptx.ChartType.line, data: [{ name: 'Saldo projetado', labels: lbW, values: f.semanas.map(w => w.saldo) }],
+          options: { chartColors: ['1E3A8A'], lineSize: 2.25, lineDataSymbol: 'circle', lineDataSymbolSize: 6, secondaryValAxis: true, secondaryCatAxis: true } }
+      ], { x: 0.6, y: 2.9, w: 12.1, h: 3.95, ...eixos, catAxisLabelFontSize: 8.5,
+        valAxes: [
+          { showValAxisTitle: false, valAxisLabelFormatCode: FMT0, valAxisLabelFontSize: 9, valAxisLabelColor: C.cinza, valGridLine: { color: 'EFEDEB', size: 0.5 } },
+          { showValAxisTitle: false, valAxisLabelFormatCode: FMT0, valAxisLabelFontSize: 9, valAxisLabelColor: '1E3A8A', valGridLine: { style: 'none' } }
+        ],
+        catAxes: [{ catAxisTitle: '' }, { catAxisHidden: true }],
+        showLegend: true, legendPos: 'b', legendFontFace: FONTE, legendFontSize: 10 });
+    }
+    {
+      const s = pptx.addSlide({ masterName: 'NONES' });
+      titulo(s, `Fluxo projetado · ${fmtDate(f.hoje)} a ${fmtDate(f.fim)}`, 'Semana a semana', 'Saldo projetado acumulado a partir do saldo atual dos bancos');
+      const rows = [[thL('Semana'), tabHead('A receber'), tabHead('A pagar'), tabHead('Resultado'), tabHead('Saldo projetado')]];
+      f.semanas.forEach((w, i) => {
+        const fill = { color: w.saldo < 0 ? 'FEF2F2' : (i % 2 ? 'FFFFFF' : C.fundo) }, res = w.r - w.p;
+        rows.push([
+          { text: `${i + 1}ª · ${dm(w.ini)} a ${dm(w.fim)}`, options: { fill, bold: true, color: C.txt } },
+          { text: Math.abs(w.r) > 0.005 ? brl(w.r) : '—', options: { fill, align: 'right', color: C.verdeE } },
+          { text: Math.abs(w.p) > 0.005 ? brl(w.p) : '—', options: { fill, align: 'right', color: C.vermE } },
+          { text: (res < 0 ? '− ' : '+ ') + brl(Math.abs(res)), options: { fill, align: 'right', color: corSin(res) } },
+          { text: brl(w.saldo), options: { fill, align: 'right', bold: true, color: w.saldo < 0 ? C.vermE : '1E3A8A' } }
+        ]);
+      });
+      rows.push([{ text: 'Total 90 dias', options: { bold: true, fill: { color: C.esc }, color: 'FFFFFF' } },
+        { text: brl(f.totR), options: { bold: true, align: 'right', fill: { color: C.esc }, color: '86EFAC' } },
+        { text: brl(f.totP), options: { bold: true, align: 'right', fill: { color: C.esc }, color: 'FCA5A5' } },
+        { text: (f.totR - f.totP < 0 ? '− ' : '+ ') + brl(Math.abs(f.totR - f.totP)), options: { bold: true, align: 'right', fill: { color: C.esc }, color: f.totR - f.totP < 0 ? 'FCA5A5' : '86EFAC' } },
+        { text: brl(f.saldoFim), options: { bold: true, align: 'right', fill: { color: C.esc }, color: 'FFFFFF' } }]);
+      s.addTable(rows, { x: 0.45, y: 1.45, w: 7.9, colW: [2.2, 1.4, 1.4, 1.4, 1.5], fontFace: FONTE, fontSize: 9.5, rowH: Math.min(0.33, 5.3 / rows.length), valign: 'middle', border: { type: 'solid', color: 'EFEDEB', pt: 0.5 } });
+      // por mês + o que ficou de fora
+      caixa(s, 8.55, 1.45, 4.33, 2.75, 'Por mês');
+      const mrows = [[thL('Mês'), tabHead('A receber'), tabHead('A pagar')]];
+      Object.keys(f.meses).sort().forEach(k => mrows.push([{ text: `${MESES_ABR[+k.slice(5)]}/${k.slice(2, 4)}`, options: { bold: true, color: C.txt } }, { text: brl(f.meses[k].r), options: { align: 'right', color: C.verdeE } }, { text: brl(f.meses[k].p), options: { align: 'right', color: C.vermE } }]));
+      s.addTable(mrows, { x: 8.7, y: 1.85, w: 4.03, colW: [1.03, 1.5, 1.5], fontFace: FONTE, fontSize: 9.5, rowH: 0.3, border: { type: 'solid', color: 'EFEDEB', pt: 0.5 } });
+      caixa(s, 8.55, 4.4, 4.33, 2.5, 'Fora da projeção (já vencidos)');
+      s.addText([
+        { text: 'A receber vencido: ', options: { color: C.cinza } }, { text: brl(f.vencRec), options: { bold: true, color: C.vermE, breakLine: true } },
+        { text: 'potencial de recuperação pela cobrança — não entra no saldo projetado.', options: { color: C.cinza2, fontSize: 9.5, breakLine: true } },
+        { text: ' ', options: { breakLine: true, fontSize: 6 } },
+        { text: 'A pagar vencido: ', options: { color: C.cinza } }, { text: brl(f.vencPag), options: { bold: true, color: 'B45309', breakLine: true } },
+        { text: 'contas em atraso a regularizar — também fora do saldo projetado.', options: { color: C.cinza2, fontSize: 9.5 } }
+      ], { x: 8.7, y: 4.8, w: 4.03, h: 2.0, fontFace: FONTE, fontSize: 11, valign: 'top' });
+    }
+  }
+
   // ════════ FLUXO DE CAIXA DIÁRIO ════════
   if (comFd) {
     const f = _pptFluxoDiario(ano, mesRef, fdBase);
@@ -14462,7 +15124,7 @@ async function _pptMontar({ ano, mesRef, nome, subt, autor, comDreTab, comDre, c
 
   // ════════ INADIMPLÊNCIA ════════
   if (comIna) {
-    const r = _pptInadimplencia(dataBase);
+    const r = getIna();
     divisor('Inadimplência', `Títulos vencidos e não recebidos · posição em ${dataBaseTxt}`);
 
     // Indicadores + faixas + situação
@@ -14549,6 +15211,72 @@ async function _pptMontar({ ano, mesRef, nome, subt, autor, comDreTab, comDre, c
         { text: `${Math.round(r.atrasoMedio)} dias`, options: { bold: true, align: 'right', fill: { color: 'F5F5F4' } } }, { text: '100%', options: { bold: true, align: 'right', fill: { color: 'F5F5F4' } } }]);
       s.addTable(rows, { x: 0.45, y: 1.45, w: 12.43, colW: [0.9, 4.1, 0.95, 1.6, 1.4, 1.2, 1.2, 1.08], fontFace: FONTE, fontSize: 9.5, rowH: 0.29,
         border: { type: 'solid', color: 'EFEDEB', pt: 0.5 }, autoPage: true, autoPageRepeatHeader: true, autoPageSlideStartY: 1.45, newSlideStartY: 1.45, autoPageCharWeight: -0.4 });
+    }
+  }
+
+  // ════════ INADIMPLÊNCIA MÊS A MÊS (Jan → mês de referência) ════════
+  if (comInaa) {
+    const hj = today();
+    const parcs = _inaAnoParcelas('', true);
+    const M = _inaAnoMeses(parcs, ano, hj), Ma = _inaAnoMeses(parcs, ano - 1, hj);
+    const ms = M.filter(r => r.m <= mesRef && r.estado !== 'futuro').map(r => r.m);
+    divisor('Inadimplência mês a mês', `Jan a ${MESES_ABR[mesRef]}/${ano} · o que venceu, como foi pago e o que segue em aberto`);
+    if (!ms.length) {
+      const s = pptx.addSlide({ masterName: 'NONES' });
+      titulo(s, 'Inadimplência mês a mês', 'Sem vencimentos no período', '');
+    } else {
+      const lb = ms.map(m => MESES_ABR[m]);
+      const sm = (arr, k) => ms.reduce((s, m) => s + (arr[m - 1][k] || 0), 0);
+      const V = sm(M, 'V'), emDia = sm(M, 'emDia'), atraso = sm(M, 'atraso'), aberto = sm(M, 'aberto');
+      const atrMed = sm(M, 'atrVal') ? sm(M, 'atrPond') / sm(M, 'atrVal') : null;
+      const i30 = sm(M, 'base30') ? sm(M, 'aberto30') / sm(M, 'base30') * 100 : null;
+      const i30a = Ma.reduce((s, r) => s + r.base30, 0) ? Ma.reduce((s, r) => s + r.aberto30, 0) / Ma.reduce((s, r) => s + r.base30, 0) * 100 : null;
+      {
+        const s = pptx.addSlide({ masterName: 'NONES' });
+        titulo(s, `Inadimplência · ${acumTxt}`, 'O que venceu em cada mês e como foi pago', 'Parcelas pelo mês de vencimento: pagas até o vencimento, pagas depois e o que segue em aberto hoje');
+        kpis(s, [
+          { lbl: 'Vencido no período', val: brl(V), sub: `${sm(M, 'n')} parcela(s)`, borda: C.cinza },
+          { lbl: 'Pago em dia', val: V ? pct(emDia / V * 100) : '—', cor: V && emDia / V >= .85 ? C.verdeE : 'C2410C', sub: `${brl(emDia)} até o vencimento`, borda: C.verde },
+          { lbl: 'Pago com atraso', val: brl(atraso), cor: 'B45309', sub: atrMed == null ? '—' : `atraso médio de ${Math.round(atrMed)} dias`, borda: 'F59E0B' },
+          { lbl: 'Em aberto hoje', val: brl(aberto), cor: C.vermE, sub: V ? `índice de ${pct(aberto / V * 100)}` : '—', borda: C.verm },
+          { lbl: 'Índice D+30', val: i30 == null ? '—' : pct(i30), cor: i30 > 10 ? C.vermE : i30 > 5 ? 'C2410C' : C.verdeE, sub: i30a == null ? 'sem base no ano anterior' : `${ano - 1}: ${pct(i30a)} (${i30 - i30a >= 0 ? '▲' : '▼'} ${Math.abs(i30 - i30a).toFixed(1).replace('.', ',')} p.p.)`, borda: '9A3412' }
+        ], 1.4, 0.98);
+        caixa(s, 0.45, 2.55, 12.43, 4.35, null);
+        s.addChart([
+          { type: pptx.ChartType.bar, data: [
+              { name: 'Pago em dia', labels: lb, values: ms.map(m => M[m - 1].emDia) },
+              { name: 'Pago com atraso', labels: lb, values: ms.map(m => M[m - 1].atraso) },
+              { name: 'Em aberto hoje', labels: lb, values: ms.map(m => M[m - 1].aberto) }],
+            options: { chartColors: ['22C55E', 'F59E0B', 'DC2626'], barGrouping: 'stacked', barGapWidthPct: 45 } },
+          { type: pptx.ChartType.line, data: [{ name: 'Índice de inadimplência atual (%)', labels: lb, values: ms.map(m => (M[m - 1].idx || 0) / 100) }],
+            options: { chartColors: [C.esc], lineSize: 2, lineDataSymbol: 'circle', lineDataSymbolSize: 6, secondaryValAxis: true, secondaryCatAxis: true,
+              showValue: true, dataLabelFormatCode: '0.0%', dataLabelPosition: 't', dataLabelFontSize: 8.5, dataLabelFontBold: true, dataLabelColor: C.esc } }
+        ], { x: 0.6, y: 2.7, w: 12.1, h: 4.15, ...eixos,
+          valAxes: [
+            { showValAxisTitle: false, valAxisLabelFormatCode: FMT0, valAxisLabelFontSize: 9, valAxisLabelColor: C.cinza, valGridLine: { color: 'EFEDEB', size: 0.5 } },
+            { showValAxisTitle: false, valAxisLabelFormatCode: '0%', valAxisLabelFontSize: 9, valAxisLabelColor: C.esc, valAxisMinVal: 0, valGridLine: { style: 'none' } }
+          ],
+          catAxes: [{ catAxisTitle: '' }, { catAxisHidden: true }],
+          showLegend: true, legendPos: 'b', legendFontFace: FONTE, legendFontSize: 10 });
+      }
+      {
+        const ontem = (() => { const [y, m, dd] = hj.split('-').map(Number); const x = new Date(y, m - 1, dd - 1); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; })();
+        const P = ms.map(m => _inaAnoPosicao(parcs, M[m - 1].estado === 'parcial' ? ontem : M[m - 1].fim));
+        const s = pptx.addSlide({ masterName: 'NONES' });
+        titulo(s, `Inadimplência · ${acumTxt}`, 'Carteira vencida e índice D+30', 'Saldo vencido e não pago no último dia de cada mês · D+30 comparado com o ano anterior');
+        caixa(s, 0.45, 1.45, 6.6, 5.45, 'Carteira vencida no fim do mês, por faixa de atraso');
+        s.addChart(pptx.ChartType.bar, INA_FAIXAS.map((fx, i) => ({ name: fx.lbl, labels: lb, values: P.map(p => p.faixas[i]) })), {
+          x: 0.55, y: 1.8, w: 6.4, h: 5.05, barDir: 'col', barGrouping: 'stacked', barGapWidthPct: 40, chartColors: INA_FAIXAS.map(fx => fx.cor.replace('#', '').toUpperCase()),
+          ...eixos, catAxisLabelFontSize: 9, showLegend: true, legendPos: 'b', legendFontFace: FONTE, legendFontSize: 8.5 });
+        caixa(s, 7.25, 1.45, 5.63, 5.45, `Índice D+30 · ${ano} × ${ano - 1}`);
+        const lb12 = MESES_ABR.slice(1);
+        s.addChart(pptx.ChartType.line, [
+          { name: `D+30 ${ano}`, labels: lb12, values: M.map(r => r.m <= mesRef && r.idx30 != null ? r.idx30 / 100 : null) },
+          { name: `D+30 ${ano - 1}`, labels: lb12, values: Ma.map(r => r.idx30 != null ? r.idx30 / 100 : null) }
+        ], { x: 7.35, y: 1.8, w: 5.43, h: 5.05, chartColors: ['DC2626', 'A8A29E'], lineSize: 2, lineDataSymbol: 'circle', lineDataSymbolSize: 6,
+          ...eixos, valAxisLabelFormatCode: '0%', catAxisLabelFontSize: 9, showLegend: true, legendPos: 'b', legendFontFace: FONTE, legendFontSize: 9.5,
+          showValue: false });
+      }
     }
   }
 
@@ -15017,6 +15745,749 @@ async function excluirDoDetalheDre(tipo, id) {
   const termo = busca ? busca.value : '';
   _dreDetReabrir();
   if (busca && termo) { busca.value = termo; _dreDetFiltrar(); }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// EXPORTAÇÃO PARA EXCEL "IGUAL À TELA"
+// Lê a(s) tabela(s) exibida(s) — com as cores, negritos, recuos, células
+// mescladas e os campos digitados — e gera um .xlsx com números de verdade
+// (R$, %, inteiros), pronto para somar e filtrar no Excel.
+// ══════════════════════════════════════════════════════════════════
+let _excelJsPromise = null;
+function ensureExcelJs() {
+  if (window.ExcelJS) return Promise.resolve(true);
+  if (_excelJsPromise) return _excelJsPromise;
+  const fontes = [
+    'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js',
+    'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js'
+  ];
+  _excelJsPromise = new Promise(resolve => {
+    const tentar = i => {
+      if (i >= fontes.length) { _excelJsPromise = null; resolve(false); return; }
+      const tag = document.createElement('script');
+      tag.src = fontes[i];
+      tag.onload = () => resolve(!!window.ExcelJS);
+      tag.onerror = () => { tag.remove(); tentar(i + 1); };
+      document.head.appendChild(tag);
+    };
+    tentar(0);
+  });
+  return _excelJsPromise;
+}
+
+const _XL_FMT_BRL = '"R$" #,##0.00;[Red]-"R$" #,##0.00;"–"';
+function _xlCor(css) {
+  const m = /rgba?\(([^)]+)\)/.exec(css || '');
+  if (!m) return null;
+  const p = m[1].split(',').map(s => parseFloat(s));
+  const a = p.length > 3 ? p[3] : 1;
+  if (!(a > 0.04)) return null;
+  const mix = c => Math.round(c * a + 255 * (1 - a));
+  return 'FF' + [p[0], p[1], p[2]].map(c => mix(c).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+// Fundo efetivo da célula (sobe até a linha/tabela quando a célula é transparente)
+function _xlFundo(el, limite) {
+  for (let e = el; e && e !== limite.parentElement; e = e.parentElement) {
+    const c = _xlCor(getComputedStyle(e).backgroundColor);
+    if (c) return c;
+  }
+  return null;
+}
+// Converte o texto exibido em número: "+ R$ 1.234,56", "− R$ 9,00", "(1.234,56)", "12,5%", "1.234"
+function _xlNumero(txt) {
+  let t = String(txt || '').replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
+  if (!t || /^[—–-]$/.test(t)) return null;
+  let neg = false;
+  if (/^\(.*\)$/.test(t)) { neg = true; t = t.slice(1, -1).trim(); }
+  if (/^[−\-]/.test(t)) { neg = !neg; t = t.replace(/^[−\-]\s*/, ''); }
+  else if (/^\+/.test(t)) t = t.replace(/^\+\s*/, '');
+  let tipo = 'num';
+  if (/^R\$/.test(t)) { tipo = 'brl'; t = t.replace(/^R\$\s*/, ''); if (/^[−\-]/.test(t)) { neg = !neg; t = t.replace(/^[−\-]\s*/, ''); } }
+  if (/%$/.test(t)) { if (tipo === 'brl') return null; tipo = 'pct'; t = t.replace(/\s*%$/, ''); if (/^\d+\.\d{1,2}$/.test(t)) t = t.replace('.', ','); }
+  if (!/^(\d{1,3}(\.\d{3})+|\d+)(,\d+)?$/.test(t)) return null;
+  const dec = (t.split(',')[1] || '').length;
+  let n = parseFloat(t.replace(/\./g, '').replace(',', '.'));
+  if (!isFinite(n)) return null;
+  if (neg) n = -n;
+  if (tipo === 'pct') return { v: Math.round(n * 1e4) / 1e6, fmt: dec >= 2 ? '0.00%' : (dec === 1 ? '0.0%' : '0%') };
+  if (tipo === 'brl') return { v: n, fmt: _XL_FMT_BRL };
+  return { v: n, fmt: dec ? '#,##0.' + '0'.repeat(Math.min(dec, 4)) : '#,##0' };
+}
+function _xlTexto(cell) {
+  const inp = cell.querySelector('input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea');
+  if (inp) return { txt: inp.tagName === 'SELECT' ? ((inp.options[inp.selectedIndex] || {}).text || '') : inp.value, campo: inp };
+  let t = (cell.innerText || cell.textContent || '');
+  t = t.replace(/[▸▾▶▼↕▲]/g, '').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
+  return { txt: t, campo: null };
+}
+
+// tabelas: elemento <table>, contêiner com tabelas, ou lista deles
+async function exportarExcelTela({ tabelas, titulo, subtitulo, aba, arquivo, notas }) {
+  const lista = [];
+  (Array.isArray(tabelas) ? tabelas : [tabelas]).forEach(el => {
+    if (!el) return;
+    if (el.tagName === 'TABLE') lista.push(el); else el.querySelectorAll('table').forEach(t => lista.push(t));
+  });
+  const visiveis = lista.filter(t => t.offsetParent !== null || getComputedStyle(t).display !== 'none').filter(t => t.rows.length);
+  if (!visiveis.length) { alert('Não há tabela na tela para exportar. Gere o relatório primeiro.'); return false; }
+  const ok = await ensureExcelJs();
+  if (!ok) { alert('Não foi possível carregar o gerador de Excel. Verifique a conexão com a internet e tente de novo.'); return false; }
+
+  const wb = new ExcelJS.Workbook();
+  wb.creator = 'Sistema de Gestão Financeira';
+  wb.created = new Date();
+  const ws = wb.addWorksheet((aba || 'Relatório').replace(/[\\/*?:\[\]]/g, ' ').slice(0, 31), {
+    views: [{ showGridLines: false }],
+    pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9, margins: { left: .4, right: .4, top: .5, bottom: .5, header: .2, footer: .2 } }
+  });
+
+  // Cabeçalho do relatório
+  let empresa = '';
+  try { empresa = empresaNome(empresaAtual()); } catch (e) {}
+  const agora = new Date();
+  const geradoEm = `${String(agora.getDate()).padStart(2, '0')}/${String(agora.getMonth() + 1).padStart(2, '0')}/${agora.getFullYear()} ${String(agora.getHours()).padStart(2, '0')}:${String(agora.getMinutes()).padStart(2, '0')}`;
+  let r = 1;
+  ws.getCell(r, 1).value = titulo || 'Relatório';
+  ws.getCell(r, 1).font = { name: 'Calibri', size: 15, bold: true, color: { argb: 'FF1C1917' } };
+  ws.getRow(r).height = 22; r++;
+  if (subtitulo) { ws.getCell(r, 1).value = subtitulo; ws.getCell(r, 1).font = { name: 'Calibri', size: 10, color: { argb: 'FF57534E' } }; r++; }
+  ws.getCell(r, 1).value = `${empresa ? empresa + ' · ' : ''}Gerado em ${geradoEm}`;
+  ws.getCell(r, 1).font = { name: 'Calibri', size: 9, italic: true, color: { argb: 'FFA8A29E' } };
+  r += 2;
+
+  const larguras = [];
+  const borda = { style: 'thin', color: { argb: 'FFE7E5E4' } };
+  let congelar = null;
+
+  visiveis.forEach((tab, ti) => {
+    const ocupado = {};             // "linha:coluna" já usada por mescla
+    const ini = r;
+    let ultimaCab = null;
+    [...tab.rows].forEach(tr => {
+      if (getComputedStyle(tr).display === 'none') return;
+      const ehCab = tr.parentElement && tr.parentElement.tagName === 'THEAD';
+      let c = 1;
+      [...tr.cells].forEach(cell => {
+        const cs = getComputedStyle(cell);
+        if (cs.display === 'none') return;
+        while (ocupado[r + ':' + c]) c++;
+        const cs1 = Math.max(1, cell.colSpan || 1), rs1 = Math.max(1, cell.rowSpan || 1);
+        const { txt, campo } = _xlTexto(cell);
+        const xc = ws.getCell(r, c);
+        const num = (!ehCab && cell.tagName !== 'TH' && c > 1) || (!ehCab && campo) ? _xlNumero(txt) : null;
+        if (num && campo && num.fmt === '#,##0.00') num.fmt = _XL_FMT_BRL;   // campos digitados são valores em R$
+        if (num) { xc.value = num.v; xc.numFmt = num.fmt; }
+        else xc.value = txt;
+
+        // Estilo a partir do que está na tela
+        const alvo = campo || cell.querySelector('.dfc-val-neg,.dfc-val-pos,.dfc-val-zero,b,strong,span') || cell;
+        const csA = getComputedStyle(alvo);
+        const peso = parseInt(cs.fontWeight) >= 600 || parseInt(csA.fontWeight) >= 600;
+        const px = parseFloat(cs.fontSize) || 12;
+        const cor = _xlCor(csA.color) || _xlCor(cs.color) || 'FF1F2937';
+        xc.font = { name: 'Calibri', size: Math.max(8, Math.min(13, Math.round(px * 0.8 * 2) / 2)), bold: peso || ehCab, italic: cs.fontStyle === 'italic', color: { argb: cor } };
+        const fundo = campo ? 'FFFFFBEB' : _xlFundo(cell, tab);
+        // Em fundo escuro, o vermelho automático do formato fica ilegível: usa a cor da tela
+        if (num && fundo && num.fmt === _XL_FMT_BRL) {
+          const lum = (parseInt(fundo.slice(2, 4), 16) * .299 + parseInt(fundo.slice(4, 6), 16) * .587 + parseInt(fundo.slice(6, 8), 16) * .114) / 255;
+          if (lum < .45) xc.numFmt = '"R$" #,##0.00;-"R$" #,##0.00;"–"';
+        }
+        if (fundo && fundo !== 'FFFFFFFF') xc.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: fundo } };
+        const alinh = cs.textAlign === 'right' || cs.textAlign === 'end' ? 'right' : (cs.textAlign === 'center' ? 'center' : 'left');
+        const recuo = c === 1 ? Math.max(0, Math.min(8, Math.round((parseFloat(cs.paddingLeft) - 12) / 10))) : 0;
+        xc.alignment = { horizontal: num ? 'right' : alinh, vertical: 'middle', wrapText: ehCab || txt.includes('\n'), indent: recuo || undefined };
+        const bTop = parseFloat(cs.borderTopWidth) >= 1.5 ? { style: 'medium', color: { argb: _xlCor(cs.borderTopColor) || 'FFD6D3D1' } } : borda;
+        const bBot = parseFloat(cs.borderBottomWidth) >= 1.5 ? { style: 'medium', color: { argb: _xlCor(cs.borderBottomColor) || 'FFD6D3D1' } } : borda;
+        xc.border = { top: bTop, bottom: bBot, left: borda, right: borda };
+
+        if (cs1 > 1 || rs1 > 1) {
+          ws.mergeCells(r, c, r + rs1 - 1, c + cs1 - 1);
+          for (let i = 0; i < rs1; i++) for (let j = 0; j < cs1; j++) ocupado[(r + i) + ':' + (c + j)] = true;
+        }
+        // Largura da coluna pelo conteúdo exibido
+        const exib = num ? (num.fmt === _XL_FMT_BRL ? fmtBRL(num.v).length + 1 : String(txt).length) : Math.max(...String(txt).split('\n').map(s => s.length));
+        if (cs1 === 1) larguras[c] = Math.max(larguras[c] || 0, exib);
+        c += cs1;
+      });
+      ws.getRow(r).height = ehCab ? 20 : 17;
+      if (ehCab) ultimaCab = r;
+      r++;
+    });
+    if (ti === 0 && ultimaCab) congelar = { linha: ultimaCab, ini };
+    r += 2;
+  });
+
+  larguras.forEach((w, i) => { if (i) ws.getColumn(i).width = Math.max(i === 1 ? 18 : 9, Math.min(i === 1 ? 48 : 22, (w || 8) + 2)); });
+  if (congelar) ws.views = [{ state: 'frozen', xSplit: 1, ySplit: congelar.linha, showGridLines: false }];
+  if (notas) {
+    (Array.isArray(notas) ? notas : [notas]).forEach(n => { ws.getCell(r, 1).value = n; ws.getCell(r, 1).font = { name: 'Calibri', size: 9, italic: true, color: { argb: 'FF78716C' } }; r++; });
+  }
+
+  const buf = await wb.xlsx.writeBuffer();
+  const nome = ((arquivo || titulo || 'Relatorio').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '')) + '.xlsx';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  a.download = nome;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  return true;
+}
+
+// Texto da opção escolhida num <select> (para o subtítulo do Excel)
+function _xlSel(id) { const s = document.getElementById(id); return s && s.options[s.selectedIndex] ? s.options[s.selectedIndex].text : ''; }
+function _xlBotaoAguarde(btn, fn) {
+  return async () => {
+    const txt = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.innerHTML = 'Gerando Excel…'; }
+    try { await fn(); } catch (e) { console.error(e); alert('Erro ao gerar o Excel: ' + (e && e.message ? e.message : e)); }
+    finally { if (btn) { btn.disabled = false; btn.innerHTML = txt; } }
+  };
+}
+
+function exportarDreExcel(btn) {
+  return _xlBotaoAguarde(btn, async () => {
+    const ano = (document.getElementById('dre-ano') || {}).value;
+    if (!ano) { alert('Selecione o ano do DRE.'); return; }
+    const meses = [];
+    for (let m = 1; m <= 12; m++) { const c = document.getElementById('dre-mes-' + m); if (!c || c.checked) meses.push(MESES_ABR[m]); }
+    await exportarExcelTela({
+      tabelas: document.getElementById('dre-tabela-wrap'),
+      titulo: `DRE — Demonstração do Resultado ${ano}`,
+      subtitulo: `Base de apuração: ${_xlSel('dre-base')} · Meses: ${meses.length === 12 ? 'Jan a Dez' : meses.join(', ')}`,
+      aba: `DRE ${ano}`, arquivo: `DRE_${ano}`
+    });
+  })();
+}
+function exportarDfcExcel(btn) {
+  return _xlBotaoAguarde(btn, async () => {
+    const ano = (document.getElementById('dfc-ano') || {}).value;
+    if (!ano) { alert('Selecione o ano do fluxo de caixa.'); return; }
+    await exportarExcelTela({
+      tabelas: document.getElementById('dfc-tabela-wrap'),
+      titulo: `Demonstrativo de Fluxo de Caixa ${ano}`,
+      subtitulo: 'Realizado (regime de caixa): valores efetivamente recebidos e pagos, pelo mês do recebimento/pagamento',
+      aba: `DFC ${ano}`, arquivo: `Fluxo_de_Caixa_${ano}`
+    });
+  })();
+}
+function exportarFluxoDiarioExcel(btn) {
+  return _xlBotaoAguarde(btn, async () => {
+    const per = [_xlSel('fd-mes'), _xlSel('fd-ano')].filter(Boolean).join(' / ');
+    const extra = [_xlSel('fd-base'), _xlSel('fd-banco')].filter(Boolean).join(' · ');
+    await exportarExcelTela({
+      tabelas: document.getElementById('fluxo-diario-wrap'),
+      titulo: `Fluxo de Caixa Diário${per ? ' — ' + per : ''}`, subtitulo: extra,
+      aba: 'Fluxo diário', arquivo: `Fluxo_de_Caixa_Diario_${per}`
+    });
+  })();
+}
+function exportarFluxoFuturoExcel(btn) {
+  return _xlBotaoAguarde(btn, async () => {
+    await exportarExcelTela({
+      tabelas: document.getElementById('fluxo-futuro-wrap'),
+      titulo: 'Fluxo de Caixa Futuro', subtitulo: `${_xlSel('ff-horizonte')} · por vencimento${(document.getElementById('ff-usar-saldo') || {}).checked ? ' · partindo do saldo atual das contas' : ''}`,
+      aba: 'Fluxo futuro', arquivo: `Fluxo_de_Caixa_Futuro_${today()}`
+    });
+  })();
+}
+
+// ══════════════════════════════════════════════════════════════════
+// PROJEÇÃO DO DRE — orçamento mensal × realizado, com % de atingimento.
+// Guardada na tabela "config" (key = dre_projecao:{ano}), como as metas.
+// Estrutura: dreProjecao[ano] = { v: { "c:catId" | "g:grupoId": { 1..12: valor } } }
+// Valores digitados sempre positivos; o sinal vem do tipo do grupo/categoria,
+// exatamente como no DRE.
+// ══════════════════════════════════════════════════════════════════
+let dreProjecao = {};
+let _projChart = null;
+let _projSalvarTimer = null;
+let _projSnap = null;
+const PROJ_SEM = '__sem_categoria__';
+
+async function carregarDreProjecao() {
+  try {
+    const rows = await sbFetch('config', 'GET', null, '?key=like.dre_projecao:*');
+    dreProjecao = {};
+    (rows || []).forEach(c => {
+      const ano = c.key.split(':')[1];
+      try { const v = JSON.parse(c.value) || {}; dreProjecao[ano] = { v: v.v || {}, atualizado: v.atualizado || '', usuario: v.usuario || '' }; }
+      catch (e) { dreProjecao[ano] = { v: {} }; }
+    });
+  } catch (e) { console.error('Erro ao carregar a projeção do DRE:', e); }
+}
+async function salvarDreProjecaoAno(ano) {
+  const key = 'dre_projecao:' + ano;
+  const reg = dreProjecao[ano] || { v: {} };
+  reg.atualizado = new Date().toISOString();
+  reg.usuario = (typeof _usuarioAtual === 'function') ? _usuarioAtual() : '';
+  const value = JSON.stringify(reg);
+  const existentes = await sbFetch('config', 'GET', null, `?key=eq.${encodeURIComponent(key)}&select=id`);
+  if (existentes === null) return false;
+  if (existentes.length) return !!(await sbFetch('config', 'PATCH', { value }, `?key=eq.${encodeURIComponent(key)}`));
+  return !!(await sbFetch('config', 'POST', { id: uid(), key, value }));
+}
+function _projStatus(txt, cls) {
+  const el = document.getElementById('proj-status');
+  if (el) { el.textContent = txt; el.className = 'proj-status ' + (cls || ''); }
+}
+function _projAgendarSalvar(ano) {
+  _projStatus('Salvando…', 'sv');
+  clearTimeout(_projSalvarTimer);
+  _projSalvarTimer = setTimeout(async () => {
+    const ok = await salvarDreProjecaoAno(ano);
+    _projStatus(ok ? `Salvo às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : 'Erro ao salvar — tente de novo', ok ? 'ok' : 'err');
+  }, 700);
+}
+
+// Realizado de um ano com as MESMAS regras do DRE (base de apuração e filtro
+// "somente classificados" da tela do DRE). vg = por grupo, vc = por categoria.
+function _dreRealizado(ano) {
+  if (!window._drePrefsOk) { window._drePrefsOk = true; try { restaurarPrefsDre(); } catch (e) {} }
+  const baseDre = (document.getElementById('dre-base') || {}).value || 'competencia';
+  const somenteClassificados = !!((document.getElementById('dre-somente-classificados') || {}).checked);
+  const grupos = [...db.dre_grupos].sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
+  const gruposValor = grupos.filter(g => g.tipo === 'entrada' || g.tipo === 'saida');
+  const vg = {}, vc = {}, ve = Array(13).fill(0);
+  gruposValor.forEach(g => vg[g.id] = Array(13).fill(0));
+  const grupoBaseId = (gruposValor.find(g => g.tipo === 'entrada') || gruposValor[0] || {}).id;
+  const amortGrupoId = getGrupoAmortizacaoId();
+  const baseDoGrupo = gid => baseDre === 'vencimento' ? 'vencimento' : (baseDre === 'venc_amort' && gid && gid === amortGrupoId ? 'vencimento' : 'competencia');
+  const somaCat = (k, m, v) => { (vc[k] = vc[k] || Array(13).fill(0))[m] += v; };
+
+  db.lancreceber.forEach(l => {
+    const prodObj = db.prodvenda.find(x => x.id === l.prod);
+    const catId = l.cat_dre || (prodObj ? prodObj.cat : null);
+    if (!catId && somenteClassificados) return;
+    let gid = catId ? getDreCatGrupo(catId) : null;
+    if (!gid && !somenteClassificados) gid = grupoBaseId;
+    if (!gid || !vg[gid]) return;
+    const s = dreSinalCat(catId, gid);
+    _dreOcorrencias(l, baseDoGrupo(gid), ano, 'receber').forEach(o => {
+      vg[gid][o.mes] += o.valor * s;
+      const k = catId || (gid === grupoBaseId ? PROJ_SEM : null);
+      if (k) somaCat(k, o.mes, o.valor * s);
+    });
+  });
+  db.lancamentos.forEach(l => {
+    const prodObj = db.produtos.find(x => x.id === l.prod);
+    const catId = l.cat_dre || (prodObj ? prodObj.cat : null);
+    if (!catId) return;
+    const gid = getDreCatGrupo(catId);
+    if (!gid || !vg[gid]) return;
+    const s = dreSinalCat(catId, gid);
+    _dreOcorrencias(l, baseDoGrupo(gid), ano, 'pagar').forEach(o => { vg[gid][o.mes] += o.valor * s; somaCat(catId, o.mes, o.valor * s); });
+  });
+  // Variação de estoque digitada no DRE: somada ao CPV (mesma regra do DRE)
+  const varId = getGrupoVarEstoqueId(), cpvId = getGrupoCpvId();
+  if (varId && vg[varId]) {
+    const mapa = (dreVarEstoque || {})[ano] || {};
+    for (let m = 1; m <= 12; m++) {
+      const v = parseFloat(mapa[m]) || 0;
+      ve[m] = v;
+      vg[varId][m] = 0;
+      if (cpvId && vg[cpvId]) vg[cpvId][m] += v; else vg[varId][m] = v;
+    }
+  }
+  return { vg, vc, ve, grupoBaseId, varId, cpvId: (cpvId && vg[cpvId]) ? cpvId : null, baseDre, somenteClassificados };
+}
+
+// Linhas de digitação (por categoria; grupos sem categoria recebem o valor direto)
+function _projEstrutura(R, Rbase) {
+  const grupos = [...db.dre_grupos].sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
+  const est = [];
+  grupos.forEach(g => {
+    if (g.tipo !== 'entrada' && g.tipo !== 'saida') { est.push({ g, tipo: g.tipo }); return; }
+    const cats = (g.id === R.varId) ? [] : db.dfc_cats.filter(c => c.grupo === g.id).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+    const linhas = cats.map(c => ({ k: 'c:' + c.id, catId: c.id, nome: c.nome, sinal: dreSinalCat(c.id, g.id) }));
+    if (g.id === R.grupoBaseId && cats.length) {
+      const temSem = (R.vc[PROJ_SEM] || []).some(v => Math.abs(v) > 0.005) || !!(Rbase && (Rbase.vc[PROJ_SEM] || []).some(v => Math.abs(v) > 0.005));
+      const projSem = Object.values(((dreProjecao[_projAnoAtual()] || {}).v || {})['c:' + PROJ_SEM] || {}).some(v => v);
+      if (temSem || projSem) linhas.push({ k: 'c:' + PROJ_SEM, catId: PROJ_SEM, nome: 'Sem categoria', sinal: 1 });
+    }
+    est.push({ g, tipo: g.tipo, linhas, direto: !linhas.length, k: 'g:' + g.id });
+  });
+  return est;
+}
+function _projAnoAtual() { return parseInt((document.getElementById('proj-ano') || {}).value) || (new Date().getFullYear() + 1); }
+function _projMeses(periodo, R, ano) {
+  const um = n => [n];
+  const faixa = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  if (periodo === 'ytd') {
+    let ult = 0;
+    for (let m = 1; m <= 12; m++) if (Object.values(R.vg).some(arr => Math.abs(arr[m]) > 0.005)) ult = m;
+    const hoje = today();
+    if (+hoje.slice(0, 4) === ano) ult = Math.min(ult, +hoje.slice(5, 7));
+    return ult ? faixa(1, ult) : faixa(1, 12);
+  }
+  if (/^m\d+$/.test(periodo)) return um(+periodo.slice(1));
+  return ({ s1: faixa(1, 6), s2: faixa(7, 12), t1: faixa(1, 3), t2: faixa(4, 6), t3: faixa(7, 9), t4: faixa(10, 12) })[periodo] || faixa(1, 12);
+}
+
+// Calcula o DRE (projetado e realizado) nas colunas pedidas: meses + 'total'
+function _projCalcular(est, P, R, meses) {
+  const val = (k, m) => parseFloat(((P[k] || {})[m])) || 0;
+  const brutoProj = {}, brutoReal = {}, catProj = {}, catReal = {};
+  const cols = [...meses, 'total'];
+  est.forEach(e => {
+    if (!e.linhas) return;
+    brutoProj[e.g.id] = {}; brutoReal[e.g.id] = {};
+    cols.forEach(col => {
+      const ms = col === 'total' ? meses : [col];
+      let p = 0, r = 0;
+      ms.forEach(m => {
+        if (e.direto) p += val(e.k, m);
+        else e.linhas.forEach(l => { p += l.sinal * val(l.k, m); });
+        r += (R.vg[e.g.id] || [])[m] || 0;
+      });
+      brutoProj[e.g.id][col] = p; brutoReal[e.g.id][col] = r;
+    });
+    (e.linhas || []).forEach(l => {
+      catProj[l.k] = {}; catReal[l.k] = {};
+      cols.forEach(col => {
+        const ms = col === 'total' ? meses : [col];
+        catProj[l.k][col] = ms.reduce((s, m) => s + val(l.k, m), 0);
+        catReal[l.k][col] = ms.reduce((s, m) => s + (((R.vc[l.catId] || [])[m]) || 0) * l.sinal, 0);
+      });
+    });
+  });
+  // Variação de estoque projetada entra no CPV (igual ao DRE)
+  if (R.varId && brutoProj[R.varId]) {
+    cols.forEach(col => {
+      const v = brutoProj[R.varId][col];
+      if (R.cpvId && brutoProj[R.cpvId]) { brutoProj[R.cpvId][col] += v; brutoProj[R.varId][col] = 0; }
+      brutoReal[R.varId][col] = R.cpvId ? 0 : brutoReal[R.varId][col];
+    });
+  }
+  const linhas = (bruto) => {
+    const L = {};
+    cols.forEach(col => {
+      let acum = 0, ant = 0;
+      const base = R.grupoBaseId && bruto[R.grupoBaseId] ? bruto[R.grupoBaseId][col] : 0;
+      est.forEach(e => {
+        L[e.g.id] = L[e.g.id] || {};
+        if (e.linhas) { const s = e.tipo === 'entrada' ? bruto[e.g.id][col] : -bruto[e.g.id][col]; acum += s; ant = s; L[e.g.id][col] = s; }
+        else if (e.tipo === 'subtotal') { L[e.g.id][col] = acum; ant = acum; }
+        else if (e.tipo === 'percentual') { L[e.g.id][col] = base ? ant / base * 100 : null; }
+      });
+    });
+    return L;
+  };
+  return { cols, proj: linhas(brutoProj), real: linhas(brutoReal), brutoProj, brutoReal, catProj, catReal };
+}
+
+function _projPopularAnos() {
+  const sel = document.getElementById('proj-ano');
+  const atual = sel.value;
+  const cur = new Date().getFullYear();
+  const anos = new Set([cur - 1, cur, cur + 1, cur + 2]);
+  Object.keys(dreProjecao).forEach(a => anos.add(+a));
+  sel.innerHTML = [...anos].filter(a => a > 1990).sort((a, b) => b - a).map(a => `<option value="${a}">${a}</option>`).join('');
+  sel.value = atual && [...sel.options].some(o => o.value === atual) ? atual : String(cur + 1);
+}
+
+function renderDreProjecao() {
+  const wrap = document.getElementById('proj-tabela-wrap');
+  if (!wrap) return;
+  _projPopularAnos();
+  const ano = _projAnoAtual();
+  if (!db.dre_grupos.some(g => g.tipo === 'entrada' || g.tipo === 'saida')) {
+    wrap.innerHTML = '<div class="empty-state" style="padding:32px">Cadastre os grupos em <b>DRE → Grupos</b> para lançar a projeção.</div>';
+    return;
+  }
+  const periodo = (document.getElementById('proj-periodo') || {}).value || 'todos';
+  const mostrarReal = !!(document.getElementById('proj-mostrar-real') || {}).checked;
+  const mostrarCat = !!(document.getElementById('proj-mostrar-cat') || {}).checked;
+  const R = _dreRealizado(ano);
+  const est = _projEstrutura(R);
+  const P = (dreProjecao[ano] || {}).v || {};
+  const meses = _projMeses(periodo, R, ano);
+  const C = _projCalcular(est, P, R, meses);
+  const subtotais = est.filter(e => e.tipo === 'subtotal');
+  const finalId = subtotais.length ? subtotais[subtotais.length - 1].g.id : null;
+  const mesesComReal = new Set();
+  for (let m = 1; m <= 12; m++) if (Object.values(R.vg).some(a => Math.abs(a[m]) > 0.005)) mesesComReal.add(m);
+  _projSnap = { ano, R, est, P, C, meses, finalId, mesesComReal };
+
+  const status = document.getElementById('proj-status');
+  if (status && window._projUltAno !== ano) { status.textContent = ''; window._projUltAno = ano; }
+  if (status && !status.textContent) {
+    const reg = dreProjecao[ano];
+    status.textContent = reg && reg.atualizado ? `Atualizado em ${fmtDate(reg.atualizado.slice(0, 10))}${reg.usuario ? ' por ' + reg.usuario : ''}` : 'Sem projeção salva';
+    status.className = 'proj-status';
+  }
+
+  // ── Formatação ──
+  const num = v => (Math.abs(v) < 0.005) ? '' : v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const dash = '<span class="dfc-val-zero">—</span>';
+  const brl = v => Math.abs(v) < 0.005 ? dash : fmtDreVal(v);
+  const mag = v => Math.abs(v) < 0.005 ? dash : fmtBRL(v);
+  // % de atingimento: realizado ÷ projetado; favorável quando real ≥ projetado (valores com sinal do DRE)
+  const ating = (p, r, temReal) => {
+    if (!temReal) return `<td class="proj-pct">${dash}</td>`;
+    if (Math.abs(p) < 0.005) return `<td class="proj-pct" title="Sem valor projetado">${dash}</td>`;
+    const pct = r / p * 100;
+    if (p < 0 && r > 0 || p > 0 && r < 0) return `<td class="proj-pct ${r > p ? 'fav' : 'desf'}" title="Diferença: ${fmtBRL(r - p)}">inverteu</td>`;
+    const fav = r >= p;
+    return `<td class="proj-pct ${fav ? 'fav' : 'desf'}" title="Diferença: ${r - p >= 0 ? '+' : '−'} ${fmtBRL(Math.abs(r - p))}">${pct.toFixed(1).replace('.', ',')}%</td>`;
+  };
+  const atingCat = (p, r, sinalLinha, temReal) => ating(sinalLinha * p, sinalLinha * r, temReal);
+  const temRealCol = col => col === 'total' ? meses.some(m => mesesComReal.has(m)) : mesesComReal.has(col);
+
+  // ── Cabeçalho (2 linhas) ──
+  const sub = mostrarReal ? ['Projetado', 'Realizado', '% ating.'] : ['Projetado'];
+  const subTot = mostrarReal ? ['Total proj.', 'Total real.', '% ating.', 'Diferença'] : ['Total proj.', '% receita'];
+  let h1 = `<tr><th rowspan="2" class="proj-conta">DRE ${ano}</th>`;
+  let h2 = '<tr>';
+  meses.forEach(m => {
+    h1 += `<th colspan="${sub.length}" class="proj-mes${mesesComReal.has(m) ? ' tem-real' : ''}">${meses.length === 1 ? meses_nome(m) : MESES_ABR[m]}${mesesComReal.has(m) ? '<i title="Mês com realizado"></i>' : ''}</th>`;
+    sub.forEach((s, i) => { h2 += `<th class="proj-sub ${i === 0 ? 'p' : i === 1 ? 'r' : 'a'}">${s}</th>`; });
+  });
+  h1 += `<th colspan="${subTot.length}" class="proj-mes proj-tot-h">${meses.length === 12 ? 'Total do ano' : 'Total do período'}</th></tr>`;
+  subTot.forEach((s, i) => { h2 += `<th class="proj-sub proj-tot ${i === 0 ? 'p' : i === 1 ? 'r' : 'a'}">${s}</th>`; });
+  h2 += '</tr>';
+
+  // ── Corpo ──
+  const receitaTotProj = C.proj[R.grupoBaseId] ? C.proj[R.grupoBaseId].total : 0;
+  const inp = (k, m, v, sinalTit) => `<td class="proj-in-td"><input class="proj-in" type="text" inputmode="decimal" data-k="${k}" data-m="${m}" value="${num(v)}" placeholder="0,00" onfocus="this.select()" onchange="projSetValor(this)" onkeydown="projTecla(event,this)" title="${esc(sinalTit)}" /></td>`;
+  let corpo = '';
+  est.forEach(e => {
+    const g = e.g;
+    if (e.tipo === 'percentual') {
+      const cel = col => {
+        const p = C.proj[g.id][col], r = C.real[g.id][col];
+        const pTxt = p == null ? dash : p.toFixed(1).replace('.', ',') + '%';
+        if (!mostrarReal) return `<td>${pTxt}</td>`;
+        const rTxt = !temRealCol(col) || r == null ? dash : r.toFixed(1).replace('.', ',') + '%';
+        const dif = (temRealCol(col) && p != null && r != null) ? r - p : null;
+        return `<td>${pTxt}</td><td>${rTxt}</td><td class="proj-pct ${dif == null ? '' : dif >= 0 ? 'fav' : 'desf'}">${dif == null ? dash : (dif >= 0 ? '+' : '−') + Math.abs(dif).toFixed(1).replace('.', ',') + ' p.p.'}</td>`;
+      };
+      corpo += `<tr class="dre-row-percent"><td class="proj-conta">${esc(g.nome)}</td>${meses.map(cel).join('')}${cel('total')}<td></td></tr>`;
+      return;
+    }
+    const ehFinal = g.id === finalId;
+    const cls = e.tipo === 'subtotal' ? (ehFinal ? 'dre-row-final' : 'dre-row-subtotal') : (e.direto ? 'dfc-row-sub proj-dir' : 'dfc-row-sub proj-grp');
+    // linha do grupo/subtotal
+    const ehVarEst = g.id === R.varId && !!R.cpvId;
+    const celG = col => {
+      let p = C.proj[g.id][col], r = C.real[g.id][col];
+      if (ehVarEst) {
+        const ms2 = col === 'total' ? meses : [col];
+        p = -ms2.reduce((s, m) => s + (parseFloat((P[e.k] || {})[m]) || 0), 0);
+        r = -ms2.reduce((s, m) => s + (R.ve[m] || 0), 0);
+      }
+      const editar = e.direto && col !== 'total';
+      const pCel = editar ? inp(e.k, col, Math.abs(((P[e.k] || {})[col]) || 0) ? parseFloat(P[e.k][col]) : 0, e.tipo === 'saida' ? 'Valor positivo — será subtraído no resultado' : 'Valor projetado')
+        : (e.direto && col === 'total' ? inp(e.k, 'tot', meses.reduce((s, m) => s + (parseFloat((P[e.k] || {})[m]) || 0), 0), 'Digite um valor anual para distribuir igualmente pelos 12 meses') : `<td>${brl(p)}</td>`);
+      if (!mostrarReal) return pCel + (col === 'total' ? `<td class="proj-pct">${receitaTotProj ? (Math.abs(p) / Math.abs(receitaTotProj) * 100).toFixed(1).replace('.', ',') + '%' : dash}</td>` : '');
+      const rCel = `<td class="proj-real">${temRealCol(col) ? brl(r) : dash}</td>`;
+      const dif = col === 'total' ? `<td class="proj-dif ${r - p >= 0 ? 'fav' : 'desf'}">${temRealCol(col) ? brl(r - p) : dash}</td>` : '';
+      return pCel + rCel + ating(p, r, temRealCol(col)) + dif;
+    };
+    corpo += `<tr class="${cls}"><td class="proj-conta">${esc(g.nome)}${e.direto && g.id === R.varId ? ' <small class="proj-hint">(+ soma ao CPV / − reduz)</small>' : ''}</td>${meses.map(celG).join('')}${celG('total')}</tr>`;
+    // linhas de categoria (digitáveis)
+    if (mostrarCat && e.linhas && !e.direto) {
+      const sinalLinha = e.tipo === 'entrada' ? 1 : -1;
+      e.linhas.forEach(l => {
+        const celC = col => {
+          const p = C.catProj[l.k][col], r = C.catReal[l.k][col];
+          const pCel = col === 'total'
+            ? inp(l.k, 'tot', p, 'Digite um valor anual para distribuir igualmente pelos 12 meses')
+            : inp(l.k, col, p, l.sinal < 0 ? 'Categoria de sinal oposto ao grupo: abate do grupo' : (e.tipo === 'saida' ? 'Valor positivo — será subtraído no resultado' : 'Valor projetado'));
+          if (!mostrarReal) return pCel + (col === 'total' ? `<td class="proj-pct">${receitaTotProj && p ? (p / Math.abs(receitaTotProj) * 100).toFixed(1).replace('.', ',') + '%' : dash}</td>` : '');
+          const s = sinalLinha * l.sinal;
+          const rCel = `<td class="proj-real">${temRealCol(col) ? mag(r) : dash}</td>`;
+          const dif = col === 'total' ? `<td class="proj-dif ${s * (r - p) >= 0 ? 'fav' : 'desf'}">${temRealCol(col) ? brl(s * (r - p)) : dash}</td>` : '';
+          return pCel + rCel + atingCat(p, r, s, temRealCol(col)) + dif;
+        };
+        corpo += `<tr class="dre-cat-row proj-cat"><td class="proj-conta">${esc(l.nome)}${l.sinal < 0 ? ' <small class="proj-hint">(abate)</small>' : ''}</td>${meses.map(celC).join('')}${celC('total')}</tr>`;
+      });
+    }
+  });
+
+  wrap.innerHTML = `<table class="dfc-table proj-table"><thead>${h1}${h2}</thead><tbody>${corpo}</tbody></table>`;
+
+  const nota = document.getElementById('proj-nota');
+  if (nota) nota.innerHTML = `Realizado calculado com as mesmas regras da tela DRE: base <b>${esc(_xlSel('dre-base') || 'Competência')}</b>${R.somenteClassificados ? ', somente lançamentos classificados' : ''}. Para mudar, ajuste na tela Demonstrativo (DRE).`
+    + (mesesComReal.size ? '' : ` Ainda não há realizado em ${ano}: as colunas de realizado e % vão se preenchendo conforme os lançamentos acontecem.`);
+
+}
+function meses_nome(m) { return meses[m]; }
+
+function _projRenderKpis() {
+  const S = _projSnap; if (!S) return;
+  const { C, R, est, finalId, meses: ms, mesesComReal } = S;
+  const el = document.getElementById('proj-kpis'); if (!el) return;
+  const temReal = ms.some(m => mesesComReal.has(m));
+  // Para comparar de forma justa, o realizado só é comparado com o projetado dos meses que já têm realizado
+  const msReal = ms.filter(m => mesesComReal.has(m));
+  const somaLinha = (L, id, lista) => lista.reduce((s, m) => s + ((L[id] || {})[m] || 0), 0);
+  const rec = R.grupoBaseId;
+  const despIds = est.filter(e => e.linhas && e.tipo === 'saida').map(e => e.g.id);
+  const card = (lbl, proj, real, projComp, opt = {}) => {
+    const pct = (temReal && projComp) ? real / projComp * 100 : null;
+    const fav = pct == null ? null : (opt.custo ? real <= projComp : real >= projComp);
+    const cor = fav == null ? '#78716c' : fav ? '#15803d' : '#b91c1c';
+    const fmt = opt.pct ? (v => v == null ? '—' : v.toFixed(1).replace('.', ',') + '%') : fmtBRL;
+    const sub = !temReal ? 'Sem realizado no período ainda'
+      : opt.pct ? `Realizado ${fmt(real)} · <b style="color:${(real - projComp) >= 0 ? '#15803d' : '#b91c1c'}">${real - projComp >= 0 ? '▲' : '▼'} ${Math.abs(real - projComp).toFixed(1).replace('.', ',')} p.p.</b>`
+      : `Realizado ${fmtBRL(real)} · <b style="color:${cor}">${pct == null ? '—' : pct.toFixed(1).replace('.', ',') + '%'}</b> do projetado${msReal.length < ms.length ? ` (${msReal.length} ${msReal.length === 1 ? 'mês' : 'meses'})` : ''}`;
+    return `<div class="ev-kpi" style="border-top-color:${opt.borda || '#64748b'}"><div class="ev-kpi-lbl">${lbl}</div><div class="ev-kpi-val" style="color:${opt.cor || '#1c1917'}">${fmt(proj)}</div><div class="ev-kpi-sub">${sub}</div></div>`;
+  };
+  const recProj = (C.proj[rec] || {}).total || 0;
+  const recReal = somaLinha(C.real, rec, msReal), recProjComp = somaLinha(C.proj, rec, msReal);
+  const despProj = despIds.reduce((s, id) => s + ((C.proj[id] || {}).total || 0), 0);
+  const despReal = despIds.reduce((s, id) => s + somaLinha(C.real, id, msReal), 0);
+  const despProjComp = despIds.reduce((s, id) => s + somaLinha(C.proj, id, msReal), 0);
+  const resProj = finalId ? (C.proj[finalId] || {}).total || 0 : 0;
+  const resReal = finalId ? somaLinha(C.real, finalId, msReal) : 0;
+  const resProjComp = finalId ? somaLinha(C.proj, finalId, msReal) : 0;
+  const mgProj = recProj ? resProj / recProj * 100 : null;
+  const mgReal = recReal ? resReal / recReal * 100 : null;
+  const mgProjComp = recProjComp ? resProjComp / recProjComp * 100 : null;
+  const nomeFinal = finalId ? (db.dre_grupos.find(g => g.id === finalId) || {}).nome : 'Resultado';
+  el.innerHTML =
+    card('Receita bruta projetada', recProj, recReal, recProjComp, { borda: '#16a34a' }) +
+    card('Custos e despesas projetados', -despProj, -despReal, -despProjComp, { borda: '#dc2626', cor: '#b91c1c', custo: true }) +
+    card(esc(nomeFinal || 'Resultado') + ' projetado', resProj, resReal, resProjComp, { borda: '#ea580c', cor: resProj < 0 ? '#b91c1c' : '#1c1917' }) +
+    `<div class="ev-kpi" style="border-top-color:#1e3a8a"><div class="ev-kpi-lbl">Margem final projetada</div><div class="ev-kpi-val" style="color:#1e3a8a">${mgProj == null ? '—' : mgProj.toFixed(1).replace('.', ',') + '%'}</div><div class="ev-kpi-sub">${!temReal || mgReal == null ? 'Sem realizado no período ainda' : `Realizado ${mgReal.toFixed(1).replace('.', ',')}% · <b style="color:${mgReal - (mgProjComp || 0) >= 0 ? '#15803d' : '#b91c1c'}">${mgReal - (mgProjComp || 0) >= 0 ? '▲' : '▼'} ${Math.abs(mgReal - (mgProjComp || 0)).toFixed(1).replace('.', ',')} p.p.</b>`}</div></div>`;
+}
+
+function _projRenderGrafico() {
+  const S = _projSnap; if (!S) return;
+  if (_projChart) { try { _projChart.destroy(); } catch (e) {} _projChart = null; }
+  const cv = document.getElementById('proj-chart');
+  if (!cv || typeof Chart === 'undefined') return;
+  const { C, R, finalId, meses: ms, mesesComReal } = S;
+  const v = (L, id, m) => ((L[id] || {})[m]) || 0;
+  const curto = x => { const a = Math.abs(x); return a >= 1e6 ? (x / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mi' : a >= 1e3 ? (x / 1e3).toLocaleString('pt-BR', { maximumFractionDigits: 0 }) + ' mil' : x.toLocaleString('pt-BR', { maximumFractionDigits: 0 }); };
+  _projChart = new Chart(cv, {
+    data: { labels: ms.map(m => MESES_ABR[m]), datasets: [
+      { type: 'bar', label: 'Receita projetada', data: ms.map(m => v(C.proj, R.grupoBaseId, m)), backgroundColor: 'rgba(253,186,116,.75)', borderRadius: 4, maxBarThickness: 30, order: 2 },
+      { type: 'bar', label: 'Receita realizada', data: ms.map(m => mesesComReal.has(m) ? v(C.real, R.grupoBaseId, m) : null), backgroundColor: '#ea580c', borderRadius: 4, maxBarThickness: 30, order: 2 },
+      { type: 'line', label: 'Resultado projetado', data: ms.map(m => finalId ? v(C.proj, finalId, m) : null), borderColor: '#1c1917', borderDash: [6, 4], borderWidth: 2, pointRadius: 3, pointBackgroundColor: '#fff', tension: .3, order: 1 },
+      { type: 'line', label: 'Resultado realizado', data: ms.map(m => finalId && mesesComReal.has(m) ? v(C.real, finalId, m) : null), borderColor: '#16a34a', backgroundColor: '#16a34a', borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: '#fff', pointBorderWidth: 2, tension: .3, order: 1 }
+    ] },
+    options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, color: '#57534e', font: { size: 11 } } }, datalabels: { display: false },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.raw == null ? '—' : fmtBRL(c.raw)}` } } },
+      scales: { x: { grid: { display: false }, ticks: { color: '#44403c', font: { size: 11, weight: '600' } } },
+        y: { grid: { color: c => c.tick && c.tick.value === 0 ? '#a8a29e' : '#f1f0ee' }, ticks: { color: '#78716c', font: { size: 10 }, callback: x => 'R$ ' + curto(x) } } } }
+  });
+}
+
+// ── Edição ──
+function projSetValor(el) {
+  const ano = _projAnoAtual();
+  const k = el.dataset.k, m = el.dataset.m;
+  const v = Math.abs(parseContabil(el.value)) < 0.005 ? 0 : parseContabil(el.value);
+  const reg = dreProjecao[ano] = dreProjecao[ano] || { v: {} };
+  const linha = reg.v[k] = reg.v[k] || {};
+  if (m === 'tot') {
+    // distribui igualmente pelos 12 meses (o resto dos centavos vai para dezembro)
+    const parte = Math.floor(v / 12 * 100) / 100;
+    for (let i = 1; i <= 12; i++) linha[i] = i === 12 ? Math.round((v - parte * 11) * 100) / 100 : parte;
+    if (!v) for (let i = 1; i <= 12; i++) delete linha[i];
+  } else {
+    if (v) linha[m] = v; else delete linha[m];
+  }
+  if (!Object.keys(linha).length) delete reg.v[k];
+  _projAgendarSalvar(ano);
+  // Redesenha depois que o foco já foi para o próximo campo, e devolve o foco a ele
+  setTimeout(() => {
+    const a = document.activeElement;
+    const alvo = a && a.classList && a.classList.contains('proj-in') ? { k: a.dataset.k, m: a.dataset.m } : null;
+    renderDreProjecao();
+    if (alvo) { const n = document.querySelector(`#proj-tabela-wrap .proj-in[data-k="${alvo.k}"][data-m="${alvo.m}"]`); if (n) { n.focus(); n.select(); } }
+  }, 0);
+}
+function projTecla(ev, el) {
+  const dir = ev.key === 'Enter' || ev.key === 'ArrowDown' ? 1 : ev.key === 'ArrowUp' ? -1 : 0;
+  if (!dir) return;
+  ev.preventDefault();
+  const col = [...document.querySelectorAll(`#proj-tabela-wrap .proj-in[data-m="${el.dataset.m}"]`)];
+  const i = col.indexOf(el);
+  const prox = col[i + dir];
+  if (prox) prox.focus(); else el.blur();
+}
+
+function projAbrirPreencher(abrir) {
+  const box = document.getElementById('proj-preencher');
+  if (!box) return;
+  const mostrar = abrir === undefined ? box.hidden : !!abrir;
+  box.hidden = !mostrar;
+  if (mostrar) {
+    const ano = _projAnoAtual();
+    const sel = document.getElementById('proj-pre-base');
+    const anos = new Set();
+    db.lancreceber.forEach(l => { const d = l.dtvenda || l.dtcompra; if (d) anos.add(+d.slice(0, 4)); });
+    db.lancamentos.forEach(l => { if (l.dtcompra) anos.add(+l.dtcompra.slice(0, 4)); });
+    const lista = [...anos].filter(a => a < ano + 1 && a > 1990).sort((a, b) => b - a);
+    sel.innerHTML = lista.map(a => `<option value="${a}">${a}</option>`).join('') || `<option value="${ano - 1}">${ano - 1}</option>`;
+    sel.value = lista.includes(ano - 1) ? String(ano - 1) : String(lista[0] || ano - 1);
+  }
+}
+function projAplicarPreencher() {
+  const ano = _projAnoAtual();
+  const base = parseInt(document.getElementById('proj-pre-base').value);
+  const pr = parseContabil(document.getElementById('proj-pre-rec').value) || 0;
+  const pd = parseContabil(document.getElementById('proj-pre-desp').value) || 0;
+  const soVazios = document.getElementById('proj-pre-vazios').checked;
+  if (!base) return;
+  const R0 = _dreRealizado(base);
+  const Rano = _dreRealizado(ano);
+  const est = _projEstrutura(Rano, R0);
+  const reg = dreProjecao[ano] = dreProjecao[ano] || { v: {} };
+  const jaTem = Object.keys(reg.v).length > 0;
+  if (jaTem && !soVazios && !confirm(`Substituir os valores já lançados na projeção de ${ano} pelo realizado de ${base} com reajuste?`)) return;
+  const arred = x => Math.round(x * 100) / 100;
+  let n = 0;
+  const por = (k, m, valor, fator) => {
+    const atual = (reg.v[k] || {})[m];
+    if (soVazios && atual) return;
+    const v = arred(valor * fator);
+    reg.v[k] = reg.v[k] || {};
+    if (Math.abs(v) >= 0.005) { reg.v[k][m] = v; n++; } else delete reg.v[k][m];
+  };
+  est.forEach(e => {
+    if (!e.linhas) return;
+    const fator = 1 + (e.tipo === 'entrada' ? pr : pd) / 100;
+    for (let m = 1; m <= 12; m++) {
+      if (e.direto) {
+        let v = (R0.vg[e.g.id] || [])[m] || 0;
+        if (e.g.id === R0.varId) v = R0.ve[m] || 0;
+        else if (e.g.id === R0.cpvId) v -= R0.ve[m] || 0;   // a variação de estoque é projetada na linha própria
+        por(e.k, m, v, fator);
+      } else {
+        e.linhas.forEach(l => por(l.k, m, ((R0.vc[l.catId] || [])[m] || 0) * l.sinal, fator));
+      }
+    }
+  });
+  Object.keys(reg.v).forEach(k => { if (!Object.keys(reg.v[k]).length) delete reg.v[k]; });
+  projAbrirPreencher(false);
+  _projAgendarSalvar(ano);
+  renderDreProjecao();
+  if (!n) alert(`Não há realizado em ${base} para usar como base${soVazios ? ' (ou os campos já estavam preenchidos)' : ''}.`);
+}
+async function projLimpar() {
+  const ano = _projAnoAtual();
+  if (!dreProjecao[ano] || !Object.keys(dreProjecao[ano].v || {}).length) { alert(`Não há projeção lançada para ${ano}.`); return; }
+  if (!confirm(`Apagar TODA a projeção de ${ano}? Essa ação não pode ser desfeita.`)) return;
+  dreProjecao[ano].v = {};
+  _projAgendarSalvar(ano);
+  renderDreProjecao();
+}
+
+function exportarProjecaoExcel(btn) {
+  return _xlBotaoAguarde(btn, async () => {
+    const ano = _projAnoAtual();
+    await exportarExcelTela({
+      tabelas: document.getElementById('proj-tabela-wrap'),
+      titulo: `Projeção do DRE ${ano} — Projetado × Realizado`,
+      subtitulo: `Período: ${_xlSel('proj-periodo')} · % ating. = realizado ÷ projetado`,
+      aba: `Projecao ${ano}`, arquivo: `Projecao_DRE_${ano}`,
+      notas: [(document.getElementById('proj-nota') || {}).innerText || '']
+    });
+  })();
 }
 
 function renderDreChart(grupos, gruposValor, linhaCalc, ultimoSubtotalId) {

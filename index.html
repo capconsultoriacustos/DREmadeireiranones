@@ -382,39 +382,81 @@ th.ef-th { padding:8px 8px 8px 12px; }
   .transf-contas { grid-template-columns:1fr; }
   .transf-swap { justify-self:center; margin:-6px 0 10px; transform:rotate(90deg); }
 }
-/* Modal de detalhe do DRE: compacto, todas as colunas visíveis, com editar/excluir */
-.dre-det-modal { width:1060px; max-width:96vw; max-height:90vh; padding:20px 22px 16px; display:flex; flex-direction:column; overflow:hidden; }
-.dre-det-head { flex:none; display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px; }
-.dre-det-title { font-size:16px; font-weight:700; color:#1f2937; line-height:1.25; }
-.dre-det-sub { font-size:12px; color:#78716c; margin-top:2px; }
-.dre-det-x { flex:none; width:30px; height:30px; border:1px solid #e7e5e4; background:#fff; border-radius:8px; font-size:20px; line-height:1; color:#78716c; cursor:pointer; }
+/* Modal de detalhe do DRE: análise por competência, vencimento e pagamento */
+.dre-det-modal { width:1240px; max-width:97vw; max-height:92vh; padding:0; display:flex; flex-direction:column; overflow:hidden; border-radius:14px; }
+.dre-det-head { flex:none; display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:18px 22px 14px; border-bottom:1px solid #efedeb; background:linear-gradient(180deg,#fffaf5 0%,#fff 100%); }
+.dre-det-eyebrow { font-size:10.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#ea580c; margin-bottom:3px; }
+.dre-det-title { font-size:18px; font-weight:700; color:#1c1917; line-height:1.25; }
+.dre-det-sub { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:12px; color:#78716c; margin-top:4px; }
+.dre-det-base { display:inline-flex; align-items:center; gap:5px; padding:2px 9px; border-radius:999px; background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; font-size:11px; font-weight:600; }
+.dre-det-base::before { content:''; width:6px; height:6px; border-radius:50%; background:#ea580c; }
+.dre-det-x { flex:none; width:32px; height:32px; border:1px solid #e7e5e4; background:#fff; border-radius:8px; font-size:20px; line-height:1; color:#78716c; cursor:pointer; }
 .dre-det-x:hover { color:#1f2937; background:#faf9f7; }
-.dre-det-kpis { flex:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border:1px solid #e7e5e4; border-radius:10px; margin-bottom:12px; overflow:hidden; }
-.dre-det-kpi { padding:9px 14px; border-left:1px solid #e7e5e4; min-width:0; }
-.dre-det-kpi:first-child { border-left:none; }
-.dre-det-kpi-lbl { font-size:11px; color:#78716c; }
-.dre-det-kpi-val { font-family:'DM Mono',monospace; font-feature-settings:'tnum' 1; font-size:15px; font-weight:600; color:#1f2937; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.dre-det-tools { flex:none; display:flex; align-items:center; gap:10px; margin-bottom:8px; }
-.dre-det-tools input { flex:1; max-width:360px; padding:6px 10px; font-size:12px; border:1px solid #e7e5e4; border-radius:7px; }
+.dre-det-body { flex:1; min-height:0; display:flex; flex-direction:column; padding:14px 22px 0; }
+.dre-det-kpis { flex:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-bottom:10px; }
+.dre-det-kpi { position:relative; padding:10px 14px 11px; border:1px solid #e7e5e4; border-radius:10px; background:#fff; min-width:0; overflow:hidden; }
+.dre-det-kpi::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--kc,#d6d3d1); }
+.dre-det-kpi-lbl { font-size:11px; color:#78716c; display:flex; justify-content:space-between; gap:6px; }
+.dre-det-kpi-lbl b { font-weight:600; color:var(--kc,#57534e); }
+.dre-det-kpi-val { font-family:'DM Mono',monospace; font-feature-settings:'tnum' 1; font-size:16px; font-weight:600; color:#1c1917; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dre-det-kpi-bar { height:4px; border-radius:4px; background:#f5f5f4; margin-top:7px; overflow:hidden; display:flex; }
+.dre-det-kpi-bar span { display:block; height:100%; }
+.dre-det-ana { flex:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border:1px solid #e7e5e4; border-radius:10px; background:#faf9f7; margin-bottom:12px; }
+.dre-det-ana > div { padding:8px 14px; border-left:1px solid #e7e5e4; min-width:0; }
+.dre-det-ana > div:first-child { border-left:none; }
+.dre-det-ana-lbl { font-size:10.5px; color:#78716c; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dre-det-ana-val { font-size:13px; font-weight:700; color:#1c1917; margin-top:1px; font-feature-settings:'tnum' 1; }
+.dre-det-ana-val small { font-size:11px; font-weight:500; color:#78716c; margin-left:4px; }
+.dre-det-tools { flex:none; display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+.dre-det-tools input { flex:1; min-width:200px; max-width:340px; padding:7px 11px; font-size:12px; border:1px solid #e7e5e4; border-radius:8px; background:#fff; }
+.dre-det-tools input:focus { outline:none; border-color:#fdba74; box-shadow:0 0 0 3px #ffedd5; }
+.dre-det-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.dre-det-chip { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid #e7e5e4; background:#fff; border-radius:999px; font-size:11.5px; font-weight:500; color:#57534e; cursor:pointer; }
+.dre-det-chip i { font-style:normal; font-size:10.5px; font-weight:700; padding:0 6px; border-radius:999px; background:#f5f5f4; color:#78716c; }
+.dre-det-chip:hover { border-color:#d6d3d1; color:#1c1917; }
+.dre-det-chip.on { background:#1c1917; border-color:#1c1917; color:#fff; }
+.dre-det-chip.on i { background:rgba(255,255,255,.18); color:#fff; }
+.dre-det-chip:focus-visible { outline:2px solid #ea580c; outline-offset:1px; }
 .dre-det-cont { font-size:11px; color:#a8a29e; margin-left:auto; white-space:nowrap; }
 .dre-det-scroll { flex:1; min-height:0; overflow:auto; border:1px solid #e7e5e4; border-radius:10px; }
 .dre-det-table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:12px; }
-.dre-det-table th { position:sticky; top:0; z-index:1; background:#faf9f7; padding:7px 10px; font-size:11px; font-weight:600; color:#57534e; text-align:left; border-bottom:1px solid #e7e5e4; white-space:nowrap; }
-.dre-det-table td { padding:6px 10px; line-height:1.35; border-bottom:1px solid #f5f4f2; color:#1f2937; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; vertical-align:middle; }
-.dre-det-table tbody tr:hover td { background:#fafaf9; }
-.dre-det-table .c-data { width:96px; font-family:'DM Mono',monospace; font-feature-settings:'tnum' 1; color:#57534e; }
-.dre-det-table .c-prod { width:26%; color:#57534e; }
-.dre-det-table .c-nf { width:72px; color:#78716c; }
-.dre-det-table .c-sit { width:92px; }
-.dre-det-table .c-val { width:118px; text-align:right; font-family:'DM Mono',monospace; font-feature-settings:'tnum' 1; }
-.dre-det-table th.c-val, .dre-det-table th.c-data { font-family:inherit; color:#57534e; }
-.dre-det-table .c-acao { width:80px; text-align:right; padding-right:8px; overflow:visible; text-overflow:clip; }
+.dre-det-table th { position:sticky; top:0; z-index:1; background:#faf9f7; padding:0; font-size:10.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:#57534e; text-align:left; border-bottom:1px solid #e7e5e4; white-space:nowrap; }
+.dre-det-table th > button { all:unset; box-sizing:border-box; display:flex; align-items:center; gap:4px; width:100%; padding:9px 10px; cursor:pointer; }
+.dre-det-table th.c-val > button, .dre-det-table th.c-prazo > button { justify-content:flex-end; }
+.dre-det-table th > button:hover { color:#1c1917; }
+.dre-det-table th > button:focus-visible { outline:2px solid #ea580c; outline-offset:-2px; }
+.dre-det-table th .srt { opacity:.35; font-size:9px; }
+.dre-det-table th[aria-sort="ascending"] .srt, .dre-det-table th[aria-sort="descending"] .srt { opacity:1; color:#ea580c; }
+.dre-det-table th.is-base { color:#9a3412; background:#fff7ed; }
+.dre-det-table td { padding:7px 10px; line-height:1.3; border-bottom:1px solid #f5f4f2; color:#1f2937; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; vertical-align:middle; }
+.dre-det-table tbody tr:hover td { background:#fcfbfa; }
+.dre-det-table tbody tr.is-venc td:first-child { box-shadow:inset 3px 0 0 #dc2626; }
+.dre-det-table .dt { font-family:'DM Mono',monospace; font-feature-settings:'tnum' 1; color:#292524; font-size:12px; }
+.dre-det-table .dt.mut { color:#a8a29e; }
+.dre-det-table .sub { display:block; font-size:10.5px; color:#a8a29e; margin-top:2px; overflow:hidden; text-overflow:ellipsis; font-family:inherit; }
+.dre-det-table .sub.red { color:#b91c1c; }
+.dre-det-table .sub.amb { color:#b45309; }
+.dre-det-table .sub.grn { color:#15803d; }
+.dre-det-table .c-comp { width:100px; }
+.dre-det-table .c-venc { width:140px; }
+.dre-det-table .c-pag { width:132px; }
+.dre-det-table .c-nome .nm { font-weight:500; color:#1c1917; overflow:hidden; text-overflow:ellipsis; display:block; }
+.dre-det-table .c-prazo { width:74px; text-align:right; font-family:'DM Mono',monospace; font-feature-settings:'tnum' 1; color:#57534e; }
+.dre-det-table .c-sit { width:132px; }
+.dre-det-table .c-val { width:136px; text-align:right; font-family:'DM Mono',monospace; font-feature-settings:'tnum' 1; font-weight:500; }
+.dre-det-table .c-acao { width:72px; text-align:right; padding-right:8px; overflow:visible; text-overflow:clip; }
 .dre-det-table td.c-acao { padding-top:2px; padding-bottom:2px; }
-.dre-det-table tfoot td { position:sticky; bottom:0; background:#faf9f7; border-top:1px solid #e7e5e4; border-bottom:none; font-weight:700; padding:7px 10px; }
-.dre-det-sit { display:inline-block; padding:1px 8px; border-radius:10px; font-size:10.5px; font-weight:600; }
-.dre-det-sit.ok { background:#dcfce7; color:#166534; }
+.dre-det-table th.c-val, .dre-det-table th.c-prazo { font-family:inherit; }
+.dre-det-table td.c-val .sub { font-size:10px; }
+.dre-det-table tfoot td { position:sticky; bottom:0; background:#faf9f7; border-top:1px solid #e7e5e4; border-bottom:none; font-weight:700; padding:9px 10px; }
+.dre-det-sit { display:inline-flex; align-items:center; gap:5px; padding:2px 9px; border-radius:999px; font-size:10.5px; font-weight:600; }
+.dre-det-sit::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.8; }
+.dre-det-sit.ok  { background:#dcfce7; color:#166534; }
 .dre-det-sit.rec { background:#dbeafe; color:#1e40af; }
-.dre-det-sit.pag { background:#fee2e2; color:#991b1b; }
+.dre-det-sit.pag { background:#fef3c7; color:#92400e; }
+.dre-det-sit.ven { background:#fee2e2; color:#991b1b; }
+.dre-det-sit.par { background:#ede9fe; color:#5b21b6; }
+.dre-det-sit.aj  { background:#f5f5f4; color:#57534e; }
 .dre-det-btn { width:26px; height:26px; display:inline-flex; align-items:center; justify-content:center; border:1px solid transparent; background:none; border-radius:6px; color:#a8a29e; cursor:pointer; padding:0; }
 .dre-det-btn svg { width:14px; height:14px; }
 .dre-det-btn:hover { color:#1f2937; background:#f5f4f2; border-color:#e7e5e4; }
@@ -423,17 +465,22 @@ th.ef-th { padding:8px 8px 8px 12px; }
 .dre-det-btn:disabled { opacity:.35; cursor:default; }
 .dre-det-nota { font-size:11px; color:#a8a29e; margin-top:8px; min-height:0; }
 .dre-det-nota:empty { display:none; }
-.dre-det-foot { display:flex; justify-content:flex-end; margin-top:12px; }
+.dre-det-foot { flex:none; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 22px 16px; }
+.dre-det-legenda { font-size:11px; color:#a8a29e; }
+.dre-det-foot-btns { display:flex; gap:8px; }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+@media (max-width:1100px) {
+  .dre-det-kpis { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .dre-det-table { min-width:1040px; }
+}
 @media (max-width:760px) {
-  .dre-det-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .dre-det-kpi:nth-child(3) { border-left:none; }
-  .dre-det-kpi:nth-child(n+3) { border-top:1px solid #e7e5e4; }
-  .dre-det-table .c-prod, .dre-det-table .c-nf, .dre-det-table .c-sit { display:none; }
-  .dre-det-table .c-data { width:94px; padding-right:4px; }
-  .dre-det-table .c-acao { width:66px; }
-  .dre-det-table .c-val { width:96px; }
-  .dre-det-modal { padding:16px 14px 12px; }
+  .dre-det-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .dre-det-ana { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .dre-det-ana > div:nth-child(3) { border-left:none; }
+  .dre-det-ana > div:nth-child(n+3) { border-top:1px solid #e7e5e4; }
+  .dre-det-kpi:first-child { grid-column:1 / -1; }
+  .dre-det-head, .dre-det-body, .dre-det-foot { padding-left:14px; padding-right:14px; }
+  .dre-det-legenda { display:none; }
 }
 #dre-tabela-wrap .dre-row-final td { font-size:12px; }
 /* ── Item 4: fonte mais bonita, escopada só ao DRE ── */
@@ -518,6 +565,35 @@ th.ef-th { padding:8px 8px 8px 12px; }
 .ina-btn { border:1px solid #fecaca; background:#fff; color:#b91c1c; border-radius:7px; padding:4px 10px; font-size:11.5px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap; }
 .ina-btn:hover { background:#fef2f2; border-color:#dc2626; }
 .ina-adv { font-size:9.5px; font-weight:800; color:#7c2d12; background:#ffedd5; border-radius:10px; padding:1px 6px; margin-left:6px; vertical-align:1px; }
+/* ── Inadimplência anual (Jan–Dez) ── */
+.inaa-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+@media (max-width:1100px) { .inaa-grid { grid-template-columns:1fr; } }
+.inaa-kpis .ev-kpi-sub b { font-weight:700; margin-left:4px; }
+.inaa-ref { margin-left:auto; font-size:11.5px; color:#78716c; background:#f5f5f4; border-radius:999px; padding:4px 10px; white-space:nowrap; }
+.inaa-heat { width:100%; border-collapse:separate; border-spacing:2px; font-size:11px; }
+.inaa-heat th { font-size:10px; font-weight:700; color:#78716c; text-transform:uppercase; letter-spacing:.4px; padding:6px 4px; text-align:center; white-space:nowrap; }
+.inaa-heat th.fut { color:#d6d3d1; }
+.inaa-heat th.n, .inaa-heat td.n { text-align:left; min-width:220px; max-width:280px; }
+.inaa-heat td { text-align:center; padding:7px 4px; border-radius:5px; font-family:'DM Mono',monospace; font-size:10.5px; font-weight:600; white-space:nowrap; min-width:62px; }
+.inaa-heat td.z { color:#e7e5e4; background:#fafaf9; }
+.inaa-heat td.n { background:none; font-family:inherit; font-size:12px; font-weight:600; overflow:hidden; text-overflow:ellipsis; }
+.inaa-heat td.t, .inaa-heat th.t { background:#fafaf9; color:#1c1917; font-weight:700; padding-left:10px; padding-right:10px; }
+.inaa-heat tr.dem td.n { color:#78716c; font-style:italic; }
+.inaa-heat tfoot td { background:#f5f5f4; color:#1c1917; font-weight:700; border-top:2px solid #1c1917; }
+.inaa-heat .inaa-vazio { text-align:center; padding:28px; color:#a8a29e; font-family:inherit; background:none; }
+.inaa-cli { all:unset; cursor:pointer; color:#1c1917; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:270px; }
+.inaa-cli:hover { color:#b91c1c; text-decoration:underline; }
+.inaa-cli:focus-visible { outline:2px solid #ea580c; outline-offset:2px; border-radius:3px; }
+.inaa-mat th { text-align:right; }
+.inaa-mat th small { display:block; font-size:8.5px; color:#fdba74; letter-spacing:.3px; }
+.inaa-mat th.fut { color:#78716c; }
+.inaa-mat tr.inaa-sec td { background:#fafaf9; color:#78716c; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.6px; padding-top:10px; font-family:inherit; text-align:left; }
+.inaa-mat tr.inaa-dest-red td { background:#fef2f2; font-weight:700; }
+.inaa-mat tr.inaa-dest-idx td { background:#fff7ed; font-weight:700; }
+.inaa-mat tr.inaa-dest-cart td { background:#f5f5f4; font-weight:700; }
+.inaa-dica { display:inline-flex; align-items:center; justify-content:center; width:14px; height:14px; border-radius:50%; background:#e7e5e4; color:#57534e; font-size:9px; font-weight:800; margin-left:6px; cursor:help; vertical-align:1px; }
+.inaa-glossario { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:6px 18px; margin-top:12px; font-size:11px; color:#78716c; line-height:1.45; }
+.inaa-glossario b { color:#44403c; margin-right:4px; }
 /* ── Evolução por Grupo: dica de clique e modal do PDF ── */
 .ev-hint { font-weight:500; text-transform:none; letter-spacing:0; color:#a8a29e; font-size:10.5px; margin-left:6px; }
 .ev-pdf-modal { max-width:520px; }
@@ -1214,6 +1290,152 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
 .ev-det-x { margin-left:auto; border:1px solid #e7e5e4; background:#fff; border-radius:6px; padding:3px 9px; font-size:11px; cursor:pointer; color:#57534e; }
 .ev-det-x:hover { border-color:#ea580c; color:#ea580c; }
 
+
+/* ══════════ BANCOS / CAIXAS — layout profissional (cxb-*) ══════════ */
+#page-bancos .cxb-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+#page-bancos .cxb-head .page-title { font-family:'Sora',sans-serif; font-size:22px; font-weight:800; letter-spacing:-.4px; color:#1c1917; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.cxb-pill { display:inline-flex; align-items:center; gap:6px; padding:3px 11px; border-radius:20px; font-size:11.5px; font-weight:700; background:#f5f5f4; color:#57534e; border:1px solid #e7e5e4; font-family:'Plus Jakarta Sans',sans-serif; letter-spacing:0; }
+.cxb-pill i { width:7px; height:7px; border-radius:50%; background:#16a34a; box-shadow:0 0 0 3px rgba(22,163,74,.15); }
+.cxb-head-acts { display:flex; gap:8px; flex-wrap:wrap; }
+.cxb-btn-sec { display:inline-flex; align-items:center; gap:7px; height:40px; padding:0 16px; border-radius:10px; border:1px solid #e7e5e4; background:#fff; color:#1c1917; font-weight:700; font-size:13px; cursor:pointer; font-family:inherit; transition:.15s; }
+.cxb-btn-sec:hover { border-color:#ea580c; color:#ea580c; box-shadow:0 4px 14px rgba(234,88,12,.10); }
+.cxb-btn-sec svg { width:16px; height:16px; }
+
+/* Hero */
+.cxb-hero { position:relative; overflow:hidden; border-radius:18px; padding:24px 26px 20px; margin-bottom:18px; color:#fff;
+  background:radial-gradient(900px 260px at 100% 0%, rgba(234,88,12,.35), transparent 60%), linear-gradient(125deg,#1c1917 0%,#292524 55%,#3b2418 100%);
+  box-shadow:0 10px 30px rgba(28,25,23,.18); }
+.cxb-hero-grid { display:grid; grid-template-columns:minmax(240px,1.1fr) minmax(260px,1.6fr) minmax(220px,1fr); gap:26px; align-items:stretch; }
+.cxb-hero-lbl { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:#a8a29e; }
+.cxb-hero-val { font-family:'Sora',sans-serif; font-size:34px; font-weight:800; letter-spacing:-1px; line-height:1.1; margin-top:6px; white-space:nowrap; }
+.cxb-hero-val { color:#4ade80; }
+.cxb-hero-val.neg { color:#f87171; }
+.cxb-hero-var { display:inline-flex; align-items:center; gap:6px; margin-top:10px; font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; background:rgba(255,255,255,.08); }
+.cxb-hero-var.up { color:#86efac; } .cxb-hero-var.down { color:#fca5a5; }
+.cxb-hero-var span { color:#a8a29e; font-weight:600; }
+.cxb-hero-meta { font-size:11.5px; color:#a8a29e; margin-top:12px; }
+.cxb-hero-chart { display:flex; flex-direction:column; min-width:0; }
+.cxb-hero-chart .cxb-hero-lbl { display:flex; justify-content:space-between; }
+.cxb-hero-chart .cxb-hero-lbl b { color:#fff; font-weight:700; letter-spacing:0; text-transform:none; font-size:11.5px; font-family:'DM Mono',monospace; }
+.cxb-hero-chart svg { width:100%; height:96px; margin-top:8px; overflow:visible; }
+.cxb-hero-axis { display:flex; justify-content:space-between; font-size:10px; color:#78716c; margin-top:4px; }
+.cxb-hero-stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.cxb-hs { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:10px 12px; cursor:default; }
+.cxb-hs.click { cursor:pointer; transition:.15s; } .cxb-hs.click:hover { background:rgba(255,255,255,.12); }
+.cxb-hs span { display:block; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:#a8a29e; }
+.cxb-hs b { display:block; font-family:'DM Mono',monospace; font-size:15px; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cxb-hs b.pos { color:#86efac; } .cxb-hs b.neg { color:#fca5a5; }
+.cxb-comp { margin-top:20px; padding-top:16px; border-top:1px solid rgba(255,255,255,.08); }
+.cxb-comp-bar { display:flex; height:10px; border-radius:6px; overflow:hidden; background:rgba(255,255,255,.08); gap:2px; }
+.cxb-comp-bar i { display:block; height:100%; min-width:3px; transition:opacity .15s; }
+.cxb-comp-leg { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:10px; font-size:11.5px; color:#d6d3d1; }
+.cxb-comp-leg span { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
+.cxb-comp-leg em { width:9px; height:9px; border-radius:3px; display:inline-block; }
+.cxb-comp-leg b { font-family:'DM Mono',monospace; color:#fff; font-weight:500; }
+@media (max-width:1100px) { .cxb-hero-grid { grid-template-columns:1fr 1fr; } .cxb-hero-chart { grid-column:1 / -1; order:3; } }
+@media (max-width:640px) { .cxb-hero-grid { grid-template-columns:1fr; } .cxb-hero-val { font-size:28px; } .cxb-hero { padding:18px; } }
+
+/* Seção */
+.cxb-sec-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:6px 2px 12px; flex-wrap:wrap; }
+.cxb-sec-tit { font-family:'Sora',sans-serif; font-size:15px; font-weight:800; color:#1c1917; display:flex; align-items:center; gap:8px; }
+.cxb-sec-tit small { font-family:'Plus Jakarta Sans',sans-serif; font-size:12px; font-weight:600; color:#a8a29e; }
+.cxb-sec-sub { font-size:12px; color:#a8a29e; }
+
+/* Cards de conta */
+#bancos-list.cxb-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; margin-bottom:22px; }
+.cxb-card { position:relative; background:#fff; border:1px solid #ece9e5; border-radius:16px; padding:18px 18px 14px; display:flex; flex-direction:column; gap:12px; transition:box-shadow .18s, transform .18s, border-color .18s; overflow:hidden; }
+.cxb-card::before { content:''; position:absolute; left:0; right:0; top:0; height:3px; background:var(--bk,#ea580c); }
+.cxb-card:hover { box-shadow:0 12px 28px rgba(28,25,23,.08); transform:translateY(-2px); border-color:#e7e5e4; }
+.cxb-card.neg { background:linear-gradient(180deg,#fff 0%,#fff 70%,#fef2f2 100%); }
+.cxb-top { display:flex; align-items:center; gap:12px; min-width:0; }
+.cxb-logo { width:46px; height:46px; border-radius:13px; background:#f5f4f2; display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0; overflow:hidden; box-shadow:inset 0 0 0 1px rgba(0,0,0,.04); }
+.cxb-id { min-width:0; flex:1; cursor:pointer; }
+.cxb-nome { font-size:14.5px; font-weight:800; color:#1c1917; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cxb-sub { font-size:11.5px; color:#a8a29e; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-family:'DM Mono',monospace; }
+.cxb-tipo { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; padding:4px 9px; border-radius:20px; background:#f5f5f4; color:#57534e; white-space:nowrap; flex-shrink:0; }
+.cxb-saldo-box { display:flex; align-items:flex-end; justify-content:space-between; gap:10px; cursor:pointer; }
+.cxb-saldo-lbl { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:#a8a29e; }
+.cxb-saldo { font-family:'Sora',sans-serif; font-size:24px; font-weight:800; letter-spacing:-.6px; color:#1c1917; line-height:1.15; margin-top:3px; white-space:nowrap; }
+.cxb-saldo.neg { color:#dc2626; }
+.cxb-spark { width:110px; height:40px; flex-shrink:0; overflow:visible; }
+.cxb-share { display:flex; align-items:center; gap:10px; font-size:11px; color:#78716c; }
+.cxb-share-bar { flex:1; height:6px; background:#f5f5f4; border-radius:4px; overflow:hidden; }
+.cxb-share-bar i { display:block; height:100%; background:var(--bk,#ea580c); border-radius:4px; }
+.cxb-share b { font-family:'DM Mono',monospace; color:#44403c; font-weight:500; }
+.cxb-mes { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.cxb-mes div { background:#faf9f7; border-radius:10px; padding:8px 10px; cursor:pointer; transition:.12s; border:1px solid transparent; }
+.cxb-mes div:hover { border-color:#fed7aa; background:#fff7ed; }
+.cxb-mes span { display:block; font-size:10px; font-weight:700; color:#a8a29e; text-transform:uppercase; letter-spacing:.5px; }
+.cxb-mes b { display:block; font-family:'DM Mono',monospace; font-size:13px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cxb-mes .e b { color:#16a34a; } .cxb-mes .s b { color:#dc2626; }
+.cxb-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:10px; border-top:1px dashed #ece9e5; }
+.cxb-ult { font-size:11px; color:#a8a29e; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cxb-ult b { color:#57534e; font-weight:600; }
+.cxb-acts { display:flex; gap:4px; flex-shrink:0; }
+.cxb-ic { width:32px; height:32px; border-radius:9px; border:1px solid #ece9e5; background:#fff; color:#78716c; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; transition:.12s; padding:0; }
+.cxb-ic svg { width:15px; height:15px; }
+.cxb-ic:hover { background:#1c1917; border-color:#1c1917; color:#fff; }
+.cxb-ic.del:hover { background:#dc2626; border-color:#dc2626; }
+.cxb-add { border:1.5px dashed #d6d3d1; border-radius:16px; background:transparent; min-height:200px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:#a8a29e; font-weight:700; font-size:13px; cursor:pointer; font-family:inherit; transition:.15s; }
+.cxb-add:hover { border-color:#ea580c; color:#ea580c; background:#fff7ed; }
+.cxb-add span { width:44px; height:44px; border-radius:50%; background:#f5f5f4; display:flex; align-items:center; justify-content:center; font-size:22px; transition:.15s; }
+.cxb-add:hover span { background:#ea580c; color:#fff; }
+.cxb-vazio { grid-column:1 / -1; text-align:center; padding:46px 20px; background:#fff; border:1.5px dashed #d6d3d1; border-radius:16px; color:#78716c; }
+.cxb-vazio div { font-size:34px; margin-bottom:6px; }
+
+/* Fluxo diário */
+.cxb-fluxo { padding:22px 24px; }
+.cxb-fluxo-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:16px; }
+.cxb-filtros { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.cxb-sel { display:inline-flex; align-items:center; gap:6px; background:#fff; border:1px solid #e7e5e4; border-radius:10px; padding:0 4px 0 12px; height:38px; }
+.cxb-sel label { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; color:#a8a29e; margin:0; white-space:nowrap; }
+.cxb-sel select { border:none !important; background:transparent !important; box-shadow:none !important; height:36px; padding:0 6px !important; font-size:13px; font-weight:600; color:#1c1917; outline:none; min-width:0; width:auto; }
+.cxb-seg { display:inline-flex; background:#f5f5f4; border-radius:10px; padding:3px; gap:2px; }
+.cxb-seg button { border:none; background:none; height:32px; padding:0 12px; border-radius:8px; font-size:12px; font-weight:700; color:#78716c; cursor:pointer; font-family:inherit; white-space:nowrap; }
+.cxb-seg button.on { background:#fff; color:#1c1917; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+.cxb-seg button:hover:not(.on) { color:#1c1917; }
+#page-bancos .fb-logo-destaque { padding:8px 16px 8px 8px; box-shadow:none; }
+#page-bancos .fb-logo-img { width:48px; height:48px; border-radius:12px; }
+#page-bancos .fb-logo-nome { font-size:15px; }
+.cxb-kpis { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+.cxb-kpi { background:#fff; border:1px solid #ece9e5; border-radius:12px; padding:12px 14px; position:relative; overflow:hidden; cursor:pointer; transition:.15s; }
+.cxb-kpi:hover { border-color:#fdba74; box-shadow:0 6px 16px rgba(234,88,12,.08); }
+.cxb-kpi::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--c,#a8a29e); }
+.cxb-kpi span { display:block; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; color:#a8a29e; }
+.cxb-kpi b { display:block; font-family:'DM Mono',monospace; font-size:17px; margin-top:4px; color:var(--c,#1c1917); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cxb-kpi small { display:block; font-size:10.5px; color:#a8a29e; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cxb-kpi.dest { background:linear-gradient(135deg,#fff 0%,#fff7ed 100%); border-color:#fed7aa; }
+@media (max-width:1000px) { .cxb-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.cxb-chart-box { position:relative; height:240px; margin-bottom:16px; background:#fff; border:1px solid #ece9e5; border-radius:12px; padding:12px 12px 6px; }
+.cxb-tab-wrap { max-height:520px; overflow-y:auto; border:1px solid #ece9e5; border-radius:12px; }
+.cxb-tab { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; }
+.cxb-tab thead th { position:sticky; top:0; z-index:1; background:#faf9f7; text-align:right; font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; color:#78716c; padding:10px 14px; border-bottom:1px solid #ece9e5; }
+.cxb-tab thead th:first-child { text-align:left; }
+.cxb-tab td { padding:9px 14px; text-align:right; border-bottom:1px solid #f5f5f4; font-family:'DM Mono',monospace; font-size:12.5px; white-space:nowrap; color:#1c1917; }
+.cxb-tab td:first-child { text-align:left; font-family:'Plus Jakarta Sans',sans-serif; }
+.cxb-tab tbody tr:hover td { background:#fffaf5; }
+.cxb-dia { display:inline-flex; align-items:center; gap:10px; }
+.cxb-dia-n { width:32px; height:32px; border-radius:9px; background:#f5f5f4; display:inline-flex; align-items:center; justify-content:center; font-family:'DM Mono',monospace; font-weight:700; font-size:12.5px; color:#1c1917; }
+.cxb-dia-w { font-size:11.5px; color:#a8a29e; font-weight:600; width:28px; }
+.cxb-tab tr.fds .cxb-dia-n { background:#fafaf9; color:#a8a29e; }
+.cxb-tab tr.fut td { color:#d6d3d1; }
+.cxb-tab tr.fut .cxb-dia-n { background:#fafaf9; color:#d6d3d1; }
+.cxb-tab tr.hoje td { background:#fff7ed !important; }
+.cxb-tab tr.hoje .cxb-dia-n { background:#ea580c; color:#fff; }
+.cxb-hoje-tag { font-size:9px; font-weight:800; letter-spacing:.5px; background:#ea580c; color:#fff; padding:2px 7px; border-radius:20px; }
+.cxb-tab .z { color:#e7e5e4; }
+.cxb-tab .pos { color:#16a34a; } .cxb-tab .neg { color:#dc2626; }
+.cxb-tab td.saldo { font-weight:700; }
+.cxb-tab tfoot td { position:sticky; bottom:0; background:#1c1917; color:#fff; font-weight:700; border:none; padding:11px 14px; }
+.cxb-tab tfoot td:first-child { font-family:'Plus Jakarta Sans',sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:.6px; }
+.cxb-tab tfoot .pos { color:#86efac; } .cxb-tab tfoot .neg { color:#fca5a5; }
+
+.cxb-chq { font-size:11px; font-weight:600; color:#ea580c; margin-top:3px; }
+/* logo da conta escolhida no fluxo diário */
+#page-bancos .fb-logo-destaque { align-items:center; gap:12px; border:1px solid #e7e5e4; border-radius:12px; background:#fff; }
+#page-bancos .fb-logo-img { display:flex; align-items:center; justify-content:center; background:#f5f4f2; overflow:hidden; flex-shrink:0; }
+#page-bancos .fb-logo-nome { font-weight:800; color:#1c1917; line-height:1.15; }
+#page-bancos .fb-logo-sub { font-size:12px; color:#a8a29e; margin-top:3px; }
 </style>
 </head>
 <body>
@@ -1354,6 +1576,10 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
         <div class="nav-sub-item" onclick="showPage('inadimplencia')" id="nav-inadimplencia">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           Inadimplência
+        </div>
+        <div class="nav-sub-item" onclick="showPage('inadimplencia-anual')" id="nav-inadimplencia-anual">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><polyline points="7 17 10 14 13 16 17 12"/></svg>
+          Inadimplência anual
         </div>
         <div class="nav-sub-item nav-destaque" onclick="showPage('cobranca')" id="nav-cobranca">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5a2 2 0 0 1 2-2h3.28a1 1 0 0 1 .95.68l1.5 4.5a1 1 0 0 1-.5 1.2l-2.26 1.1a12 12 0 0 0 5.55 5.55l1.1-2.26a1 1 0 0 1 1.2-.5l4.5 1.5a1 1 0 0 1 .68.95V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5z"/></svg>
@@ -2215,6 +2441,7 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
         <div><div class="page-title">Inadimplência <span class="empresa-tag"></span></div>
         <div class="page-sub" style="margin-bottom:0">Títulos vencidos e não recebidos · faixas de atraso, maiores devedores e evolução do índice</div></div>
         <div style="display:flex;gap:8px"><button class="btn-pdf" style="background:#1c1917" onclick="abrirApresentacaoPptx()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><polyline points="7 12 10 9 13 11 17 7"/></svg> Apresentação PPTX</button>
+        <button class="btn-pdf" style="background:#9a3412" onclick="showPage('inadimplencia-anual')">📊 Visão anual Jan–Dez</button>
         <button class="btn-pdf" style="background:#b91c1c" onclick="irParaCobranca('')">📞 Ir para Cobrança</button></div>
       </div>
 
@@ -2264,6 +2491,83 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
           <thead><tr><th>Código</th><th style="text-align:left">Cliente</th><th>Parcelas</th><th>Saldo vencido</th><th>Juros estimados</th><th>Venc. mais antigo</th><th>Maior atraso</th><th>Atraso médio</th><th>% do total</th><th>Ações</th></tr></thead>
           <tbody id="ina-tbody"></tbody><tfoot id="ina-tfoot"></tfoot>
         </table></div>
+      </div>
+    </div>
+
+    <!-- ══ INADIMPLÊNCIA ANUAL (Jan–Dez) ══ -->
+    <div class="page" id="page-inadimplencia-anual">
+      <div class="page-header">
+        <div><div class="page-title">Inadimplência anual <span class="empresa-tag"></span></div>
+        <div class="page-sub" style="margin-bottom:0">Janeiro a dezembro, mês a mês: o que venceu, o que entrou em dia, com atraso, o que segue em aberto e a evolução da carteira vencida</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-pdf" style="background:#57534e" onclick="showPage('inadimplencia')">← Posição atual</button>
+          <button class="btn-pdf" style="background:#1c1917" onclick="inaAnoExportarCsv()">⬇ Exportar CSV</button>
+        </div>
+      </div>
+
+      <div class="card dre-tb">
+        <div class="dre-tb-row">
+          <label class="dre-tb-field"><span class="dre-tb-lbl">Ano</span>
+            <select id="inaa-ano" onchange="renderInadimplenciaAnual()" style="width:110px"></select></label>
+          <label class="dre-tb-field"><span class="dre-tb-lbl">Cliente</span>
+            <select id="inaa-cliente" onchange="renderInadimplenciaAnual()" style="min-width:240px"><option value="">Todos os clientes</option></select></label>
+          <span class="dre-tb-sep" aria-hidden="true"></span>
+          <label class="dre-tb-check"><input type="checkbox" id="inaa-advogado" checked onchange="renderInadimplenciaAnual()" />Incluir títulos com advogado</label>
+          <label class="dre-tb-check"><input type="checkbox" id="inaa-rotulos" checked onchange="renderInadimplenciaAnual()" />Exibir rótulos</label>
+          <span class="inaa-ref" id="inaa-ref"></span>
+        </div>
+      </div>
+
+      <div id="inaa-kpis" class="ev-kpis inaa-kpis"></div>
+
+      <div class="card ev-card">
+        <div class="ev-card-head"><div><div class="ev-card-tit">O que venceu em cada mês e como foi pago</div>
+          <div class="ev-card-sub">Parcelas agrupadas pelo mês de vencimento: pagas até o vencimento, pagas depois, e o que segue em aberto hoje. A linha é o índice de inadimplência atual de cada mês.</div></div></div>
+        <div style="position:relative;height:360px"><canvas id="inaa-chart-safra"></canvas></div>
+      </div>
+
+      <div class="inaa-grid">
+        <div class="card ev-card">
+          <div class="ev-card-head"><div><div class="ev-card-tit">Índice de inadimplência: <span id="inaa-tit-ano"></span></div>
+            <div class="ev-card-sub">Inadimplência 30 dias após o vencimento (D+30), comparada com o ano anterior</div></div></div>
+          <div style="position:relative;height:300px"><canvas id="inaa-chart-idx"></canvas></div>
+        </div>
+        <div class="card ev-card">
+          <div class="ev-card-head"><div><div class="ev-card-tit">Pontualidade e atraso médio</div>
+            <div class="ev-card-sub">% do valor vencido pago até o vencimento (linha) e dias médios de atraso dos pagamentos feitos depois (barras)</div></div></div>
+          <div style="position:relative;height:300px"><canvas id="inaa-chart-pont"></canvas></div>
+        </div>
+      </div>
+
+      <div class="inaa-grid">
+        <div class="card ev-card">
+          <div class="ev-card-head"><div><div class="ev-card-tit">Entrada em atraso × recuperação</div>
+            <div class="ev-card-sub">Quanto ficou sem pagar no vencimento (vermelho) e quanto de atrasados foi recebido no mês (verde). A linha é a carteira vencida no fim do mês.</div></div></div>
+          <div style="position:relative;height:320px"><canvas id="inaa-chart-fluxo"></canvas></div>
+        </div>
+        <div class="card ev-card">
+          <div class="ev-card-head"><div><div class="ev-card-tit">Carteira vencida no fim de cada mês</div>
+            <div class="ev-card-sub">Saldo vencido e não pago no último dia do mês, por faixa de atraso. A linha mostra quanto isso representa da carteira a receber.</div></div></div>
+          <div style="position:relative;height:320px"><canvas id="inaa-chart-aging"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card ev-card">
+        <div class="ev-card-head"><div><div class="ev-card-tit">Mapa de calor por cliente</div>
+          <div class="ev-card-sub" id="inaa-heat-sub">Saldo em aberto hoje, pelo mês de vencimento. Clique no cliente para abrir a cobrança.</div></div></div>
+        <div style="overflow-x:auto"><table class="inaa-heat" id="inaa-heat"></table></div>
+      </div>
+
+      <div class="card ev-card">
+        <div class="ev-card-head"><div><div class="ev-card-tit">Indicadores mês a mês</div>
+          <div class="ev-card-sub">Meses ainda sem vencimento aparecem como "—". No mês corrente, entram só as parcelas vencidas até ontem.</div></div></div>
+        <div style="overflow-x:auto"><table class="ev-tab inaa-mat" id="inaa-mat"></table></div>
+        <div class="inaa-glossario">
+          <div><b>Índice atual</b> saldo em aberto hoje ÷ valor que venceu no mês.</div>
+          <div><b>Índice D+30</b> o que seguia sem pagar 30 dias após o vencimento ÷ valor vencido. Compara meses de forma justa, porque todos tiveram o mesmo prazo para pagar.</div>
+          <div><b>Pontualidade</b> parte do valor vencido que foi paga até o vencimento.</div>
+          <div><b>Recuperado</b> pagamentos recebidos no mês referentes a parcelas que já estavam vencidas (de qualquer mês ou ano).</div>
+        </div>
       </div>
     </div>
 
@@ -2889,11 +3193,17 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
 
     <!-- ══ BANCOS / CAIXAS ══ -->
     <div class="page" id="page-bancos">
-      <div class="page-header">
-        <div><div class="page-title">Bancos / Caixas</div><div class="page-sub" style="margin-bottom:0">Cadastro de contas bancárias e caixas</div></div>
-        <button class="btn-novo" id="btn-novo-bnk" onclick="toggleFormPanel('form-bnk',this)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Novo
-        </button>
+      <div class="cxb-head">
+        <div>
+          <div class="page-title">Bancos / Caixas <span class="cxb-pill"><i></i>Posição de caixa</span></div>
+          <div class="page-sub" style="margin-bottom:0">Saldos das contas bancárias e caixas e movimentação diária</div>
+        </div>
+        <div class="cxb-head-acts">
+          <button class="cxb-btn-sec" onclick="abrirNovaTransferencia()" title="Transferir entre contas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13l-4-4"/><path d="M17 17H4l4 4"/></svg> Transferir</button>
+          <button class="btn-novo" id="btn-novo-bnk" onclick="toggleFormPanel('form-bnk',this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Nova conta
+          </button>
+        </div>
       </div>
       <div class="form-panel" id="form-bnk" style="margin-bottom:0">
       <div class="card">
@@ -2922,21 +3232,33 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
         </div>
       </div>
       </div><!-- /form-panel bnk -->
-      <div class="card" style="margin-top:16px">
-        <div class="card-title">Contas Cadastradas</div>
-        <div id="bancos-list">
-          <div class="empty-state" style="padding:24px">Nenhuma conta cadastrada.</div>
-        </div>
+
+      <!-- Resumo consolidado -->
+      <div class="cxb-hero" id="cxb-hero"></div>
+
+      <!-- Contas -->
+      <div class="cxb-sec-head">
+        <div class="cxb-sec-tit">Contas <small id="cxb-qtd"></small></div>
+        <div class="cxb-sec-sub">Clique na conta para ver o fluxo diário dela</div>
+      </div>
+      <div id="bancos-list" class="cxb-grid">
+        <div class="cxb-vazio"><div>🏦</div>Nenhuma conta cadastrada.</div>
       </div>
 
-      <div class="card" style="margin-top:16px">
-        <div class="card-title">Fluxo de Caixa Diário</div>
-        <div class="page-sub" style="margin-bottom:14px">Entradas e saídas efetivamente pagas/recebidas, dia a dia (01 a 31)</div>
-        <div class="filter-row" style="margin-bottom:16px">
-          <div class="form-group"><label>Conta</label>
+      <!-- Fluxo de caixa diário -->
+      <div class="card cxb-fluxo" id="cxb-fluxo-card">
+        <div class="cxb-fluxo-head">
+          <div>
+            <div class="cxb-sec-tit" style="margin-bottom:2px">Fluxo de caixa diário</div>
+            <div class="cxb-sec-sub">Entradas e saídas efetivamente pagas/recebidas, dia a dia</div>
+          </div>
+          <div id="fb-logo-destaque" class="fb-logo-destaque" style="display:none"></div>
+        </div>
+        <div class="cxb-filtros" style="margin-bottom:16px">
+          <div class="cxb-sel"><label for="fb-banco">Conta</label>
             <select id="fb-banco" onchange="renderFluxoBancoDiario()"><option value="">Todas as Contas</option></select>
           </div>
-          <div class="form-group"><label>Mês</label>
+          <div class="cxb-sel"><label for="fb-mes">Mês</label>
             <select id="fb-mes" onchange="renderFluxoBancoDiario()">
               <option value="1">Janeiro</option><option value="2">Fevereiro</option><option value="3">Março</option>
               <option value="4">Abril</option><option value="5">Maio</option><option value="6">Junho</option>
@@ -2944,8 +3266,12 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
               <option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option>
             </select>
           </div>
-          <div class="form-group"><label>Ano</label>
+          <div class="cxb-sel"><label for="fb-ano">Ano</label>
             <select id="fb-ano" onchange="renderFluxoBancoDiario()"></select>
+          </div>
+          <div class="cxb-seg" id="fb-modo" title="Quais dias mostrar na tabela">
+            <button type="button" data-m="todos" class="on" onclick="bkFluxoModo('todos')">Todos os dias</button>
+            <button type="button" data-m="mov" onclick="bkFluxoModo('mov')">Com movimento</button>
           </div>
         </div>
         <div id="fluxo-banco-wrap"></div>
@@ -4468,34 +4794,35 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
   <div class="modal dre-det-modal" role="dialog" aria-labelledby="dre-detalhe-title">
     <div class="dre-det-head">
       <div style="min-width:0">
+        <div class="dre-det-eyebrow">Composição da conta · DRE</div>
         <div class="dre-det-title" id="dre-detalhe-title">Detalhe da Conta</div>
-        <div class="dre-det-sub" id="dre-detalhe-sub"></div>
+        <div class="dre-det-sub"><span id="dre-detalhe-sub"></span><span class="dre-det-base" id="dre-detalhe-base"></span></div>
       </div>
       <button type="button" class="dre-det-x" onclick="closeModal('modal-dre-detalhe')" aria-label="Fechar" title="Fechar (Esc)">&times;</button>
     </div>
-    <div class="dre-det-kpis" id="dre-detalhe-kpis"></div>
-    <div class="dre-det-tools">
-      <input type="search" id="dre-detalhe-busca" placeholder="Buscar por cliente, fornecedor, produto ou NF" oninput="_dreDetFiltrar()" autocomplete="off" />
-      <span class="dre-det-cont" id="dre-detalhe-cont"></span>
+    <div class="dre-det-body">
+      <div class="dre-det-kpis" id="dre-detalhe-kpis"></div>
+      <div class="dre-det-ana" id="dre-detalhe-ana"></div>
+      <div class="dre-det-tools">
+        <input type="search" id="dre-detalhe-busca" placeholder="Buscar cliente, produto, NF, banco ou data" oninput="_dreDetFiltrar()" autocomplete="off" />
+        <div class="dre-det-chips" id="dre-detalhe-chips" role="group" aria-label="Filtrar por situação"></div>
+        <span class="dre-det-cont" id="dre-detalhe-cont"></span>
+      </div>
+      <div class="dre-det-scroll">
+        <table class="dre-det-table">
+          <thead><tr id="dre-detalhe-thead"></tr></thead>
+          <tbody id="dre-detalhe-tbody"></tbody>
+          <tfoot id="dre-detalhe-tfoot"></tfoot>
+        </table>
+      </div>
+      <div class="dre-det-nota" id="dre-detalhe-nota"></div>
     </div>
-    <div class="dre-det-scroll">
-      <table class="dre-det-table">
-        <thead><tr>
-          <th class="c-data">Data</th>
-          <th class="c-nome">Cliente / Fornecedor</th>
-          <th class="c-prod">Produto</th>
-          <th class="c-nf">NF</th>
-          <th class="c-sit">Situação</th>
-          <th class="c-val">Valor</th>
-          <th class="c-acao"><span class="sr-only">Ações</span></th>
-        </tr></thead>
-        <tbody id="dre-detalhe-tbody"></tbody>
-        <tfoot id="dre-detalhe-tfoot"></tfoot>
-      </table>
-    </div>
-    <div class="dre-det-nota" id="dre-detalhe-nota"></div>
     <div class="dre-det-foot">
-      <button class="btn btn-secondary" onclick="closeModal('modal-dre-detalhe')">Fechar</button>
+      <div class="dre-det-legenda">Prazo = dias entre a competência e o vencimento. Atraso = dias entre o vencimento e a baixa (ou hoje, se em aberto).</div>
+      <div class="dre-det-foot-btns">
+        <button class="btn btn-secondary" onclick="_dreDetExportarCsv()">Exportar CSV</button>
+        <button class="btn btn-secondary" onclick="closeModal('modal-dre-detalhe')">Fechar</button>
+      </div>
     </div>
   </div>
 </div>
@@ -4564,6 +4891,7 @@ const PAGES_CONFIG = [
   { id:'lancreceber',       label:'Lançamentos (Venda)', grupo:'receber' },
   { id:'areceber',          label:'Contas a Receber',    grupo:'receber' },
   { id:'inadimplencia',     label:'Inadimplência',       grupo:'receber' },
+  { id:'inadimplencia-anual', label:'Inadimplência anual', grupo:'receber' },
   { id:'cobranca',          label:'Cobrança',            grupo:'receber' },
   { id:'cobranca-advogado', label:'Cobrança Advogado',   grupo:'receber' },
   { id:'auditoria',         label:'Auditoria',           grupo:'admin' },
@@ -5356,7 +5684,7 @@ function showPage(p) {
   }
   if (p !== 'usuarios' && p !== 'empresas' && currentUser && currentUser.role !== 'admin') {
     const allowed = currentUser.pages || [];
-    if (!allowed.includes(p)) { alert('Acesso não permitido para seu perfil.'); return; }
+    if (!allowed.includes(p) && !(p === 'inadimplencia-anual' && allowed.includes('inadimplencia'))) { alert('Acesso não permitido para seu perfil.'); return; }
   }
   document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.nav-item, .nav-sub-item').forEach(el => el.classList.remove('active'));
@@ -5380,6 +5708,7 @@ function showPage(p) {
   if (p === 'lancreceber')    renderLancReceber();
   if (p === 'areceber')       { renderAReceber(); avisoAtrasoAoEntrar(); }
   if (p === 'inadimplencia')  renderInadimplencia();
+  if (p === 'inadimplencia-anual') renderInadimplenciaAnual();
   if (p === 'cobranca')       { renderCobranca(); avisoAtrasoAoEntrar(); }
   if (p === 'cobranca-advogado') renderCobrancaAdvogado();
   if (p === 'auditoria')      renderAuditoria(true);
@@ -5422,6 +5751,7 @@ function renderPaginaAtual() {
   if (p === 'lancreceber')    renderLancReceber();
   if (p === 'areceber')       { renderAReceber(); avisoAtrasoAoEntrar(); }
   if (p === 'inadimplencia')  renderInadimplencia();
+  if (p === 'inadimplencia-anual') renderInadimplenciaAnual();
   if (p === 'cobranca')       { renderCobranca(); avisoAtrasoAoEntrar(); }
   if (p === 'cobranca-advogado') renderCobrancaAdvogado();
   if (p === 'auditoria')      renderAuditoria(true);
@@ -9868,7 +10198,7 @@ function applyNavPermissions() {
     if (paginaOculta(pg)) { item.style.display = 'none'; return; }
     if (pg === 'usuarios' || pg === 'empresas') return;
     if (isAdmin) { item.style.display = ''; return; }
-    item.style.display = allowed.includes(pg) ? '' : 'none';
+    item.style.display = (allowed.includes(pg) || (pg === 'inadimplencia-anual' && allowed.includes('inadimplencia'))) ? '' : 'none';
   });
   // Ocultar cabeçalho do grupo se todos os itens estiverem ocultos
   ['grp-pagar','grp-receber','grp-dfc','grp-dre'].forEach(grpId => {
@@ -14309,71 +14639,319 @@ let _dreDetVoltarAposEditar = false;
 const _DRE_ICO_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 const _DRE_ICO_DEL  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
 
+// Estado de visualização do modal (filtro por situação e ordenação)
+let _dreDetFiltroSit = 'todos';
+let _dreDetSort = { col: null, dir: 1 };
+let _dreDetReabrindo = false;
+let _dreDetBase = 'competencia';
+
+// Lê o lançamento original e devolve as datas que importam para análise:
+// competência, vencimento(s), pagamento(s), banco, prazo e atraso.
+function _dreDetEnriquecer(it) {
+  const hoje = today();
+  const out = Object.assign({}, it, {
+    comp: '', parcs: [], vencIni: '', vencFim: '', pagUlt: '', banco: '',
+    valorPago: 0, valorVencido: 0, valorAVencer: 0, sitKey: 'aj', sitTxt: it.status || '—', sitSub: '',
+    prazo: null, atraso: null, nParcTotal: 1, parcRotulo: ''
+  });
+  if (it.tipo !== 'receber' && it.tipo !== 'pagar') {
+    out.comp = it.data || '';
+    return out;
+  }
+  const rec = it.tipo === 'receber';
+  const l = rec ? db.lancreceber.find(x => x.id === it.id) : db.lancamentos.find(x => x.id === it.id);
+  if (!l) { out.comp = it.data || ''; out.sitKey = 'aj'; return out; }
+
+  out.comp = rec ? (l.dtvenda || l.dtcompra || '') : (l.dtcompra || '');
+  const n = l.parcelas || 1;
+  out.nParcTotal = n;
+  const quitTudo = rec ? l.recebido === 'sim' : l.pago === 'sim';
+  const dtTudo   = rec ? (l.dtrecebido || '') : (l.dtpago || '');
+  let pd;
+  try { pd = _parseParcelas(l.parcela_datas); } catch (e) { pd = { datas: [], valores: [], pagos: [], dtpagos: [], formas: [] }; }
+
+  const todas = [];
+  for (let i = 1; i <= n; i++) {
+    const venc = pd.datas[i-1] || (rec ? parcelaVencimentoReceber(l.dtprev, i) : parcelaVencimento(l.dtprev, i, n)) || '';
+    const val  = (pd.valores[i-1] != null) ? pd.valores[i-1] : ((l.valor || 0) / n);
+    const pago = n > 1 ? (pd.pagos[i-1] === true || quitTudo) : quitTudo;
+    const dtp  = pago ? (n > 1 ? (pd.dtpagos[i-1] || dtTudo) : dtTudo) : '';
+    const fp   = (pd.formas || [])[i-1] || null;
+    const banco = (fp && fp.banco) || l.banco || '';
+    todas.push({ i, venc, val, pago, dtp, banco });
+  }
+
+  // Item do DRE por vencimento = uma parcela; por competência = o lançamento inteiro
+  const mParc = /\(parc\. (\d+)\/(\d+)\)/.exec(it.prod || '');
+  let parcs = todas;
+  if (mParc) {
+    const idx = parseInt(mParc[1], 10);
+    parcs = todas.filter(p => p.i === idx);
+    out.parcRotulo = `Parcela ${idx}/${mParc[2]}`;
+  } else if (n > 1) {
+    out.parcRotulo = `${n} parcelas`;
+  }
+  // Ajusta os valores das parcelas para somarem exatamente o valor exibido
+  const somaP = parcs.reduce((s, p) => s + p.val, 0);
+  const fator = somaP > 0 ? (it.valor / somaP) : 0;
+  parcs = parcs.map(p => Object.assign({}, p, { val: p.val * fator }));
+  out.parcs = parcs;
+
+  const vencs = parcs.map(p => p.venc).filter(Boolean).sort();
+  out.vencIni = vencs[0] || '';
+  out.vencFim = vencs[vencs.length - 1] || '';
+  const pagas = parcs.filter(p => p.pago);
+  const pagDatas = pagas.map(p => p.dtp).filter(Boolean).sort();
+  out.pagUlt = pagDatas[pagDatas.length - 1] || '';
+  const bancos = [...new Set(pagas.map(p => p.banco).filter(Boolean))];
+  out.banco = bancos.length ? bancos.map(b => getBancoNome(b)).join(', ') : '';
+
+  parcs.forEach(p => {
+    if (p.pago) out.valorPago += p.val;
+    else if (p.venc && p.venc < hoje) out.valorVencido += p.val;
+    else out.valorAVencer += p.val;
+  });
+
+  // Prazo concedido (competência → vencimento), ponderado pelo valor das parcelas
+  if (out.comp) {
+    const comVenc = parcs.filter(p => p.venc);
+    const tot = comVenc.reduce((s, p) => s + p.val, 0);
+    if (comVenc.length && tot > 0) out.prazo = Math.round(comVenc.reduce((s, p) => s + diffDias(out.comp, p.venc) * p.val, 0) / tot);
+  }
+
+  // Situação
+  const abertas = parcs.filter(p => !p.pago);
+  const vencidas = abertas.filter(p => p.venc && p.venc < hoje);
+  const okTxt = rec ? 'Recebido' : 'Pago';
+  if (!abertas.length) {
+    out.sitKey = 'ok'; out.sitTxt = okTxt;
+    // atraso da baixa em relação ao vencimento (pior parcela)
+    const atrs = parcs.filter(p => p.venc && p.dtp).map(p => diffDias(p.venc, p.dtp));
+    if (atrs.length) {
+      out.atraso = Math.max(...atrs);
+      out.sitSub = out.atraso > 0 ? `${out.atraso}d após o venc.` : (out.atraso < 0 ? `${-out.atraso}d antecipado` : 'No vencimento');
+      out.sitSubCls = out.atraso > 0 ? 'amb' : 'grn';
+    }
+  } else if (vencidas.length) {
+    out.sitKey = 'ven'; out.sitTxt = 'Vencido';
+    out.atraso = Math.max(...vencidas.map(p => diffDias(p.venc, hoje)));
+    out.sitSub = `há ${out.atraso} dia${out.atraso === 1 ? '' : 's'}`;
+    out.sitSubCls = 'red';
+  } else if (pagas.length) {
+    out.sitKey = 'par'; out.sitTxt = 'Parcial';
+    out.sitSub = `${pagas.length}/${parcs.length} ${rec ? 'recebidas' : 'pagas'}`;
+  } else {
+    out.sitKey = rec ? 'rec' : 'pag'; out.sitTxt = rec ? 'A Receber' : 'A Pagar';
+    const prox = abertas.map(p => p.venc).filter(Boolean).sort()[0];
+    if (prox) {
+      const d = diffDias(hoje, prox);
+      out.sitSub = d === 0 ? 'Vence hoje' : `vence em ${d}d`;
+      out.sitSubCls = d <= 7 ? 'amb' : '';
+    }
+  }
+  return out;
+}
+
+function _dreDetBaseAtual(ctx) {
+  if (!ctx || ctx.origem === 'ev' || ctx.origem === 'ac') return 'competencia';
+  const b = (document.getElementById('dre-base') || {}).value || 'competencia';
+  if (b === 'venc_amort') return (ctx.origem === 'grupo' && ctx.chave === getGrupoAmortizacaoId()) ? 'vencimento' : 'competencia';
+  return b === 'vencimento' ? 'vencimento' : 'competencia';
+}
+
 function _dreDetalheRender(nome, periodoTxt, itens, ctx) {
-  _dreDetItens = itens;
   _dreDetCtx = ctx || null;
+  _dreDetBase = _dreDetBaseAtual(ctx);
+  _dreDetItens = itens.map(_dreDetEnriquecer);
+  if (!_dreDetReabrindo && !(ctx && ctx._manterBusca)) { _dreDetFiltroSit = 'todos'; _dreDetSort = { col: null, dir: 1 }; }
+
   const titleEl = document.getElementById('dre-detalhe-title');
   if (titleEl) titleEl.textContent = nome;
   const subEl = document.getElementById('dre-detalhe-sub');
-  if (subEl) subEl.textContent = periodoTxt;
+  if (subEl) subEl.textContent = String(periodoTxt || '').replace(/\s*·\s*competência$/, '');
+  const baseEl = document.getElementById('dre-detalhe-base');
+  if (baseEl) baseEl.textContent = _dreDetBase === 'vencimento' ? 'Apurado por vencimento' : 'Apurado por competência';
 
-  const total = itens.reduce((s, it) => s + it.valor, 0);
-  const conf  = itens.filter(it => it.status === 'Recebido' || it.status === 'Pago').reduce((s, it) => s + it.valor, 0);
-  const kpi = (lbl, val, cor) => `<div class="dre-det-kpi"><div class="dre-det-kpi-lbl">${lbl}</div><div class="dre-det-kpi-val"${cor ? ` style="color:${cor}"` : ''} title="${val}">${val}</div></div>`;
+  const L = _dreDetItens;
+  const total   = L.reduce((s, it) => s + it.valor, 0);
+  const pago    = L.reduce((s, it) => s + (it.sitKey === 'aj' ? 0 : it.valorPago), 0);
+  const vencido = L.reduce((s, it) => s + it.valorVencido, 0);
+  const aVencer = L.reduce((s, it) => s + it.valorAVencer, 0);
+  const recDom  = L.filter(it => it.tipo === 'receber').length >= L.filter(it => it.tipo === 'pagar').length;
+  const verbo   = recDom ? 'Recebido' : 'Pago';
+  const pct = v => total ? `${Math.round(v / Math.abs(total) * 100)}%` : '';
+  const kpi = (lbl, val, cor, extra) => `<div class="dre-det-kpi" style="--kc:${cor || '#d6d3d1'}"><div class="dre-det-kpi-lbl"><span>${lbl}</span>${extra ? `<b>${extra}</b>` : ''}</div><div class="dre-det-kpi-val" title="${val}">${val}</div></div>`;
+  const barra = total > 0
+    ? `<div class="dre-det-kpi-bar"><span style="width:${pago/total*100}%;background:#16a34a"></span><span style="width:${aVencer/total*100}%;background:#3b82f6"></span><span style="width:${vencido/total*100}%;background:#dc2626"></span></div>`
+    : '';
   const kpisEl = document.getElementById('dre-detalhe-kpis');
   if (kpisEl) kpisEl.innerHTML =
-      kpi('Lançamentos', itens.length)
-    + kpi('Total do período', fmtBRL(total))
-    + kpi('Já confirmado', fmtBRL(conf), '#166534')
-    + kpi('Ainda pendente', fmtBRL(total - conf), '#b45309');
+      kpi('Lançamentos', L.length, '#78716c', L.some(it => it.parcRotulo) ? `${L.reduce((s, it) => s + (it.parcs.length || 0), 0)} parc.` : '')
+    + kpi('Total do período', fmtBRL(total), '#1c1917').replace('</div></div>', '</div>' + barra + '</div>')
+    + kpi(`Já ${verbo.toLowerCase()}`, fmtBRL(pago), '#16a34a', pct(pago))
+    + kpi('A vencer', fmtBRL(aVencer), '#3b82f6', pct(aVencer))
+    + kpi('Vencido', fmtBRL(vencido), vencido > 0.005 ? '#dc2626' : '#d6d3d1', pct(vencido));
+
+  // Indicadores de prazo (ponderados pelo valor)
+  const pond = (arr, f) => { const t = arr.reduce((s, x) => s + Math.abs(x.v), 0); return t ? Math.round(arr.reduce((s, x) => s + f(x) * Math.abs(x.v), 0) / t) : null; };
+  const allP = [];
+  L.forEach(it => it.parcs.forEach(p => allP.push(Object.assign({ comp: it.comp, v: p.val }, p))));
+  const prazoMed = pond(allP.filter(p => p.comp && p.venc), p => diffDias(p.comp, p.venc));
+  const quitadas = allP.filter(p => p.pago && p.dtp && p.venc);
+  const ciclo    = pond(allP.filter(p => p.pago && p.dtp && p.comp), p => diffDias(p.comp, p.dtp));
+  const emDia    = quitadas.length ? Math.round(quitadas.filter(p => p.dtp <= p.venc).length / quitadas.length * 100) : null;
+  const atrasoM  = pond(quitadas.filter(p => p.dtp > p.venc), p => diffDias(p.venc, p.dtp));
+  const ana = (lbl, val, sub) => `<div><div class="dre-det-ana-lbl" title="${lbl}">${lbl}</div><div class="dre-det-ana-val">${val}${sub ? `<small>${sub}</small>` : ''}</div></div>`;
+  const anaEl = document.getElementById('dre-detalhe-ana');
+  if (anaEl) anaEl.innerHTML =
+      ana('Prazo médio concedido', prazoMed == null ? '—' : `${prazoMed} dias`, 'competência → venc.')
+    + ana(`Ciclo médio até ${recDom ? 'receber' : 'pagar'}`, ciclo == null ? '—' : `${ciclo} dias`, 'competência → baixa')
+    + ana('Pontualidade', emDia == null ? '—' : `${emDia}%`, quitadas.length ? `de ${quitadas.length} baixa${quitadas.length === 1 ? '' : 's'} em dia` : '')
+    + ana('Atraso médio nas baixas', atrasoM == null ? (quitadas.length ? '0 dias' : '—') : `${atrasoM} dias`, 'quando atrasou');
 
   const nota = document.getElementById('dre-detalhe-nota');
-  if (nota) nota.textContent = itens.some(it => /\(parc\./.test(it.prod || ''))
-    ? 'Alguns itens são parcelas. Editar ou excluir age sobre o lançamento inteiro, com todas as parcelas.'
+  if (nota) nota.textContent = L.some(it => it.nParcTotal > 1)
+    ? 'Alguns itens são parcelados. Editar ou excluir age sobre o lançamento inteiro, com todas as parcelas.'
     : '';
 
   const busca = document.getElementById('dre-detalhe-busca');
-  if (busca && !(ctx && ctx._manterBusca)) busca.value = '';
+  if (busca && !(ctx && ctx._manterBusca) && !_dreDetReabrindo) busca.value = '';
   _dreDetFiltrar();
   openModal('modal-dre-detalhe');
 }
 
-function _dreDetFiltrar() {
+const _DRE_DET_COLS = [
+  { k: 'comp',  lbl: 'Competência',  cls: 'c-comp' },
+  { k: 'venc',  lbl: 'Vencimento',   cls: 'c-venc' },
+  { k: 'pag',   lbl: 'Pagamento',    cls: 'c-pag' },
+  { k: 'nome',  lbl: 'Cliente / Fornecedor', cls: 'c-nome' },
+  { k: 'prazo', lbl: 'Prazo',        cls: 'c-prazo' },
+  { k: 'sit',   lbl: 'Situação',     cls: 'c-sit' },
+  { k: 'valor', lbl: 'Valor',        cls: 'c-val' }
+];
+const _DRE_DET_SIT_ORD = { ven: 0, par: 1, rec: 2, pag: 2, ok: 3, aj: 4 };
+
+function _dreDetOrdenar(col) {
+  if (_dreDetSort.col === col) {
+    if (_dreDetSort.dir === 1) _dreDetSort.dir = -1; else _dreDetSort = { col: null, dir: 1 };
+  } else _dreDetSort = { col, dir: (col === 'valor' || col === 'prazo') ? -1 : 1 };
+  _dreDetFiltrar();
+}
+function _dreDetSetFiltro(k) { _dreDetFiltroSit = k; _dreDetFiltrar(); }
+
+function _dreDetGrupoSit(it) {
+  if (it.sitKey === 'ok') return 'ok';
+  if (it.sitKey === 'ven') return 'ven';
+  if (it.sitKey === 'aj') return 'aj';
+  return 'aberto';
+}
+
+function _dreDetListaAtual() {
   const q = ((document.getElementById('dre-detalhe-busca') || {}).value || '').trim().toLowerCase();
-  const lista = q
-    ? _dreDetItens.filter(it => [it.nome, it.prod, it.nf, it.status].join(' ').toLowerCase().includes(q))
-    : _dreDetItens;
+  let lista = _dreDetItens;
+  if (_dreDetFiltroSit !== 'todos') lista = lista.filter(it => _dreDetGrupoSit(it) === _dreDetFiltroSit);
+  if (q) lista = lista.filter(it => [it.nome, it.prod, it.nf, it.sitTxt, it.banco, fmtDate(it.comp), fmtDate(it.vencIni), fmtDate(it.vencFim), fmtDate(it.pagUlt)].join(' ').toLowerCase().includes(q));
+  const s = _dreDetSort;
+  if (s.col) {
+    const key = {
+      comp: it => it.comp || '9999', venc: it => it.vencIni || '9999', pag: it => it.pagUlt || '9999',
+      nome: it => (it.nome || '').toLowerCase(), prazo: it => it.prazo == null ? -1e9 : it.prazo,
+      sit: it => _DRE_DET_SIT_ORD[it.sitKey] ?? 9, valor: it => it.valor
+    }[s.col];
+    lista = [...lista].sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * s.dir; });
+  }
+  return { lista, q };
+}
+
+function _dreDetFiltrar() {
+  const { lista, q } = _dreDetListaAtual();
+  const thead = document.getElementById('dre-detalhe-thead');
   const tbody = document.getElementById('dre-detalhe-tbody');
   const tfoot = document.getElementById('dre-detalhe-tfoot');
   const cont  = document.getElementById('dre-detalhe-cont');
-  if (cont) cont.textContent = q ? `${lista.length} de ${_dreDetItens.length}` : '';
+  const chips = document.getElementById('dre-detalhe-chips');
+
+  // Chips de situação
+  if (chips) {
+    const recDom = _dreDetItens.filter(it => it.tipo === 'receber').length >= _dreDetItens.filter(it => it.tipo === 'pagar').length;
+    const cnt = k => _dreDetItens.filter(it => _dreDetGrupoSit(it) === k).length;
+    const defs = [['todos', 'Todos', _dreDetItens.length], ['ok', recDom ? 'Recebidos' : 'Pagos', cnt('ok')], ['aberto', 'A vencer', cnt('aberto')], ['ven', 'Vencidos', cnt('ven')]];
+    if (cnt('aj')) defs.push(['aj', 'Ajustes', cnt('aj')]);
+    chips.innerHTML = defs.map(([k, l, n]) => `<button type="button" class="dre-det-chip${_dreDetFiltroSit === k ? ' on' : ''}" aria-pressed="${_dreDetFiltroSit === k}" onclick="_dreDetSetFiltro('${k}')">${l}<i>${n}</i></button>`).join('');
+  }
+  // Cabeçalho ordenável; a coluna que é a base de apuração do DRE fica destacada
+  if (thead) {
+    const baseCol = _dreDetBase === 'vencimento' ? 'venc' : 'comp';
+    thead.innerHTML = _DRE_DET_COLS.map(c => {
+      const on = _dreDetSort.col === c.k;
+      const aria = on ? (_dreDetSort.dir === 1 ? 'ascending' : 'descending') : 'none';
+      const seta = on ? (_dreDetSort.dir === 1 ? '▲' : '▼') : '↕';
+      return `<th class="${c.cls}${c.k === baseCol ? ' is-base' : ''}" aria-sort="${aria}"><button type="button" onclick="_dreDetOrdenar('${c.k}')" title="Ordenar por ${c.lbl.toLowerCase()}">${c.lbl}<span class="srt" aria-hidden="true">${seta}</span></button></th>`;
+    }).join('') + '<th class="c-acao"><span class="sr-only">Ações</span></th>';
+  }
+  const filtrado = q || _dreDetFiltroSit !== 'todos';
+  if (cont) cont.textContent = filtrado ? `${lista.length} de ${_dreDetItens.length}` : '';
   if (!tbody) return;
 
   if (!lista.length) {
-    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:28px;color:#a8a29e;white-space:normal">${_dreDetItens.length ? 'Nenhum lançamento corresponde à busca.' : 'Nenhum lançamento neste período.'}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:32px;color:#a8a29e;white-space:normal">${_dreDetItens.length ? 'Nenhum lançamento corresponde ao filtro.' : 'Nenhum lançamento neste período.'}</td></tr>`;
     if (tfoot) tfoot.innerHTML = '';
     return;
   }
+  const d = v => v ? `<span class="dt">${fmtDate(v)}</span>` : '<span class="dt mut">—</span>';
   tbody.innerHTML = lista.map(it => {
-    const ok = it.status === 'Recebido' || it.status === 'Pago';
-    const sitCls = ok ? 'ok' : (it.status === 'A Receber' ? 'rec' : 'pag');
     const nomeTxt = esc(it.nome || '—');
-    const prodTxt = esc(it.prod || '—');
+    const prodBase = (it.prod || '').replace(/\s*\(parc\. \d+\/\d+\)/, '');
+    const subNome = [prodBase, it.nf ? `NF ${it.nf}` : ''].filter(Boolean).map(esc).join(' · ');
     const pode = !!it.id;
     const acoes = `<button type="button" class="dre-det-btn" ${pode ? `onclick="editarDoDetalheDre('${it.tipo}','${it.id}')"` : 'disabled'} title="Editar lançamento" aria-label="Editar lançamento de ${nomeTxt}">${_DRE_ICO_EDIT}</button>`
                 + `<button type="button" class="dre-det-btn del" ${pode ? `onclick="excluirDoDetalheDre('${it.tipo}','${it.id}')"` : 'disabled'} title="Excluir lançamento" aria-label="Excluir lançamento de ${nomeTxt}">${_DRE_ICO_DEL}</button>`;
-    return `<tr>
-      <td class="c-data">${fmtDate(it.data)}</td>
-      <td class="c-nome" title="${nomeTxt}">${nomeTxt}</td>
-      <td class="c-prod" title="${prodTxt}">${prodTxt}</td>
-      <td class="c-nf">${esc(it.nf || '—')}</td>
-      <td class="c-sit"><span class="dre-det-sit ${sitCls}">${it.status}</span></td>
-      <td class="c-val">${fmtBRL(it.valor)}</td>
+    // Vencimento: data única, ou intervalo quando o item reúne várias parcelas
+    let vencSub = it.parcRotulo;
+    if (it.parcs.length > 1 && it.vencFim && it.vencFim !== it.vencIni) vencSub = `${it.parcs.length} parc. até ${fmtDate(it.vencFim).replace(/\/(\d{2})(\d{2})$/, '/$2')}`;
+    const vencTitle = it.parcs.length > 1 ? it.parcs.map(p => `${p.i}ª ${fmtDate(p.venc)} · ${fmtBRL(p.val)}${p.pago ? ` · baixa ${fmtDate(p.dtp)}` : ''}`).join('\n') : '';
+    // Pagamento: data da baixa + banco
+    const pagSub = it.banco ? esc(it.banco) : (it.sitKey === 'par' ? `${fmtBRL(it.valorPago)} baixado` : '');
+    const prazo = it.prazo == null ? '<span class="dt mut">—</span>' : `${it.prazo}d`;
+    const sit = `<span class="dre-det-sit ${it.sitKey}">${esc(it.sitTxt)}</span>${it.sitSub ? `<span class="sub ${it.sitSubCls || ''}">${esc(it.sitSub)}</span>` : ''}`;
+    const valSub = it.sitKey === 'par' ? `<span class="sub amb" title="Saldo em aberto">falta ${fmtBRL(it.valor - it.valorPago)}</span>` : '';
+    return `<tr class="${it.sitKey === 'ven' ? 'is-venc' : ''}">
+      <td class="c-comp">${d(it.comp)}</td>
+      <td class="c-venc"${vencTitle ? ` title="${esc(vencTitle)}"` : ''}>${d(it.vencIni)}${vencSub ? `<span class="sub">${esc(vencSub)}</span>` : ''}</td>
+      <td class="c-pag">${d(it.pagUlt)}${pagSub ? `<span class="sub">${pagSub}</span>` : ''}</td>
+      <td class="c-nome" title="${nomeTxt}${subNome ? ' — ' + subNome : ''}"><span class="nm">${nomeTxt}</span>${subNome ? `<span class="sub">${subNome}</span>` : ''}</td>
+      <td class="c-prazo" title="Dias entre a competência e o vencimento">${prazo}</td>
+      <td class="c-sit">${sit}</td>
+      <td class="c-val">${fmtBRL(it.valor)}${valSub}</td>
       <td class="c-acao">${acoes}</td>
     </tr>`;
   }).join('');
   const soma = lista.reduce((s, it) => s + it.valor, 0);
-  if (tfoot) tfoot.innerHTML = `<tr><td colspan="2">${q ? 'Total filtrado' : 'Total'} · ${lista.length} lançamento${lista.length === 1 ? '' : 's'}</td><td class="c-prod"></td><td class="c-nf"></td><td class="c-sit"></td><td class="c-val">${fmtBRL(soma)}</td><td class="c-acao"></td></tr>`;
+  if (tfoot) tfoot.innerHTML = `<tr><td colspan="6">${filtrado ? 'Total filtrado' : 'Total'} · ${lista.length} lançamento${lista.length === 1 ? '' : 's'}</td><td class="c-val">${fmtBRL(soma)}</td><td class="c-acao"></td></tr>`;
+}
+
+// Exporta exatamente o que está na tela (respeita busca, filtro e ordenação)
+function _dreDetExportarCsv() {
+  const { lista } = _dreDetListaAtual();
+  if (!lista.length) { alert('Não há lançamentos para exportar.'); return; }
+  const num = v => (Math.round((v || 0) * 100) / 100).toFixed(2).replace('.', ',');
+  const cel = v => { const t = String(v == null ? '' : v); return /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+  const cab = ['Competência', 'Vencimento', 'Último vencimento', 'Pagamento', 'Banco', 'Cliente/Fornecedor', 'Produto', 'NF', 'Parcelas', 'Prazo (dias)', 'Atraso (dias)', 'Situação', 'Valor', 'Valor baixado', 'Valor vencido'];
+  const linhas = lista.map(it => [
+    it.comp ? fmtDate(it.comp) : '', it.vencIni ? fmtDate(it.vencIni) : '', it.vencFim ? fmtDate(it.vencFim) : '',
+    it.pagUlt ? fmtDate(it.pagUlt) : '', it.banco, it.nome, (it.prod || '').replace(/\s*\(parc\. \d+\/\d+\)/, ''), it.nf,
+    it.parcRotulo, it.prazo == null ? '' : it.prazo, it.atraso == null ? '' : it.atraso, it.sitTxt,
+    num(it.valor), num(it.valorPago), num(it.valorVencido)
+  ].map(cel).join(';'));
+  const csv = '﻿' + [cab.join(';')].concat(linhas).join('\r\n');
+  const titulo = (document.getElementById('dre-detalhe-title') || {}).textContent || 'DRE';
+  const per = (document.getElementById('dre-detalhe-sub') || {}).textContent || '';
+  const nomeArq = `DRE_${titulo}_${per}`.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '') + '.csv';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = nomeArq;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
 }
 
 // Reconstrói a tela de origem (DRE ou Análise por Categoria) e reabre o detalhe
@@ -14381,6 +14959,10 @@ function _dreDetFiltrar() {
 function _dreDetReabrir() {
   const ctx = _dreDetCtx;
   if (!ctx) return;
+  _dreDetReabrindo = true;
+  try { _dreDetReabrirInner(ctx); } finally { _dreDetReabrindo = false; }
+}
+function _dreDetReabrirInner(ctx) {
   if (ctx.origem === 'ev') {
     renderEvolucaoGrupos();
     evAbrirLancamentos(ctx.chave, ctx.mes, ctx.cat);
@@ -14697,6 +15279,12 @@ function debugBancoSaldo(nomeBanco) {
 // ══════════════════════════════════════════════════════════
 // FLUXO DE CAIXA DIÁRIO DOS BANCOS (dia 01 a 31, estático)
 // ══════════════════════════════════════════════════════════
+var _fbModo = 'todos';
+function bkFluxoModo(m) {
+  _fbModo = m;
+  document.querySelectorAll('#fb-modo button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  renderFluxoBancoDiario();
+}
 function renderFluxoBancoDiario() {
   const wrap = document.getElementById('fluxo-banco-wrap');
   if (!wrap) return;
@@ -14709,20 +15297,31 @@ function renderFluxoBancoDiario() {
   const ano = parseInt(anoEl.value) || new Date().getFullYear();
   const bancoSel = bancoEl ? bancoEl.value : '';
 
+  // Logo da conta selecionada, no cabeçalho do card
+  const logoBox = document.getElementById('fb-logo-destaque');
+  if (logoBox) {
+    const bSel = bancoSel ? db.bancos.find(x => x.id === bancoSel) : null;
+    if (bSel) {
+      const ic = _cxbIcone(bSel, 48);
+      logoBox.innerHTML = `<div class="fb-logo-img">${ic.startsWith('<img') ? ic : `<span style="font-size:28px;line-height:1">${ic}</span>`}</div>
+        <div><div class="fb-logo-nome">${_bkEsc(bSel.nome)}</div><div class="fb-logo-sub">${[bSel.tipo, bSel.banco, bSel.agencia ? 'Ag: ' + bSel.agencia : '', bSel.conta ? 'CC: ' + bSel.conta : ''].filter(Boolean).map(_bkEsc).join(' · ')}</div></div>`;
+      logoBox.style.display = 'flex';
+    } else { logoBox.style.display = 'none'; logoBox.innerHTML = ''; }
+  }
+
   if (!db.bancos.length) {
-    wrap.innerHTML = '<div class="empty-state" style="padding:24px">Cadastre uma conta bancária para visualizar o fluxo de caixa.</div>';
+    wrap.innerHTML = '<div class="cxb-vazio"><div>📊</div>Cadastre uma conta bancária para visualizar o fluxo de caixa.</div>';
     return;
   }
 
-  // Conjunto de contas consideradas: a selecionada, ou todas as cadastradas
   const bancoIds = bancoSel ? [bancoSel] : db.bancos.map(b => b.id);
-
   const diasNoMes = new Date(ano, mes, 0).getDate();
   const mesStr = String(mes).padStart(2, '0');
   const primeiroDiaMes = `${ano}-${mesStr}-01`;
 
   // Saldo acumulado até o dia anterior ao início do mês selecionado
-  let saldoAcum = db.bancos.filter(b => bancoIds.includes(b.id)).reduce((s, b) => s + (b.saldo_inicial || 0), 0);
+  let saldoAcum = db.bancos.filter(b => bancoIds.includes(b.id)).reduce((s, b) => s + (b.saldo_inicial || 0)
+    + (typeof chqSaldoInicialDoBanco === 'function' ? chqSaldoInicialDoBanco(b.id) : 0), 0);
   getParcelas(true).forEach(p => {
     if (!bancoIds.includes(p.banco)) return;
     if (p.dtpago && p.dtpago < primeiroDiaMes) saldoAcum -= (p.valParc || 0);
@@ -14736,24 +15335,28 @@ function renderFluxoBancoDiario() {
     if (bancoIds.includes(t.origem)) saldoAcum -= (t.valor || 0);
     if (bancoIds.includes(t.destino)) saldoAcum += (t.valor || 0);
   });
+  (db.conta_terceiros || []).forEach(e => {
+    if (!e.caixa || !e.data || e.data >= primeiroDiaMes || !bancoIds.includes(e.banco)) return;
+    saldoAcum += (Number(e.caixa) || 0);
+  });
+  const saldoInicialMes = saldoAcum;
 
   // Movimentação real (paga/recebida) de cada dia do mês selecionado
   const porDia = {};
-  for (let d = 1; d <= 31; d++) porDia[d] = { entrada: 0, saida: 0 };
-
+  for (let d = 1; d <= 31; d++) porDia[d] = { entrada: 0, saida: 0, n: 0 };
   getParcelas(true).forEach(p => {
     if (!bancoIds.includes(p.banco) || !p.dtpago) return;
     const parts = p.dtpago.split('-');
     if (parseInt(parts[0]) !== ano || parseInt(parts[1]) !== mes) return;
     const d = parseInt(parts[2]);
-    if (porDia[d]) porDia[d].saida += (p.valParc || 0);
+    if (porDia[d]) { porDia[d].saida += (p.valParc || 0); porDia[d].n++; }
   });
   getParcelasReceber(true).forEach(p => {
     if (!bancoIds.includes(p.banco) || !p.dtrecebido) return;
     const parts = p.dtrecebido.split('-');
     if (parseInt(parts[0]) !== ano || parseInt(parts[1]) !== mes) return;
     const d = parseInt(parts[2]);
-    if (porDia[d]) porDia[d].entrada += (p.valParc || 0);
+    if (porDia[d]) { porDia[d].entrada += (p.valParc || 0); porDia[d].n++; }
   });
   (db.transferencias || []).forEach(t => {
     if (!t.data) return;
@@ -14761,51 +15364,74 @@ function renderFluxoBancoDiario() {
     if (parseInt(parts[0]) !== ano || parseInt(parts[1]) !== mes) return;
     const d = parseInt(parts[2]);
     if (!porDia[d]) return;
-    if (bancoIds.includes(t.origem)) porDia[d].saida += (t.valor || 0);
-    if (bancoIds.includes(t.destino)) porDia[d].entrada += (t.valor || 0);
+    if (bancoIds.includes(t.origem)) { porDia[d].saida += (t.valor || 0); porDia[d].n++; }
+    if (bancoIds.includes(t.destino)) { porDia[d].entrada += (t.valor || 0); porDia[d].n++; }
+  });
+  (db.conta_terceiros || []).forEach(e => {
+    if (!e.caixa || !e.data || !bancoIds.includes(e.banco)) return;
+    const parts = e.data.split('-');
+    if (parseInt(parts[0]) !== ano || parseInt(parts[1]) !== mes) return;
+    const d = parseInt(parts[2]);
+    if (!porDia[d]) return;
+    if (e.caixa > 0) porDia[d].entrada += Number(e.caixa); else porDia[d].saida += -Number(e.caixa);
+    porDia[d].n++;
   });
 
   const todayStr = today();
-  let totalEntradas = 0, totalSaidas = 0;
+  const semana = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  let totalEntradas = 0, totalSaidas = 0, diasMov = 0;
+  let maiorE = { v: 0, d: null }, maiorS = { v: 0, d: null }, menorSaldo = { v: Infinity, d: null };
   const linhas = [];
-  for (let d = 1; d <= 31; d++) {
-    if (d > diasNoMes) {
-      linhas.push(`<tr class="fb-dia-inexistente"><td>${d}</td><td colspan="4" style="text-align:center">—</td></tr>`);
-      continue;
-    }
-    const { entrada, saida } = porDia[d];
+  for (let d = 1; d <= diasNoMes; d++) {
+    const { entrada, saida, n } = porDia[d];
     saldoAcum += (entrada - saida);
     totalEntradas += entrada; totalSaidas += saida;
+    const temMov = entrada > 0.005 || saida > 0.005;
+    if (temMov) diasMov++;
+    if (entrada > maiorE.v) maiorE = { v: entrada, d };
+    if (saida > maiorS.v) maiorS = { v: saida, d };
     const dateStr = `${ano}-${mesStr}-${String(d).padStart(2, '0')}`;
+    const futuro = dateStr > todayStr;
+    if (!futuro && saldoAcum < menorSaldo.v) menorSaldo = { v: saldoAcum, d };
+    if (_fbModo === 'mov' && !temMov) continue;
+    const dow = new Date(ano, mes - 1, d).getDay();
     const isToday = dateStr === todayStr;
-    const saldoCls = saldoAcum >= 0 ? 'dfc-val-pos' : 'dfc-val-neg';
-    linhas.push(`<tr class="${isToday ? 'fb-dia-hoje' : ''}">
-      <td style="font-weight:700">${String(d).padStart(2, '0')}${isToday ? ' <span style="font-size:9px;color:#ea580c">HOJE</span>' : ''}</td>
-      <td>${entrada > 0.005 ? `<span class="dfc-val-pos">+ ${fmtBRL(entrada)}</span>` : '<span class="dfc-val-zero">—</span>'}</td>
-      <td>${saida > 0.005 ? `<span class="dfc-val-neg">− ${fmtBRL(saida)}</span>` : '<span class="dfc-val-zero">—</span>'}</td>
-      <td>${Math.abs(entrada - saida) > 0.005 ? fmtDreVal(entrada - saida) : '<span class="dfc-val-zero">—</span>'}</td>
-      <td class="${saldoCls}" style="font-weight:700">${fmtBRL(saldoAcum)}</td>
+    const cls = [isToday ? 'hoje' : '', futuro ? 'fut' : '', (dow === 0 || dow === 6) ? 'fds' : ''].filter(Boolean).join(' ');
+    const diaHtml = `<span class="cxb-dia"><span class="cxb-dia-n">${String(d).padStart(2, '0')}</span><span class="cxb-dia-w">${semana[dow]}</span>${isToday ? '<span class="cxb-hoje-tag">HOJE</span>' : ''}${n ? `<span style="font-size:11px;color:#a8a29e">${n} lanç.</span>` : ''}</span>`;
+    linhas.push(`<tr class="${cls}">
+      <td>${diaHtml}</td>
+      <td>${entrada > 0.005 ? `<span class="pos">+ ${fmtBRL(entrada)}</span>` : '<span class="z">—</span>'}</td>
+      <td>${saida > 0.005 ? `<span class="neg">− ${fmtBRL(saida)}</span>` : '<span class="z">—</span>'}</td>
+      <td>${Math.abs(entrada - saida) > 0.005 ? `<span class="${entrada - saida >= 0 ? 'pos' : 'neg'}">${bkSinal(entrada - saida)}</span>` : '<span class="z">—</span>'}</td>
+      <td class="saldo ${futuro ? '' : (saldoAcum >= 0 ? '' : 'neg')}">${fmtBRL(saldoAcum)}</td>
     </tr>`);
   }
+  if (!linhas.length) linhas.push(`<tr><td colspan="5" style="text-align:center;padding:30px;color:#a8a29e;font-family:inherit">Nenhuma movimentação neste mês.</td></tr>`);
 
-  const nomeBanco = bancoSel ? getBancoNome(bancoSel) : 'Todas as Contas';
-  const saldoMesCor = (totalEntradas - totalSaidas) >= 0 ? '#166534' : '#dc2626';
-  const saldoFinalCor = saldoAcum >= 0 ? '#166534' : '#dc2626';
+  const nomeBanco = bancoSel ? getBancoNome(bancoSel) : 'Todas as contas';
+  const res = totalEntradas - totalSaidas;
+  const kpi = (lbl, val, sub, cor, onclick, dest) =>
+    `<div class="cxb-kpi ${dest ? 'dest' : ''}" style="--c:${cor};cursor:default"><span>${lbl}</span><b>${val}</b><small>${sub}</small></div>`;
 
   wrap.innerHTML = `
-    <div class="grid4" style="margin-bottom:16px;">
-      <div class="card kpi"><div class="kpi-val" style="color:#166534">+ ${fmtBRL(totalEntradas)}</div><div class="kpi-lbl">Entradas no mês</div></div>
-      <div class="card kpi"><div class="kpi-val" style="color:#dc2626">− ${fmtBRL(totalSaidas)}</div><div class="kpi-lbl">Saídas no mês</div></div>
-      <div class="card kpi"><div class="kpi-val" style="color:${saldoMesCor}">${fmtDreVal(totalEntradas - totalSaidas)}</div><div class="kpi-lbl">Saldo do mês</div></div>
-      <div class="card kpi"><div class="kpi-val" style="color:${saldoFinalCor}">${fmtBRL(saldoAcum)}</div><div class="kpi-lbl">Saldo final — ${nomeBanco}</div></div>
+    <div class="cxb-kpis">
+      ${kpi('Saldo inicial', fmtBRL(saldoInicialMes), `em 01/${mesStr}/${ano}`, '#57534e', 'bxFluxoMes()')}
+      ${kpi('Entradas', '+ ' + fmtBRL(totalEntradas), maiorE.d ? `maior: dia ${String(maiorE.d).padStart(2, '0')} · ${fmtBRL(maiorE.v)}` : 'sem entradas', '#16a34a', "bxFluxoMes('ET')")}
+      ${kpi('Saídas', '− ' + fmtBRL(totalSaidas), maiorS.d ? `maior: dia ${String(maiorS.d).padStart(2, '0')} · ${fmtBRL(maiorS.v)}` : 'sem saídas', '#dc2626', "bxFluxoMes('ST')")}
+      ${kpi('Resultado do mês', bkSinal(res), `${diasMov} dia${diasMov === 1 ? '' : 's'} com movimento`, res >= 0 ? '#16a34a' : '#dc2626', 'bxFluxoMes()')}
+      ${kpi('Saldo final', fmtBRL(saldoAcum), menorSaldo.d ? `mínimo: ${fmtBRL(menorSaldo.v)} (dia ${String(menorSaldo.d).padStart(2, '0')})` : _bkEsc(nomeBanco), saldoAcum >= 0 ? '#ea580c' : '#dc2626', 'bxFluxoMes()', true)}
     </div>
-    <div style="max-height:520px;overflow-y:auto">
-      <table class="dfc-table" style="width:100%">
-        <thead><tr><th style="text-align:left">Dia</th><th>Entradas</th><th>Saídas</th><th>Saldo do Dia</th><th>Saldo Acumulado</th></tr></thead>
+    <div class="cxb-tab-wrap">
+      <table class="cxb-tab">
+        <thead><tr><th>Dia</th><th>Entradas</th><th>Saídas</th><th>Saldo do dia</th><th>Saldo acumulado</th></tr></thead>
         <tbody>${linhas.join('')}</tbody>
+        <tfoot><tr><td>Total do mês · ${_bkEsc(nomeBanco)}</td><td class="pos">+ ${fmtBRL(totalEntradas)}</td><td class="neg">− ${fmtBRL(totalSaidas)}</td><td class="${res >= 0 ? 'pos' : 'neg'}">${bkSinal(res)}</td><td>${fmtBRL(saldoAcum)}</td></tr></tfoot>
       </table>
     </div>`;
+
+  if (charts['fb-chart']) { try { charts['fb-chart'].destroy(); } catch (e) {} delete charts['fb-chart']; }
 }
+
 
 async function saveBanco() {
   const nome = document.getElementById('bnk-nome').value.trim();
@@ -14827,36 +15453,220 @@ function clearBanco() {
   document.getElementById('bnk-tipo').value='';
   document.getElementById('bnk-saldo').value='';
 }
+// Ícone da conta: logo do banco quando o sistema tem, senão o ícone do tipo de conta
+function _cxbIcone(b, tam) { return typeof bancoIconeHtml === 'function' ? bancoIconeHtml(b, tam) : ((typeof BANCO_ICONS !== 'undefined' && BANCO_ICONS[b && b.tipo]) || '🏦'); }
+const _bkEsc = v => v == null ? '' : String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const bkSinal = v => (v >= 0 ? '+ ' : '− ') + fmtBRL(Math.abs(v));
+// ── Bancos / Caixas — helpers do layout novo ─────────────────────────────
+const BK_CORES = ['#ea580c','#2563eb','#16a34a','#9333ea','#0d9488','#d97706','#db2777','#0891b2','#65a30d','#57534e'];
+function bkCorConta(id) {
+  const i = db.bancos.findIndex(b => b.id === id);
+  return BK_CORES[(i < 0 ? 0 : i) % BK_CORES.length];
+}
+// Todos os movimentos efetivados por conta: { banco, data, valor(+/-) }
+// (mesmos critérios de getBancoSaldo e do Fluxo de Caixa Diário)
+function bkMovimentos() {
+  const m = [];
+  getParcelasReceber(true).forEach(p => { if (p.banco && p.dtrecebido) m.push({ banco: p.banco, data: p.dtrecebido, valor: (p.valParc || 0) }); });
+  getParcelas(true).forEach(p => { if (p.banco && p.dtpago) m.push({ banco: p.banco, data: p.dtpago, valor: -(p.valParc || 0) }); });
+  (db.transferencias || []).forEach(t => {
+    if (!t.data) return;
+    if (t.origem) m.push({ banco: t.origem, data: t.data, valor: -(t.valor || 0), transf: true });
+    if (t.destino) m.push({ banco: t.destino, data: t.data, valor: (t.valor || 0), transf: true });
+  });
+  // Movimentos de caixa com clientes/fornecedores (excedente de cheques, devoluções etc.)
+  (db.conta_terceiros || []).forEach(e => { if (e.banco && e.caixa && e.data) m.push({ banco: e.banco, data: e.data, valor: Number(e.caixa) || 0 }); });
+  return m;
+}
+const bkAddDias = (d, n) => { const x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`; };
+// Série de saldo diário (fim do dia) de um conjunto de contas, de 'ini' a 'fim'
+function bkSerieSaldo(movs, bancoIds, ini, fim) {
+  const set = new Set(bancoIds);
+  let s = db.bancos.filter(b => set.has(b.id)).reduce((t, b) => t + (b.saldo_inicial || 0) + (typeof chqSaldoInicialDoBanco === 'function' ? chqSaldoInicialDoBanco(b.id) : 0), 0);
+  const porDia = {};
+  movs.forEach(mv => {
+    if (!set.has(mv.banco)) return;
+    if (mv.data < ini) s += mv.valor;
+    else if (mv.data <= fim) porDia[mv.data] = (porDia[mv.data] || 0) + mv.valor;
+  });
+  const out = [];
+  for (let d = ini; d <= fim; d = bkAddDias(d, 1)) { s += (porDia[d] || 0); out.push(Math.round(s * 100) / 100); }
+  return out;
+}
+let _bkSparkN = 0;
+function bkSparkSVG(vals, cor, w, h, cls) {
+  if (!vals.length) return '';
+  const min = Math.min(...vals), max = Math.max(...vals), rg = (max - min) || 1;
+  const pad = 3, step = vals.length > 1 ? (w / (vals.length - 1)) : w;
+  const pts = vals.map((v, i) => [i * step, pad + (h - pad * 2) * (1 - (v - min) / rg)]);
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const area = line + ` L ${w} ${h} L 0 ${h} Z`;
+  const id = 'bkg' + (++_bkSparkN);
+  const last = pts[pts.length - 1];
+  const zeroY = (min < 0 && max > 0) ? (pad + (h - pad * 2) * (1 - (0 - min) / rg)).toFixed(1) : null;
+  return `<svg class="${cls || 'cxb-spark'}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${cor}" stop-opacity=".28"/><stop offset="1" stop-color="${cor}" stop-opacity="0"/></linearGradient></defs>
+    ${zeroY ? `<line x1="0" x2="${w}" y1="${zeroY}" y2="${zeroY}" stroke="#a8a29e" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" opacity=".6"/>` : ''}
+    <path d="${area}" fill="url(#${id})"/>
+    <path d="${line}" fill="none" stroke="${cor}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.8" fill="${cor}"/>
+  </svg>`;
+}
+// Gráfico do resumo: linha e área verdes acima de zero e vermelhas abaixo de zero
+function bkSparkSinal(vals, w, h) {
+  if (!vals.length) return '';
+  const VERDE = '#22c55e', VERM = '#ef4444', pad = 4;
+  const min = Math.min(...vals), max = Math.max(...vals);
+  const rg = (max - min) || 1, step = vals.length > 1 ? w / (vals.length - 1) : w;
+  const y = v => pad + (h - pad * 2) * (1 - (v - min) / rg);
+  const line = vals.map((v, i) => (i ? 'L' : 'M') + (i * step).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+  const z = min >= 0 ? h + 1 : max <= 0 ? -1 : y(0);
+  const zf = Math.max(0, Math.min(1, z / h)), zb = Math.min(h, Math.max(0, z)).toFixed(1);
+  const id = 'bks' + (++_bkSparkN);
+  const zero = (min < 0 && max > 0) ? `<line x1="0" x2="${w}" y1="${z.toFixed(1)}" y2="${z.toFixed(1)}" stroke="#a8a29e" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" opacity=".55"/>` : '';
+  return `<svg class="cxb-hero-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="${id}l" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${h}"><stop offset="${zf}" stop-color="${VERDE}"/><stop offset="${zf}" stop-color="${VERM}"/></linearGradient>
+      <linearGradient id="${id}a" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${h}">
+        <stop offset="0" stop-color="${VERDE}" stop-opacity=".30"/><stop offset="${zf}" stop-color="${VERDE}" stop-opacity=".04"/>
+        <stop offset="${zf}" stop-color="${VERM}" stop-opacity=".04"/><stop offset="1" stop-color="${VERM}" stop-opacity=".30"/></linearGradient>
+    </defs>${zero}
+    <path d="${line} L ${w} ${zb} L 0 ${zb} Z" fill="url(#${id}a)"/>
+    <path d="${line}" fill="none" stroke="url(#${id}l)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  </svg>`;
+}
+const BK_IC = {
+  ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+  flx: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>',
+  edt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  chq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 14h5M15 11h3"/></svg>',
+  del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>'
+};
+// Abre o fluxo diário já filtrado na conta e rola até ele
+function bkVerFluxo(id) {
+  const sel = document.getElementById('fb-banco');
+  if (sel) sel.value = id || '';
+  renderFluxoBancoDiario();
+  const c = document.getElementById('cxb-fluxo-card');
+  if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 function renderBancos() {
   const el = document.getElementById('bancos-list');
+  if (!el) return;
+  el.classList.add('cxb-grid');
+  const hero = document.getElementById('cxb-hero');
+  const qtd = document.getElementById('cxb-qtd');
+  const btnAdd = `<button type="button" class="cxb-add" onclick="toggleFormPanel('form-bnk',document.getElementById('btn-novo-bnk'))"><span>+</span>Adicionar conta</button>`;
   if (!db.bancos.length) {
-    el.innerHTML='<div class="empty-state" style="padding:24px">Nenhuma conta cadastrada.</div>'; return;
+    el.innerHTML = `<div class="cxb-vazio"><div>🏦</div><b>Nenhuma conta cadastrada.</b><br><span style="font-size:12px;color:#a8a29e">Cadastre seus bancos e caixas para acompanhar saldos e fluxo.</span></div>`;
+    if (hero) hero.style.display = 'none';
+    if (qtd) qtd.textContent = '';
+    return;
   }
-  el.innerHTML = db.bancos.map(b => {
+  _bkSparkN = 0;
+  const hoje = today();
+  const iniMes = hoje.slice(0, 8) + '01';
+  const ini30 = bkAddDias(hoje, -29), ini90 = bkAddDias(hoje, -89);
+  const movs = bkMovimentos();
+
+  // Dados por conta
+  const contas = db.bancos.map(b => {
     const saldo = getBancoSaldo(b);
-    const saldoCls = saldo >= 0 ? 'saldo-positivo' : 'saldo-negativo';
-    const icon = BANCO_ICONS[b.tipo] || '🏦';
-    return `<div class="banco-card">
-      <div class="banco-icon">${icon}</div>
-      <div class="banco-info">
-        <div class="banco-nome">${b.nome}</div>
-        <div class="banco-tipo">
-          <span class="badge-tipo-banco">${b.tipo}</span>
-          ${b.banco ? ' · '+b.banco : ''}
-          ${b.agencia ? ' · Ag: '+b.agencia : ''}
-          ${b.conta ? ' · CC: '+b.conta : ''}
+    const meus = movs.filter(m => m.banco === b.id);
+    let ent = 0, sai = 0, ult = '';
+    meus.forEach(m => {
+      if (m.data > ult) ult = m.data;
+      if (m.data >= iniMes && m.data <= hoje) { if (m.valor >= 0) ent += m.valor; else sai -= m.valor; }
+    });
+    return { b, saldo, ent, sai, ult, cor: bkCorConta(b.id), serie: bkSerieSaldo(meus, [b.id], ini30, hoje) };
+  });
+  const total = contas.reduce((s, c) => s + c.saldo, 0);
+  const somaPos = contas.reduce((s, c) => s + Math.max(0, c.saldo), 0);
+
+  // Consolidado (transferências entre contas próprias não contam como entrada/saída)
+  let entMes = 0, saiMes = 0;
+  movs.forEach(m => { if (m.transf || m.data < iniMes || m.data > hoje) return; if (m.valor >= 0) entMes += m.valor; else saiMes -= m.valor; });
+  const serie90 = bkSerieSaldo(movs, db.bancos.map(b => b.id), ini90, hoje);
+  const saldo30 = serie90[serie90.length - 31] != null ? serie90[serie90.length - 31] : serie90[0];
+  const var30 = total - saldo30;
+  const minS = Math.min(...serie90), maxS = Math.max(...serie90);
+  const negs = contas.filter(c => c.saldo < -0.005);
+  const mesNome = `${mesesAbr[parseInt(hoje.slice(5, 7))]}/${hoje.slice(2, 4)}`;
+
+  if (hero) {
+    hero.style.display = '';
+    const comp = contas.filter(c => c.saldo > 0.005).sort((a, b) => b.saldo - a.saldo);
+    hero.innerHTML = `
+      <div class="cxb-hero-grid">
+        <div>
+          <div class="cxb-hero-lbl">Saldo consolidado</div>
+          <div class="cxb-hero-val ${total < 0 ? 'neg' : ''}">${fmtBRL(total)}</div>
+          <div class="cxb-hero-var ${var30 >= 0 ? 'up' : 'down'}">${var30 >= 0 ? '▲' : '▼'} ${fmtBRL(Math.abs(var30))} <span>em 30 dias</span></div>
+          <div class="cxb-hero-meta">Posição em ${fmtDate(hoje)} · ${db.bancos.length} conta${db.bancos.length === 1 ? '' : 's'}</div>
+        </div>
+        <div class="cxb-hero-chart">
+          <div class="cxb-hero-lbl"><span>Evolução do saldo · 90 dias</span><b><span style="color:${minS < 0 ? '#fca5a5' : '#86efac'}">${fmtBRL(minS)}</span> – <span style="color:${maxS < 0 ? '#fca5a5' : '#86efac'}">${fmtBRL(maxS)}</span></b></div>
+          ${bkSparkSinal(serie90, 400, 96)}
+          <div class="cxb-hero-axis"><span>${fmtDate(ini90).slice(0, 5)}</span><span>${fmtDate(bkAddDias(hoje, -45)).slice(0, 5)}</span><span>Hoje</span></div>
+        </div>
+        <div class="cxb-hero-stats">
+          <div class="cxb-hs click" onclick="bkVerFluxo('')" title="Ver fluxo do mês"><span>Entradas ${mesNome}</span><b class="pos">+ ${fmtBRL(entMes)}</b></div>
+          <div class="cxb-hs click" onclick="bkVerFluxo('')" title="Ver fluxo do mês"><span>Saídas ${mesNome}</span><b class="neg">− ${fmtBRL(saiMes)}</b></div>
+          <div class="cxb-hs"><span>Resultado ${mesNome}</span><b class="${entMes - saiMes >= 0 ? 'pos' : 'neg'}">${bkSinal(entMes - saiMes)}</b></div>
+          <div class="cxb-hs" title="${negs.map(c => _bkEsc(c.b.nome)).join(', ')}"><span>Contas no negativo</span><b class="${negs.length ? 'neg' : 'pos'}">${negs.length ? negs.length + ' · ' + fmtBRL(negs.reduce((s, c) => s + c.saldo, 0)) : 'Nenhuma ✓'}</b></div>
         </div>
       </div>
-      <div class="banco-saldo">
-        <div class="banco-saldo-val ${saldoCls}">${fmtBRL(saldo)}</div>
-        <div class="banco-saldo-lbl">Saldo estimado</div>
+      ${comp.length ? `<div class="cxb-comp">
+        <div class="cxb-hero-lbl" style="margin-bottom:8px">Onde está o dinheiro</div>
+        <div class="cxb-comp-bar">${comp.map(c => `<i style="width:${(c.saldo / somaPos * 100).toFixed(2)}%;background:${c.cor}" title="${_bkEsc(c.b.nome)}: ${fmtBRL(c.saldo)}"></i>`).join('')}</div>
+        <div class="cxb-comp-leg">${comp.map(c => `<span><em style="background:${c.cor}"></em>${_bkEsc(c.b.nome)} <b>${(c.saldo / somaPos * 100).toFixed(1)}%</b></span>`).join('')}</div>
+      </div>` : ''}`;
+  }
+  if (qtd) qtd.textContent = `· ${db.bancos.length} cadastrada${db.bancos.length === 1 ? '' : 's'}`;
+
+  el.innerHTML = contas.map(c => {
+    const b = c.b, id = _bkEsc(b.id);
+    const ic = _cxbIcone(b, 46);
+    const custodia = typeof _bancoEhCustodia === 'function' && _bancoEhCustodia(b);
+    const chqIni = typeof chqSaldoInicialDoBanco === 'function' ? chqSaldoInicialDoBanco(b.id) : 0;
+    const verChq = custodia && typeof abrirChequesDoBanco === 'function';
+    const sub = [b.banco, b.agencia ? 'Ag ' + b.agencia : '', b.conta ? 'CC ' + b.conta : ''].filter(Boolean).map(_bkEsc).join(' · ') || (_bkEsc(b.obs) || '—');
+    const pct = somaPos > 0 && c.saldo > 0 ? c.saldo / somaPos * 100 : 0;
+    const dias = c.ult ? diffDias(c.ult, hoje) : null;
+    const ultTxt = c.ult ? `<b>${fmtDate(c.ult)}</b> · ${dias === 0 ? 'hoje' : dias === 1 ? 'ontem' : 'há ' + dias + ' dias'}` : 'sem movimentação';
+    return `<div class="cxb-card ${c.saldo < -0.005 ? 'neg' : ''}" style="--bk:${c.cor}">
+      <div class="cxb-top">
+        <div class="cxb-logo">${ic}</div>
+        <div class="cxb-id" onclick="bkVerFluxo('${id}')" title="Ver o fluxo diário desta conta">
+          <div class="cxb-nome">${_bkEsc(b.nome)}</div>
+          <div class="cxb-sub">${sub}</div>
+        </div>
+        <span class="cxb-tipo">${_bkEsc(b.tipo || 'Conta')}</span>
       </div>
-      <div class="actions" style="margin-left:8px">
-        <button class="btn btn-secondary btn-sm" onclick="editBanco('${b.id}')">Editar</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteBanco('${b.id}')">Excluir</button>
+      <div class="cxb-saldo-box" onclick="${verChq ? `abrirChequesDoBanco('${id}')` : `bkVerFluxo('${id}')`}" title="${verChq ? 'Ver os cheques que compõem este saldo' : 'Ver o fluxo diário desta conta'}">
+        <div style="min-width:0">
+          <div class="cxb-saldo-lbl">Saldo atual</div>
+          <div class="cxb-saldo ${c.saldo < -0.005 ? 'neg' : ''}">${fmtBRL(c.saldo)}</div>${chqIni > 0 ? `<div class="cxb-chq">inclui ${fmtBRL(chqIni)} de cheques (saldo inicial)</div>` : ''}
+        </div>
+        ${bkSparkSVG(c.serie, c.saldo < -0.005 ? '#dc2626' : c.cor, 110, 40)}
+      </div>
+      <div class="cxb-share"><div class="cxb-share-bar"><i style="width:${pct.toFixed(1)}%"></i></div><b>${pct.toFixed(1)}%</b> do total</div>
+      <div class="cxb-mes">
+        <div class="e" onclick="bkVerFluxo('${id}')" title="Ver no fluxo diário"><span>Entradas ${mesNome}</span><b>+ ${fmtBRL(c.ent)}</b></div>
+        <div class="s" onclick="bkVerFluxo('${id}')" title="Ver no fluxo diário"><span>Saídas ${mesNome}</span><b>− ${fmtBRL(c.sai)}</b></div>
+      </div>
+      <div class="cxb-foot">
+        <div class="cxb-ult">Último mov.: ${ultTxt}</div>
+        <div class="cxb-acts">
+          ${custodia ? `<button class="cxb-ic chq" onclick="abrirChequesSaldoInicial('${id}')" title="Lançar cheques que já estavam em mãos">${BK_IC.chq}</button>` : ''}
+          <button class="cxb-ic" onclick="bkVerFluxo('${id}')" title="Fluxo diário desta conta">${BK_IC.flx}</button>
+          <button class="cxb-ic" onclick="editBanco('${id}')" title="Editar">${BK_IC.edt}</button>
+          <button class="cxb-ic del" onclick="deleteBanco('${id}')" title="Excluir">${BK_IC.del}</button>
+        </div>
       </div>
     </div>`;
-  }).join('');
+  }).join('') + btnAdd;
 }
 function editBanco(id) {
   const b = db.bancos.find(x=>x.id===id); if(!b) return;
@@ -18079,6 +18889,367 @@ function renderInadimplencia() {
     </tr>`;
   }).join('');
   tf.innerHTML = `<tr><td></td><td style="text-align:left">Total · ${ranking.length} cliente(s)</td><td>${vencidas.length}</td><td>${fmtBRL(totInad)}</td><td>${totJuros > 0.005 ? fmtBRL(totJuros) : '—'}</td><td></td><td>${maiorAtraso} dias</td><td>${Math.round(atrasoMedio)} dias</td><td>100%</td><td></td></tr>`;
+}
+
+// ══════════════════════════════════════════════════════════════════
+// INADIMPLÊNCIA ANUAL (Jan–Dez) — reconstrói, mês a mês, o que venceu,
+// como foi pago e a posição da carteira vencida em cada fim de mês.
+// Considera as baixas parciais da Cobrança com as respectivas datas.
+// ══════════════════════════════════════════════════════════════════
+let _inaAnoCharts = [];
+let _inaAnoDados = null;
+
+// Pagamentos de uma parcela, em ordem de data: baixas parciais + quitação final
+function _inaAnoEventos(p) {
+  const ev = [];
+  const reg = (typeof cobrancaDados !== 'undefined' && cobrancaDados) ? cobrancaDados[_cobKey(p.lancId, p.parcIdx)] : null;
+  let somaB = 0;
+  ((reg && reg.baixas) || []).forEach(b => {
+    const v = parseFloat(b.valor) || 0;
+    if (v > 0 && b.data) { ev.push({ data: String(b.data).slice(0, 10), valor: v }); somaB += v; }
+  });
+  if (p.isRecebido) {
+    const resto = (p.valParc || 0) - somaB;
+    if (resto > 0.005) {
+      const ult = ev.map(e => e.data).sort().pop();
+      ev.push({ data: String(p.dtrecebido || ult || p.venc || '').slice(0, 10), valor: resto });
+    }
+  }
+  ev.sort((a, b) => a.data.localeCompare(b.data));
+  // Nunca considera pago mais do que o valor da parcela
+  let acum = 0;
+  return ev.map(e => { const v = Math.max(0, Math.min(e.valor, (p.valParc || 0) - acum)); acum += v; return { data: e.data, valor: v }; }).filter(e => e.valor > 0);
+}
+function _inaAnoPagoAte(p, d) { let s = 0; for (const e of p.ev) { if (e.data <= d) s += e.valor; else break; } return s; }
+function _inaAnoAddDias(d, n) { const [y, m, dd] = d.split('-').map(Number); const x = new Date(y, m - 1, dd + n); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; }
+function _inaAnoFimMes(ano, m) { return `${ano}-${String(m).padStart(2, '0')}-${String(new Date(ano, m, 0).getDate()).padStart(2, '0')}`; }
+
+function _inaAnoParcelas(cliente, comAdv) {
+  return getParcelasReceber(false).concat(getParcelasReceber(true))
+    .filter(p => p.venc && (!cliente || p.cliente === cliente) && (comAdv || !_cobEmAdvogado(p.lancId, p.parcIdx)))
+    .map(p => Object.assign({}, p, { val: p.valParc || 0, ev: _inaAnoEventos(p) }));
+}
+
+// Indicadores por mês de vencimento (safra) de um ano
+function _inaAnoMeses(parcs, ano, hoje) {
+  const M = [];
+  for (let m = 1; m <= 12; m++) {
+    const ini = `${ano}-${String(m).padStart(2, '0')}-01`, fim = _inaAnoFimMes(ano, m);
+    M.push({ m, ini, fim, estado: ini >= hoje ? 'futuro' : (fim >= hoje ? 'parcial' : 'fechado'),
+      V: 0, n: 0, emDia: 0, atraso: 0, aberto: 0, nAberto: 0, cli: new Set(),
+      base30: 0, aberto30: 0, atrPond: 0, atrVal: 0, recuperado: 0 });
+  }
+  parcs.forEach(p => {
+    // Safra: venceu neste ano e antes de hoje
+    if (p.venc.slice(0, 4) === String(ano) && p.venc < hoje) {
+      const r = M[parseInt(p.venc.slice(5, 7)) - 1];
+      const pagoVenc = _inaAnoPagoAte(p, p.venc);
+      const pagoHoje = _inaAnoPagoAte(p, hoje);
+      r.V += p.val; r.n++;
+      r.emDia += pagoVenc;
+      r.atraso += Math.max(0, pagoHoje - pagoVenc);
+      const ab = Math.max(0, p.val - pagoHoje);
+      if (ab > 0.005) { r.aberto += ab; r.nAberto++; if (p.cliente) r.cli.add(p.cliente); }
+      const d30 = _inaAnoAddDias(p.venc, 30);
+      if (d30 < hoje) { r.base30 += p.val; r.aberto30 += Math.max(0, p.val - _inaAnoPagoAte(p, d30)); }
+      p.ev.forEach(e => { if (e.data > p.venc) { r.atrPond += diffDias(p.venc, e.data) * e.valor; r.atrVal += e.valor; } });
+    }
+    // Recuperação: pagamentos feitos neste ano referentes a parcelas já vencidas
+    p.ev.forEach(e => {
+      if (e.data > p.venc && e.data.slice(0, 4) === String(ano) && e.data < hoje) M[parseInt(e.data.slice(5, 7)) - 1].recuperado += e.valor;
+    });
+  });
+  M.forEach(r => {
+    r.idx = r.V ? r.aberto / r.V * 100 : null;
+    r.idx30 = r.base30 ? r.aberto30 / r.base30 * 100 : null;
+    r.pont = r.V ? r.emDia / r.V * 100 : null;
+    r.atrMed = r.atrVal ? r.atrPond / r.atrVal : null;
+    r.entrada = Math.max(0, r.V - r.emDia);
+  });
+  return M;
+}
+
+// Fotografia da carteira no fim do dia "d": vencido em aberto por faixa e carteira total
+function _inaAnoPosicao(parcs, d) {
+  const faixas = INA_FAIXAS.map(() => 0);
+  let vencida = 0, carteira = 0, n = 0;
+  const cli = new Set();
+  parcs.forEach(p => {
+    const emissao = p.dtvenda || p.venc;
+    if (emissao > d) return;
+    const ab = Math.max(0, p.val - _inaAnoPagoAte(p, d));
+    if (ab <= 0.005) return;
+    carteira += ab;
+    if (p.venc < d) {
+      vencida += ab; n++;
+      if (p.cliente) cli.add(p.cliente);
+      faixas[INA_FAIXAS.indexOf(_inaFaixa(diffDias(p.venc, d)))] += ab;
+    }
+  });
+  return { d, faixas, vencida, carteira, n, clientes: cli.size, pct: carteira ? vencida / carteira * 100 : null };
+}
+
+function _inaAnoPopularFiltros() {
+  const selA = document.getElementById('inaa-ano');
+  const atualA = selA.value;
+  const anos = new Set([String(new Date().getFullYear())]);
+  getParcelasReceber(false).concat(getParcelasReceber(true)).forEach(p => { if (p.venc && p.venc < today()) anos.add(p.venc.slice(0, 4)); });
+  selA.innerHTML = [...anos].filter(a => +a > 1990).sort().reverse().map(a => `<option value="${a}">${a}</option>`).join('');
+  selA.value = atualA && [...selA.options].some(o => o.value === atualA) ? atualA : String(new Date().getFullYear());
+
+  const selC = document.getElementById('inaa-cliente');
+  const atualC = selC.value;
+  const ids = new Set(getParcelasReceber(false).concat(getParcelasReceber(true)).map(p => p.cliente).filter(Boolean));
+  const lista = [...ids].map(id => ({ id, nome: getClienteNomePuro(id) })).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  selC.innerHTML = '<option value="">Todos os clientes</option>' + lista.map(c => `<option value="${c.id}">${esc(c.nome)}</option>`).join('');
+  if (atualC && ids.has(atualC)) selC.value = atualC;
+}
+
+function renderInadimplenciaAnual() {
+  if (!document.getElementById('page-inadimplencia-anual')) return;
+  _inaAnoPopularFiltros();
+  _inaAnoCharts.forEach(c => { try { c.destroy(); } catch (e) {} });
+  _inaAnoCharts = [];
+
+  const hoje = today();
+  const ano = parseInt(document.getElementById('inaa-ano').value) || new Date().getFullYear();
+  const cliente = document.getElementById('inaa-cliente').value;
+  const comAdv = document.getElementById('inaa-advogado').checked;
+  const rotulos = document.getElementById('inaa-rotulos').checked;
+
+  const parcs = _inaAnoParcelas(cliente, comAdv);
+  const M = _inaAnoMeses(parcs, ano, hoje);
+  const Mant = _inaAnoMeses(parcs, ano - 1, hoje);
+  // Posição no fim de cada mês (o mês corrente usa a posição de hoje)
+  const ontem = _inaAnoAddDias(hoje, -1);
+  const P = M.map(r => r.estado === 'futuro' ? null : _inaAnoPosicao(parcs, r.estado === 'parcial' ? ontem : r.fim));
+  const pIni = _inaAnoPosicao(parcs, `${ano - 1}-12-31`);
+  const ultP = [...P].reverse().find(Boolean) || null;
+  _inaAnoDados = { ano, M, Mant, P, pIni, cliente };
+
+  const refEl = document.getElementById('inaa-ref');
+  if (refEl) refEl.textContent = ano < +hoje.slice(0, 4) ? `Ano fechado · pagamentos considerados até ${fmtDate(ontem)}` : (ano > +hoje.slice(0, 4) ? 'Ano futuro' : `Posição até ${fmtDate(ontem)}`);
+  const titAno = document.getElementById('inaa-tit-ano');
+  if (titAno) titAno.textContent = `${ano} × ${ano - 1}`;
+
+  // ── Totais do ano ──
+  const soma = (k, arr = M) => arr.reduce((s, r) => s + (r[k] || 0), 0);
+  const V = soma('V'), emDia = soma('emDia'), atraso = soma('atraso'), aberto = soma('aberto');
+  const base30 = soma('base30'), ab30 = soma('aberto30');
+  const idx30 = base30 ? ab30 / base30 * 100 : null;
+  const base30a = soma('base30', Mant), ab30a = soma('aberto30', Mant);
+  const idx30a = base30a ? ab30a / base30a * 100 : null;
+  const atrMed = soma('atrVal') ? soma('atrPond') / soma('atrVal') : null;
+  const cliAno = new Set(); M.forEach(r => r.cli.forEach(c => cliAno.add(c)));
+  const pont = V ? emDia / V * 100 : null;
+  const idx = V ? aberto / V * 100 : null;
+  const pp = (a, b) => (a == null || b == null) ? '' : `${a - b >= 0 ? '▲' : '▼'} ${Math.abs(a - b).toFixed(1).replace('.', ',')} p.p.`;
+  const corIdx = v => v == null ? '#1c1917' : v > 10 ? '#b91c1c' : v > 5 ? '#c2410c' : '#15803d';
+
+  const kpi = (lbl, val, cor, sub, borda) => `<div class="ev-kpi" style="border-top-color:${borda}">
+    <div class="ev-kpi-lbl">${lbl}</div><div class="ev-kpi-val" style="color:${cor}">${val}</div><div class="ev-kpi-sub">${sub}</div></div>`;
+  const varCart = ultP ? ultP.vencida - pIni.vencida : 0;
+  document.getElementById('inaa-kpis').innerHTML =
+    kpi('Vencido no ano', fmtBRL(V), '#1c1917', `${soma('n')} parcela(s) com vencimento em ${ano}`, '#64748b') +
+    kpi('Pago em dia', pont == null ? '—' : _inaPct(pont), corIdx(pont == null ? null : 100 - pont), `${fmtBRL(emDia)} até o vencimento`, '#16a34a') +
+    kpi('Pago com atraso', fmtBRL(atraso), '#b45309', atrMed == null ? 'sem pagamentos em atraso' : `atraso médio de ${Math.round(atrMed)} dias`, '#f59e0b') +
+    kpi('Em aberto hoje', fmtBRL(aberto), '#b91c1c', idx == null ? '—' : `índice ${_inaPct(idx)} · ${cliAno.size} cliente(s)`, '#dc2626') +
+    kpi('Índice D+30', idx30 == null ? '—' : _inaPct(idx30), corIdx(idx30), idx30a == null ? `sem base em ${ano - 1}` : `${ano - 1}: ${_inaPct(idx30a)} <b style="color:${idx30 > idx30a ? '#b91c1c' : '#15803d'}">${pp(idx30, idx30a)}</b>`, '#9a3412') +
+    kpi(ultP && ultP.d < _inaAnoFimMes(ano, 12) ? `Carteira vencida em ${fmtDate(ultP.d).slice(0, 5)}` : 'Carteira vencida em 31/12', ultP ? fmtBRL(ultP.vencida) : '—', '#7f1d1d',
+      ultP ? `em 31/12/${ano - 1}: ${fmtBRL(pIni.vencida)} <b style="color:${varCart > 0 ? '#b91c1c' : '#15803d'}">${varCart >= 0 ? '▲' : '▼'} ${fmtBRL(Math.abs(varCart))}</b>` : '—', '#7f1d1d');
+
+  const temChart = typeof Chart !== 'undefined';
+  const fonte = { family: 'Inter, Plus Jakarta Sans, sans-serif' };
+  const lbls = MESES_ABR.slice(1);
+  const lblsX = M.map(r => r.estado === 'futuro' ? [lbls[r.m - 1], 'a vencer'] : (r.estado === 'parcial' ? [lbls[r.m - 1], 'parcial'] : lbls[r.m - 1]));
+  const brlCurto = v => { const a = Math.abs(v); return a >= 1e6 ? 'R$ ' + (v / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mi' : a >= 1e3 ? 'R$ ' + (v / 1e3).toLocaleString('pt-BR', { maximumFractionDigits: 0 }) + ' mil' : fmtBRL(v).replace(',00', ''); };
+  const eixoR = { beginAtZero: true, grace: '15%', grid: { color: '#f1f0ee' }, ticks: { color: '#78716c', font: { size: 10 }, callback: v => brlCurto(v) } };
+  const eixoP = (max) => ({ beginAtZero: true, grace: '20%', ...(max ? { suggestedMax: max } : {}), position: 'right', grid: { display: false }, ticks: { color: '#1c1917', font: { size: 10 }, callback: v => Math.round(v) + '%' } });
+  const eixoX = { grid: { display: false }, ticks: { color: c => '#44403c', font: { size: 11, weight: '600' } } };
+  const nul = (arr, k) => arr.map(r => r.estado === 'futuro' ? null : r[k]);
+  const pctLbl = { display: c => rotulos && c.dataset.data[c.dataIndex] != null, formatter: v => _inaPct(v), align: 'top', anchor: 'end', offset: 4, clip: false,
+    color: c => c.dataset.borderColor, backgroundColor: 'rgba(255,255,255,.9)', borderRadius: 3, padding: { top: 1, bottom: 1, left: 3, right: 3 }, font: { ...fonte, size: 10, weight: '700' } };
+  const semLbl = { display: false };
+  const legenda = { position: 'bottom', labels: { boxWidth: 12, color: '#57534e', font: { size: 11 } } };
+
+  if (temChart) {
+    // 1. Safra de vencimento: em dia / com atraso / em aberto + índice atual
+    _inaAnoCharts.push(new Chart(document.getElementById('inaa-chart-safra'), {
+      plugins: _inaDL(),
+      data: { labels: lblsX, datasets: [
+        { type: 'bar', label: 'Pago em dia', data: nul(M, 'emDia'), backgroundColor: '#22c55e', stack: 's', yAxisID: 'y', order: 2, maxBarThickness: 54, datalabels: semLbl },
+        { type: 'bar', label: 'Pago com atraso', data: nul(M, 'atraso'), backgroundColor: '#f59e0b', stack: 's', yAxisID: 'y', order: 2, maxBarThickness: 54, datalabels: semLbl },
+        { type: 'bar', label: 'Em aberto hoje', data: nul(M, 'aberto'), backgroundColor: '#dc2626', stack: 's', yAxisID: 'y', order: 2, maxBarThickness: 54, borderRadius: { topLeft: 5, topRight: 5 },
+          datalabels: { display: c => rotulos && (c.dataset.data[c.dataIndex] || 0) > 0.005, anchor: 'end', align: 'end', offset: 2, clip: false, color: '#7f1d1d', font: { ...fonte, size: 10, weight: '700' }, formatter: v => brlCurto(v) } },
+        { type: 'line', label: 'Índice de inadimplência atual (%)', data: nul(M, 'idx'), borderColor: '#1c1917', backgroundColor: '#1c1917', borderWidth: 2, pointRadius: 4, pointBackgroundColor: '#fff', pointBorderWidth: 2, tension: .3, yAxisID: 'y1', order: 1, spanGaps: false, datalabels: semLbl }
+      ] },
+      options: {
+        responsive: true, maintainAspectRatio: false, layout: { padding: { top: 16 } }, interaction: { mode: 'index', intersect: false },
+        plugins: { legend: legenda,
+          tooltip: { callbacks: {
+            title: it => `${meses[it[0].dataIndex + 1]} / ${ano}`,
+            label: c => c.dataset.type === 'line' ? ` Índice atual: ${c.raw == null ? '—' : _inaPct(c.raw)}` : ` ${c.dataset.label}: ${fmtBRL(c.raw || 0)}`,
+            footer: it => { const r = M[it[0].dataIndex]; return r.estado === 'futuro' ? 'Nenhuma parcela venceu ainda' : `Venceu no mês: ${fmtBRL(r.V)} · ${r.n} parcela(s)`; } } } },
+        scales: { x: { ...eixoX, stacked: true, ticks: { ...eixoX.ticks, callback: (v, i) => { const r = M[i]; return r.estado === 'futuro' ? [lbls[i], 'a vencer'] : [lbls[i] + (r.estado === 'parcial' ? '*' : ''), 'Índice ' + _inaPct(r.idx || 0)]; } } },
+          y: { ...eixoR, stacked: true, grace: '22%' }, y1: eixoP(10) }
+      }
+    }));
+
+    // 2. Índice D+30: ano × ano anterior (+ índice atual)
+    _inaAnoCharts.push(new Chart(document.getElementById('inaa-chart-idx'), {
+      type: 'line', plugins: _inaDL(),
+      data: { labels: lbls, datasets: [
+        { label: `D+30 · ${ano}`, data: M.map(r => r.idx30), borderColor: '#dc2626', backgroundColor: 'rgba(220,38,38,.08)', fill: true, borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: '#fff', pointBorderWidth: 2, tension: .3, datalabels: pctLbl },
+        { label: `D+30 · ${ano - 1}`, data: Mant.map(r => r.idx30), borderColor: '#a8a29e', borderDash: [5, 4], borderWidth: 2, pointRadius: 3, pointBackgroundColor: '#a8a29e', tension: .3, datalabels: semLbl },
+        { label: `Índice atual · ${ano}`, data: M.map(r => r.estado === 'futuro' ? null : r.idx), borderColor: '#1c1917', borderWidth: 1.5, pointRadius: 2, tension: .3, datalabels: semLbl }
+      ] },
+      options: { responsive: true, maintainAspectRatio: false, layout: { padding: { top: 14 } }, interaction: { mode: 'index', intersect: false },
+        plugins: { legend: legenda, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.raw == null ? '—' : _inaPct(c.raw)}` } } },
+        scales: { x: eixoX, y: { beginAtZero: true, grace: '20%', suggestedMax: 10, grid: { color: '#f1f0ee' }, ticks: { color: '#78716c', font: { size: 10 }, callback: v => Math.round(v) + '%' } } } }
+    }));
+
+    // 3. Pontualidade (%) e atraso médio (dias)
+    _inaAnoCharts.push(new Chart(document.getElementById('inaa-chart-pont'), {
+      plugins: _inaDL(),
+      data: { labels: lbls, datasets: [
+        { type: 'bar', label: 'Atraso médio (dias)', data: M.map(r => r.atrMed == null ? null : Math.round(r.atrMed)), backgroundColor: 'rgba(245,158,11,.75)', borderRadius: 5, maxBarThickness: 34, yAxisID: 'y', order: 2,
+          datalabels: { display: c => rotulos && c.dataset.data[c.dataIndex] != null, anchor: 'end', align: 'end', offset: 1, color: '#92400e', font: { ...fonte, size: 10, weight: '700' }, formatter: v => v + 'd' } },
+        { type: 'line', label: 'Pago em dia (%)', data: M.map(r => r.estado === 'futuro' ? null : r.pont), borderColor: '#16a34a', backgroundColor: '#16a34a', borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: '#fff', pointBorderWidth: 2, tension: .3, yAxisID: 'y1', order: 1, datalabels: { ...pctLbl, display: semLbl.display } }
+      ] },
+      options: { responsive: true, maintainAspectRatio: false, layout: { padding: { top: 14 } }, interaction: { mode: 'index', intersect: false },
+        plugins: { legend: legenda, tooltip: { callbacks: { label: c => c.dataset.type === 'line' ? ` Pago em dia: ${c.raw == null ? '—' : _inaPct(c.raw)}` : ` Atraso médio: ${c.raw == null ? '—' : c.raw + ' dias'}` } } },
+        scales: { x: eixoX, y: { beginAtZero: true, grace: '20%', grid: { color: '#f1f0ee' }, ticks: { color: '#78716c', font: { size: 10 }, callback: v => v + 'd' } },
+          y1: { beginAtZero: true, max: 100, position: 'right', grid: { display: false }, ticks: { color: '#15803d', font: { size: 10 }, callback: v => v + '%' } } } }
+    }));
+
+    // 4. Entrada em atraso × recuperação + carteira vencida no fim do mês
+    _inaAnoCharts.push(new Chart(document.getElementById('inaa-chart-fluxo'), {
+      plugins: _inaDL(),
+      data: { labels: lbls, datasets: [
+        { type: 'bar', label: 'Entrou em atraso', data: nul(M, 'entrada'), backgroundColor: 'rgba(220,38,38,.8)', borderRadius: 4, maxBarThickness: 26, yAxisID: 'y', order: 2 },
+        { type: 'bar', label: 'Recuperado', data: M.map(r => r.estado === 'futuro' ? null : r.recuperado), backgroundColor: 'rgba(22,163,74,.8)', borderRadius: 4, maxBarThickness: 26, yAxisID: 'y', order: 2 },
+        { type: 'line', label: 'Carteira vencida no fim do mês', data: P.map(p => p ? p.vencida : null), borderColor: '#1c1917', backgroundColor: '#1c1917', borderWidth: 2, pointRadius: 3, pointBackgroundColor: '#fff', pointBorderWidth: 2, tension: .3, yAxisID: 'y1', order: 1, datalabels: semLbl }
+      ] },
+      options: { responsive: true, maintainAspectRatio: false, layout: { padding: { top: 16 } }, interaction: { mode: 'index', intersect: false },
+        plugins: { legend: legenda, datalabels: { display: c => rotulos && c.dataset.type === 'bar' && (c.dataset.data[c.dataIndex] || 0) > 0.005, anchor: 'end', align: 'end', offset: 1, color: c => c.datasetIndex === 0 ? '#991b1b' : '#166534', font: { ...fonte, size: 9, weight: '700' }, formatter: v => brlCurto(v).replace('R$ ', '') },
+          tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.raw == null ? '—' : fmtBRL(c.raw)}`,
+          footer: it => { const r = M[it[0].dataIndex]; return r.estado === 'futuro' ? '' : `Saldo do mês: ${r.recuperado - r.entrada >= 0 ? 'recuperou mais do que entrou' : 'entrou mais do que recuperou'}`; } } } },
+        scales: { x: eixoX, y: { ...eixoR, grace: '20%' }, y1: { ...eixoR, grace: '10%', position: 'right', grid: { display: false }, ticks: { color: '#1c1917', font: { size: 10 }, callback: v => brlCurto(v) } } } }
+    }));
+
+    // 5. Carteira vencida no fim do mês por faixa de atraso + % da carteira
+    _inaAnoCharts.push(new Chart(document.getElementById('inaa-chart-aging'), {
+      plugins: _inaDL(),
+      data: { labels: lbls, datasets: INA_FAIXAS.map((f, i) => ({ type: 'bar', label: f.lbl, data: P.map(p => p ? p.faixas[i] : null), backgroundColor: f.cor, stack: 'a', yAxisID: 'y', order: 2, maxBarThickness: 40, datalabels: semLbl }))
+        .concat([{ type: 'line', label: '% da carteira a receber', data: P.map(p => p ? p.pct : null), borderColor: '#1c1917', backgroundColor: '#1c1917', borderWidth: 2, pointRadius: 3, pointBackgroundColor: '#fff', pointBorderWidth: 2, tension: .3, yAxisID: 'y1', order: 1, datalabels: { ...pctLbl, color: '#1c1917' } }]) },
+      options: { responsive: true, maintainAspectRatio: false, layout: { padding: { top: 26 } }, interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { ...legenda, labels: { ...legenda.labels, boxWidth: 10, font: { size: 10 } } },
+          tooltip: { callbacks: { label: c => c.dataset.type === 'line' ? ` % da carteira: ${c.raw == null ? '—' : _inaPct(c.raw)}` : ((c.raw || 0) > 0.005 ? ` ${c.dataset.label}: ${fmtBRL(c.raw)}` : null),
+            footer: it => { const p = P[it[0].dataIndex]; return p ? `Total vencido: ${fmtBRL(p.vencida)} · ${p.clientes} cliente(s)\nCarteira a receber: ${fmtBRL(p.carteira)}` : ''; } } } },
+        scales: { x: { ...eixoX, stacked: true }, y: { ...eixoR, stacked: true }, y1: { ...eixoP(10), grace: '30%' } } }
+    }));
+  }
+
+  // ── Mapa de calor: clientes × meses (saldo em aberto hoje por mês de vencimento) ──
+  const heat = {};
+  parcs.forEach(p => {
+    if (p.venc.slice(0, 4) !== String(ano) || p.venc >= hoje) return;
+    const ab = Math.max(0, p.val - _inaAnoPagoAte(p, hoje));
+    if (ab <= 0.005) return;
+    const k = p.cliente || '__sem__';
+    const h = heat[k] = heat[k] || { id: p.cliente, v: Array(12).fill(0), tot: 0, maior: 0 };
+    h.v[parseInt(p.venc.slice(5, 7)) - 1] += ab; h.tot += ab; h.maior = Math.max(h.maior, diffDias(p.venc, hoje));
+  });
+  const rank = Object.values(heat).sort((a, b) => b.tot - a.tot);
+  const TOP = 15, topH = rank.slice(0, TOP), resto = rank.slice(TOP);
+  if (resto.length) topH.push({ id: null, demais: resto.length, v: Array.from({ length: 12 }, (_, i) => resto.reduce((s, r) => s + r.v[i], 0)), tot: resto.reduce((s, r) => s + r.tot, 0), maior: Math.max(...resto.map(r => r.maior)) });
+  const maxCel = Math.max(1, ...topH.filter(r => !r.demais).flatMap(r => r.v));
+  const heatEl = document.getElementById('inaa-heat');
+  const heatSub = document.getElementById('inaa-heat-sub');
+  if (heatSub) heatSub.textContent = rank.length
+    ? `${rank.length} cliente(s) com saldo em aberto de parcelas que venceram em ${ano}${resto.length ? ` · os ${TOP} maiores e os demais agrupados` : ''}. Clique no cliente para abrir a cobrança.`
+    : 'Saldo em aberto hoje, pelo mês de vencimento.';
+  if (heatEl) {
+    if (!rank.length) {
+      heatEl.innerHTML = `<tbody><tr><td class="inaa-vazio">Nenhum saldo em aberto de parcelas que venceram em ${ano}. 🎉</td></tr></tbody>`;
+    } else {
+      const cel = (v, demais) => {
+        if (v <= 0.005) return '<td class="z">·</td>';
+        const a = demais ? 0.12 : 0.1 + 0.8 * Math.sqrt(v / maxCel);
+        return `<td style="background:rgba(220,38,38,${a.toFixed(2)});color:${a > .55 ? '#fff' : '#7f1d1d'}" title="${fmtBRL(v)}">${brlCurto(v)}</td>`;
+      };
+      const totMes = Array.from({ length: 12 }, (_, i) => rank.reduce((s, r) => s + r.v[i], 0));
+      heatEl.innerHTML = `<thead><tr><th class="n">Cliente</th>${lbls.map((l, i) => `<th${M[i].estado === 'futuro' ? ' class="fut"' : ''}>${l}</th>`).join('')}<th class="t">Total</th><th class="t">Maior atraso</th></tr></thead><tbody>`
+        + topH.map(r => {
+          const nome = r.demais ? `Demais ${r.demais} cliente(s)` : (r.id ? getClienteNomePuro(r.id) : 'Sem cliente');
+          const nomeTd = r.id ? `<button type="button" class="inaa-cli" onclick="irParaCobranca('${r.id}')" title="Abrir na Cobrança">${esc(nome)}</button>` : `<span class="inaa-cli-txt">${esc(nome)}</span>`;
+          const f = _inaFaixa(r.maior);
+          return `<tr${r.demais ? ' class="dem"' : ''}><td class="n">${nomeTd}</td>${r.v.map(v => cel(v, r.demais)).join('')}<td class="t">${fmtBRL(r.tot)}</td><td class="t"><span class="ina-faixa" style="background:${f.cor}22;color:${f.cor}">${r.maior} dias</span></td></tr>`;
+        }).join('')
+        + `</tbody><tfoot><tr><td class="n">Total · ${rank.length} cliente(s)</td>${totMes.map(v => `<td>${v > 0.005 ? brlCurto(v) : '—'}</td>`).join('')}<td class="t">${fmtBRL(aberto)}</td><td></td></tr></tfoot>`;
+    }
+  }
+
+  // ── Matriz mensal ──
+  const mat = document.getElementById('inaa-mat');
+  if (mat) {
+    const linhas = _inaAnoLinhas(M, P, { V, emDia, atraso, aberto, idx, idx30, pont, atrMed, cliAno, ultP });
+    const dash = '<span class="ev-zero">—</span>';
+    mat.innerHTML = `<thead><tr><th>Indicador</th>${M.map(r => `<th${r.estado === 'futuro' ? ' class="fut"' : ''}>${lbls[r.m - 1]}${r.estado === 'parcial' ? '<small>parcial</small>' : ''}</th>`).join('')}<th>${ano}</th></tr></thead><tbody>`
+      + linhas.map(l => l.sec
+        ? `<tr class="inaa-sec"><td colspan="14">${l.sec}</td></tr>`
+        : `<tr${l.dest ? ` class="inaa-dest-${l.dest}"` : ''}><td>${l.lbl}${l.dica ? `<span class="inaa-dica" title="${esc(l.dica)}">?</span>` : ''}</td>${l.vals.map((v, i) => M[i].estado === 'futuro' || v == null ? `<td class="ev-zero">—</td>` : `<td${l.cor ? ` style="color:${l.cor(v)}"` : ''}>${l.fmt(v)}</td>`).join('')}<td class="ev-tot"${l.cor && l.tot != null ? ` style="color:${l.cor(l.tot)}"` : ''}>${l.tot == null ? dash : l.fmt(l.tot)}</td></tr>`).join('')
+      + '</tbody>';
+  }
+}
+
+// Linhas da matriz (também usadas no CSV)
+function _inaAnoLinhas(M, P, T) {
+  const brl = v => fmtBRL(v), pc = v => _inaPct(v), dias = v => `${Math.round(v)} d`, int = v => String(v);
+  const corIdx = v => v > 10 ? '#b91c1c' : v > 5 ? '#c2410c' : '#15803d';
+  return [
+    { sec: 'O que venceu no mês' },
+    { lbl: 'Valor vencido', vals: M.map(r => r.V), tot: T.V, fmt: brl },
+    { lbl: 'Parcelas vencidas', vals: M.map(r => r.n), tot: M.reduce((s, r) => s + r.n, 0), fmt: int },
+    { lbl: 'Pago em dia', vals: M.map(r => r.emDia), tot: T.emDia, fmt: brl, cor: () => '#15803d' },
+    { lbl: 'Pago com atraso', vals: M.map(r => r.atraso), tot: T.atraso, fmt: brl, cor: () => '#b45309' },
+    { lbl: 'Em aberto hoje', vals: M.map(r => r.aberto), tot: T.aberto, fmt: brl, cor: () => '#b91c1c', dest: 'red' },
+    { lbl: 'Clientes em aberto', vals: M.map(r => r.cli.size), tot: T.cliAno.size, fmt: int },
+    { sec: 'Índices' },
+    { lbl: 'Índice de inadimplência atual', vals: M.map(r => r.idx), tot: T.idx, fmt: pc, cor: corIdx, dest: 'idx', dica: 'Saldo em aberto hoje ÷ valor que venceu no mês' },
+    { lbl: 'Índice D+30', vals: M.map(r => r.idx30), tot: T.idx30, fmt: pc, cor: corIdx, dica: 'O que seguia sem pagar 30 dias após o vencimento ÷ valor vencido' },
+    { lbl: 'Pontualidade (pago em dia)', vals: M.map(r => r.pont), tot: T.pont, fmt: pc, dica: 'Parte do valor vencido paga até o vencimento' },
+    { lbl: 'Atraso médio dos pagamentos', vals: M.map(r => r.atrMed), tot: T.atrMed, fmt: dias, dica: 'Dias entre o vencimento e o pagamento, só dos pagamentos feitos depois do vencimento, ponderado pelo valor' },
+    { sec: 'Movimento e carteira' },
+    { lbl: 'Entrou em atraso', vals: M.map(r => r.entrada), tot: M.reduce((s, r) => s + r.entrada, 0), fmt: brl, dica: 'Valor que não foi pago até o vencimento' },
+    { lbl: 'Recuperado no mês', vals: M.map(r => r.recuperado), tot: M.reduce((s, r) => s + r.recuperado, 0), fmt: brl, cor: () => '#15803d', dica: 'Pagamentos recebidos no mês de parcelas que já estavam vencidas' },
+    { lbl: 'Carteira vencida no fim do mês', vals: P.map(p => p ? p.vencida : null), tot: T.ultP ? T.ultP.vencida : null, fmt: brl, dest: 'cart' },
+    { lbl: '% da carteira a receber', vals: P.map(p => p ? p.pct : null), tot: T.ultP ? T.ultP.pct : null, fmt: pc },
+    { lbl: 'Clientes com saldo vencido', vals: P.map(p => p ? p.clientes : null), tot: T.ultP ? T.ultP.clientes : null, fmt: int }
+  ];
+}
+
+function inaAnoExportarCsv() {
+  const D = _inaAnoDados;
+  if (!D) { alert('Abra a tela para gerar os dados primeiro.'); return; }
+  const { M, P, ano } = D;
+  const soma = k => M.reduce((s, r) => s + (r[k] || 0), 0);
+  const V = soma('V'), emDia = soma('emDia'), aberto = soma('aberto');
+  const cliAno = new Set(); M.forEach(r => r.cli.forEach(c => cliAno.add(c)));
+  const ultP = [...P].reverse().find(Boolean) || null;
+  const T = { V, emDia, atraso: soma('atraso'), aberto, idx: V ? aberto / V * 100 : null, idx30: soma('base30') ? soma('aberto30') / soma('base30') * 100 : null,
+    pont: V ? emDia / V * 100 : null, atrMed: soma('atrVal') ? soma('atrPond') / soma('atrVal') : null, cliAno, ultP };
+  const num = v => v == null ? '' : (Math.round(v * 100) / 100).toFixed(2).replace('.', ',');
+  const linhas = _inaAnoLinhas(M, P, T).filter(l => !l.sec);
+  const cab = ['Indicador'].concat(MESES_ABR.slice(1), [`Total ${ano}`]);
+  const csv = '﻿' + [cab.join(';')].concat(linhas.map(l => [l.lbl].concat(l.vals.map((v, i) => M[i].estado === 'futuro' ? '' : num(v)), [num(l.tot)]).join(';'))).join('\r\n');
+  const cli = D.cliente ? '_' + getClienteNomePuro(D.cliente) : '';
+  const nome = `Inadimplencia_${ano}${cli}`.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '_').replace(/_+/g, '_') + '.csv';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = nome;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
 }
 
 // Abre a tela de Cobrança já filtrada pelo cliente (todas as pendências em atraso)

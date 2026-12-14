@@ -5509,7 +5509,9 @@ async function fetchAll(table, order='') {
   // disparamos as próximas em blocos simultâneos.
   const limit = 1000;
   const PARALELO = 4;
-  const orderParam = order ? `order=${order}&` : '';
+  // Desempate por id: sem ele, registros com a mesma data podem pular ou
+  // repetir entre as páginas (cada página é uma consulta separada).
+  const orderParam = order ? `order=${order},id&` : '';
   const fEmp = filtroEmpresaQuery(table);
   const pagina = off => sbFetch(table, 'GET', null, `?${orderParam}limit=${limit}&offset=${off}${fEmp}`);
 
@@ -10930,6 +10932,9 @@ function renderLancReceber() {
     { key:'acoes', label:'Ações', get:()=>'', noFilter:true }
   ];
   list = efMount('lancreceber','th-lancreceber-row',colsLR,list,renderLancReceber);
+  // Sem ordenação escolhida no cabeçalho: mais recentes primeiro, para que
+  // o corte de 500 linhas esconda os antigos e não os lançamentos novos.
+  if(!_efState('lancreceber').sortKey) list.sort((a,b)=>(b.dtvenda||b.dtcompra||'').localeCompare(a.dtvenda||a.dtcompra||''));
   window._pdfLists = window._pdfLists || {}; window._pdfLists.lancreceber = list.slice();
   if(!list.length){ tb.innerHTML='<tr><td colspan="13" class="empty-state">Nenhum lançamento encontrado.</td></tr>'; return; }
   const _c = _cortarLista(list, 13);

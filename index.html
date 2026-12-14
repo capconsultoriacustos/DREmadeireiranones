@@ -2331,6 +2331,9 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
           <div class="form-group"><label>NF</label>
             <input type="text" id="lrf-nf" oninput="renderLancReceber()" placeholder="Nº da NF" style="width:120px" />
           </div>
+          <div class="form-group"><label>Romaneio</label>
+            <input type="text" id="lrf-romaneio" oninput="renderLancReceber()" placeholder="Nº do romaneio" style="width:120px" />
+          </div>
           <div style="align-self:flex-end"><button class="btn btn-secondary" onclick="clearLancReceberFiltros()">Limpar</button></div>
         </div>
         <div class="table-scroll"><table><thead><tr id="th-lancreceber-row">
@@ -2412,6 +2415,9 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
           </div>
           <div class="form-group"><label>NF</label>
             <input type="text" id="arf-nf" oninput="renderAReceber()" placeholder="Nº da NF" style="width:120px" />
+          </div>
+          <div class="form-group"><label>Romaneio</label>
+            <input type="text" id="arf-romaneio" oninput="renderAReceber()" placeholder="Nº do romaneio" style="width:120px" />
           </div>
           <div style="align-self:flex-end;display:flex;gap:8px">
             <button class="btn btn-secondary" onclick="clearAReceberFiltros()">Limpar</button>
@@ -2719,6 +2725,15 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
           <div class="form-group"><label>Atraso mínimo (dias)</label>
             <input type="number" min="0" step="1" id="cob-atraso-min" oninput="renderCobranca()" placeholder="0" style="width:120px" />
           </div>
+          <div class="form-group"><label>Romaneio</label>
+            <input type="text" id="cob-romaneio" oninput="renderCobranca()" placeholder="Nº do romaneio" style="width:120px" />
+          </div>
+          <div class="form-group"><label>Valor Mín. (R$)</label>
+            <input type="number" min="0" step="0.01" id="cob-valor-min" oninput="renderCobranca()" placeholder="0,00" style="width:120px" />
+          </div>
+          <div class="form-group"><label>Valor Máx. (R$)</label>
+            <input type="number" min="0" step="0.01" id="cob-valor-max" oninput="renderCobranca()" placeholder="0,00" style="width:120px" />
+          </div>
           <div style="align-self:flex-end;display:flex;gap:8px">
             <button class="btn btn-secondary" onclick="clearCobrancaFiltros()">Limpar</button>
           </div>
@@ -2823,6 +2838,9 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
           </div>
           <div class="form-group"><label>NF</label>
             <input type="text" id="recf-nf" oninput="renderRecebido()" placeholder="Nº da NF" style="width:120px" />
+          </div>
+          <div class="form-group"><label>Romaneio</label>
+            <input type="text" id="recf-romaneio" oninput="renderRecebido()" placeholder="Nº do romaneio" style="width:120px" />
           </div>
           <div style="align-self:flex-end"><button class="btn btn-secondary" onclick="clearRecebidoFiltros()">Limpar</button></div>
         </div>
@@ -3567,76 +3585,35 @@ td.lr-edit input { width:100%; min-width:90px; padding:4px 6px; font-size:12px; 
         </div>
       </div>
 
-      <!-- Gráfico: Contas a Pagar x Receber -->
-      <div class="card">
-        <div class="card-title">Contas a Pagar x Receber (Jan–Dez)</div>
-        <div id="chart-pagar-subtitulo" style="font-size:11px;color:#a8a29e;margin-top:-10px;margin-bottom:10px;"></div>
-        <div class="chart-wrap"><canvas id="chart-pagar"></canvas></div>
-      </div>
-
-      <!-- Gráficos: análise por forma de pagamento / recebimento -->
-      <div class="grid2" style="margin-bottom:20px;">
-        <div class="card">
-          <div class="card-title">Análise por Forma de Pagamento</div>
-          <div id="chart-forma-pag-sub" style="font-size:11px;color:#a8a29e;margin-top:-10px;margin-bottom:10px;"></div>
-          <div class="chart-wrap"><canvas id="chart-forma-pag"></canvas></div>
-        </div>
-        <div class="card">
-          <div class="card-title">Análise por Forma de Recebimento</div>
-          <div id="chart-forma-rec-sub" style="font-size:11px;color:#a8a29e;margin-top:-10px;margin-bottom:10px;"></div>
-          <div class="chart-wrap"><canvas id="chart-forma-rec"></canvas></div>
-        </div>
-      </div>
-
-      <!-- KPIs r&#225;pidos (Indicadores de Prazo / Saldo por Conta) -->
-      <div class="grid4" id="dash-kpis-bottom" style="margin-bottom:20px;"></div>
-
-
-
-      <!-- CALENDÁRIO MENSAL -->
+      <!-- Meta de vendas x Vendido acumulado (mês) -->
       <div class="card" style="margin-bottom:20px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-          <div class="card-title" style="margin:0;">Calendário de Vencimentos</div>
-          <div style="font-size:12px;color:#a8a29e;" id="cal-label-mes">Selecione um mês no filtro acima</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding:8px 12px;background:#faf9f8;border-radius:8px;">
-          <span style="font-size:11px;color:#a8a29e;font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Mostrar:</span>
-          <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;">
-            <input type="checkbox" id="cal-show-apagar" checked onchange="renderCalendario()" /> <span class="venc-badge-pend" style="font-size:10px;">A Pagar</span>
-          </label>
-          <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;">
-            <input type="checkbox" id="cal-show-pago" checked onchange="renderCalendario()" /> <span class="venc-badge-pago" style="font-size:10px;">Pago</span>
-          </label>
-          <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;">
-            <input type="checkbox" id="cal-show-areceber" checked onchange="renderCalendario()" /> <span style="background:#dbeafe;color:#1e6fad;font-size:10px;font-weight:600;padding:2px 7px;border-radius:5px;">◈ A Receber</span>
-          </label>
-          <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;">
-            <input type="checkbox" id="cal-show-recebido" checked onchange="renderCalendario()" /> <span style="background:#dcfce7;color:#166534;font-size:10px;font-weight:600;padding:2px 7px;border-radius:5px;">★ Recebido</span>
-          </label>
-          <button class="btn btn-secondary btn-sm" onclick="calMostrarSoPendentes()" style="margin-left:auto;">Só o que falta (Pagar/Receber)</button>
-          <button class="btn btn-secondary btn-sm" onclick="calMostrarTodos()">Mostrar tudo</button>
-        </div>
-        <div class="cal-wrap">
-          <div class="cal-header">
-            <div class="cal-header-day">Dom</div>
-            <div class="cal-header-day">Seg</div>
-            <div class="cal-header-day">Ter</div>
-            <div class="cal-header-day">Qua</div>
-            <div class="cal-header-day">Qui</div>
-            <div class="cal-header-day">Sex</div>
-            <div class="cal-header-day">Sáb</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:4px;">
+          <div class="card-title" style="margin:0;">📈 Vendas Acumuladas x Meta <span id="md-titulo-periodo" style="font-weight:400;color:#a8a29e;font-size:12px;"></span></div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label style="margin:0;font-size:12px;white-space:nowrap;">Distribuir meta por</label>
+            <select id="md-base" onchange="localStorage.setItem('nones_meta_dia_base', this.value); renderMetaDiaria();" style="width:190px;padding:6px 10px;font-size:13px;">
+              <option value="uteis">Dias úteis (seg a sex)</option>
+              <option value="segsab">Segunda a sábado</option>
+              <option value="corridos">Dias corridos</option>
+            </select>
           </div>
-          <div class="cal-grid" id="cal-grid"></div>
         </div>
-        <div style="margin-top:12px;padding-top:10px;border-top:1px solid #faf9f7;font-size:11px;color:#a8a29e;display:flex;gap:16px;flex-wrap:wrap;">
-          <span><span class="venc-badge-pend" style="font-size:10px;">A Pagar</span> Lançamentos pendentes</span>
-          <span><span class="venc-badge-pago" style="font-size:10px;">Pago</span> Lançamentos pagos</span>
-          <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:12px;height:12px;border-radius:3px;background:#f5f4f2;border:1.5px solid #ea580c;display:inline-block"></span> Dia atual</span>
-          <span><span style="background:#dbeafe;color:#1e6fad;font-size:10px;font-weight:600;padding:2px 7px;border-radius:5px;">◈ A Receber</span> Previsão de recebimento</span>
-          <span><span style="background:#dcfce7;color:#166534;font-size:10px;font-weight:600;padding:2px 7px;border-radius:5px;">★ Recebido</span> Já recebido</span>
-          <span style="color:#57534e;font-style:italic;">Clique em um dia para ver os detalhes</span>
-        </div>
+        <div id="md-sub" style="font-size:11px;color:#a8a29e;margin-bottom:10px;"></div>
+        <div class="chart-wrap" style="height:300px;"><canvas id="chart-meta-diaria"></canvas></div>
       </div>
+
+      <!-- Tabela diária: meta x realizado -->
+      <div class="card" style="margin-bottom:20px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div class="card-title" style="margin:0;">📋 Meta x Vendido por Dia <span id="md-tab-periodo" style="font-weight:400;color:#a8a29e;font-size:12px;"></span></div>
+          <button class="btn btn-secondary" style="padding:6px 14px;font-size:12px;" onclick="imprimirMetaDiaria()">🖨️ Imprimir</button>
+        </div>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Dia</th><th>Meta Dia</th><th>Valor Dia</th><th>Meta Acumulada</th><th>Vendido Acumulado</th><th>% Atingido (Acum.)</th></tr></thead>
+          <tbody id="tb-meta-diaria"></tbody>
+        </table></div>
+      </div>
+
 
       <!-- Faturamento / Recebimentos (oculto a pedido) -->
       <div class="grid2" style="display:none">
@@ -8645,7 +8622,7 @@ async function clearMeta(type) {
   const totalSaldo = db.bancos.reduce((s,b) => s + getBancoSaldo(b), 0);
   const totalSaldoCls = totalSaldo >= 0 ? 'saldo-positivo' : 'saldo-negativo';
 
-  document.getElementById('dash-kpis-bottom').innerHTML += `
+  (document.getElementById('dash-kpis-bottom')||{}).innerHTML += `
     <div class="card" style="grid-column:1/-1;padding:14px 16px;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
         <div class="kpi-section-title" style="color:#ea580c;background:#f5f4f2;border-left:3px solid #ea580c;margin:0;">🏦 Saldo por Conta</div>
@@ -9053,7 +9030,7 @@ function renderDashboard() {
         rotQuitado:'Recebido', quitado:totalRecebido, relQuitado:'recebido', corQuitado:'#16a34a',
         rotSoma:'Falta a Receber/Recebido', relSoma:'faltareceber' })}
     </div>`;
-  document.getElementById('dash-kpis-bottom').innerHTML = `
+  (document.getElementById('dash-kpis-bottom')||{}).innerHTML = `
     <div class="card" style="grid-column:1/-1;padding:14px 16px;">
       <div class="kpi-section-title" style="color:#ea580c;background:#f5f4f2;border-left:3px solid #ea580c;">⏱️ Indicadores de Prazo</div>
       <div class="kpi-cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
@@ -9077,7 +9054,7 @@ function renderDashboard() {
   const totalSaldo = db.bancos.reduce((s,b) => s + getBancoSaldo(b), 0);
   const totalSaldoCls = totalSaldo >= 0 ? 'saldo-positivo' : 'saldo-negativo';
 
-  document.getElementById('dash-kpis-bottom').innerHTML += `
+  (document.getElementById('dash-kpis-bottom')||{}).innerHTML += `
     <div class="card" style="grid-column:1/-1;padding:14px 16px;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
         <div class="kpi-section-title" style="color:#ea580c;background:#f5f4f2;border-left:3px solid #ea580c;margin:0;">🏦 Saldo por Conta</div>
@@ -9455,6 +9432,7 @@ async function salvarMetasDre() {
   }
   closeModal('modal-metas-dre');
   renderMetasGauges();
+  renderMetaDiaria();
   alert('✅ Metas do DRE salvas.');
 }
 
@@ -9599,6 +9577,7 @@ function renderDashCharts() {
   if (pagarSub) pagarSub.textContent = prodFiltro ? `Produto (Pagar/Compras): ${prodLabel} — A Receber não é filtrado por produto` : '';
 
   renderGraficosFormas(ano, mesFiltro);
+  renderMetaDiaria();
 }
 
 // ══════════════════════════════════════════════════════════
@@ -9683,6 +9662,203 @@ function renderGraficosFormas(ano, mesFiltro) {
 }
 
 
+
+
+// ══════════════════════════════════════════════════════════
+// META DE VENDAS x VENDIDO ACUMULADO (DIA A DIA)
+// Período: Ano/Mês do "Filtro dos Gráficos" (sem mês escolhido = mês atual).
+// Meta do mês: a meta de Venda cadastrada em "Definir Metas" (DRE).
+// Venda do dia: mesma regra do velocímetro "Venda" — lançamentos pela data
+// da venda (competência) que caem no 1º grupo de entrada do DRE. Assim o
+// acumulado do último dia bate com o valor do velocímetro.
+// ══════════════════════════════════════════════════════════
+const _DIAS_SEM = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+
+function _vendaPorDiaMes(ano, mes) {
+  const nDias = new Date(ano, mes, 0).getDate();
+  const out = Array(nDias + 1).fill(0);
+  if (!db.dre_grupos || !db.dre_grupos.length) return out;
+  const grupos = [...db.dre_grupos].sort((a,b)=>(a.ordem||0)-(b.ordem||0));
+  const gruposValor = grupos.filter(g => g.tipo === 'entrada' || g.tipo === 'saida');
+  const grupoBase = gruposValor.find(g => g.tipo === 'entrada') || gruposValor[0];
+  if (!grupoBase) return out;
+  const somenteClassEl = document.getElementById('dre-somente-classificados');
+  const somenteClass = somenteClassEl ? somenteClassEl.checked : false;
+  const prefixo = `${ano}-${String(mes).padStart(2,'0')}-`;
+  db.lancreceber.forEach(l => {
+    const dtRef = l.dtvenda || l.dtcompra; if (!dtRef || !dtRef.startsWith(prefixo)) return;
+    const prodObj = db.prodvenda.find(x => x.id === l.prod);
+    const catId = l.cat_dre || (prodObj ? prodObj.cat : null);
+    if (!catId && somenteClass) return;
+    let grupoId = catId ? getDreCatGrupo(catId) : null;
+    if (!grupoId && !somenteClass) grupoId = grupoBase.id;
+    if (grupoId !== grupoBase.id) return;
+    out[parseInt(dtRef.slice(8,10))] += (l.valor||0) * dreSinalCat(catId, grupoId);
+  });
+  db.lancamentos.forEach(l => {
+    const dtRef = l.dtcompra; if (!dtRef || !dtRef.startsWith(prefixo)) return;
+    const prodObj = db.produtos.find(x => x.id === l.prod);
+    const catId = l.cat_dre || (prodObj ? prodObj.cat : null);
+    const grupoId = catId ? getDreCatGrupo(catId) : null;
+    if (grupoId !== grupoBase.id) return;
+    out[parseInt(dtRef.slice(8,10))] += (l.valor||0) * dreSinalCat(catId, grupoId);
+  });
+  return out;
+}
+
+function _calcMetaDiaria() {
+  const hojeD = new Date();
+  const ano = parseInt((document.getElementById('dash-ano')||{}).value) || hojeD.getFullYear();
+  const mes = parseInt((document.getElementById('dash-mes')||{}).value) || (hojeD.getMonth() + 1);
+  const baseEl = document.getElementById('md-base');
+  if (baseEl && !baseEl.dataset.init) {
+    baseEl.dataset.init = '1';
+    const salvo = localStorage.getItem('nones_meta_dia_base');
+    if (salvo) baseEl.value = salvo;
+  }
+  const base = baseEl ? baseEl.value : 'uteis';
+  const nDias = new Date(ano, mes, 0).getDate();
+  const contaDia = d => {
+    const ds = new Date(ano, mes - 1, d).getDay();
+    if (base === 'uteis') return ds >= 1 && ds <= 5;
+    if (base === 'segsab') return ds >= 1;
+    return true;
+  };
+  let nBase = 0; for (let d = 1; d <= nDias; d++) if (contaDia(d)) nBase++;
+  const mm = (dreMetas[ano] || {})[mes];
+  const metaMes = mm ? (parseFloat(mm.venda) || 0) : 0;
+  const metaPorDia = nBase ? metaMes / nBase : 0;
+  const venda = _vendaPorDiaMes(ano, mes);
+  const hojeStr = today();
+  const linhas = [];
+  let metaAc = 0, vendAc = 0;
+  for (let d = 1; d <= nDias; d++) {
+    const dataStr = `${ano}-${String(mes).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const metaDia = contaDia(d) ? metaPorDia : 0;
+    metaAc += metaDia; vendAc += venda[d];
+    linhas.push({ d, dataStr, sem: _DIAS_SEM[new Date(ano, mes - 1, d).getDay()],
+      metaDia, valorDia: venda[d], metaAc, vendAc, futuro: dataStr > hojeStr,
+      pct: metaAc > 0 ? (vendAc / metaAc) * 100 : null });
+  }
+  return { ano, mes, base, nBase, metaMes, linhas };
+}
+
+function _corPctMeta(p) {
+  if (p == null) return '#a8a29e';
+  return p >= 100 ? '#16a34a' : (p >= 80 ? '#d97706' : '#dc2626');
+}
+
+function renderMetaDiaria() {
+  const tb = document.getElementById('tb-meta-diaria');
+  const canvasEl = document.getElementById('chart-meta-diaria');
+  if (!tb && !canvasEl) return;
+  const D = _calcMetaDiaria();
+  window._metaDiaDados = D;
+  const periodo = `— ${meses[D.mes]}/${D.ano}`;
+  const t1 = document.getElementById('md-titulo-periodo'); if (t1) t1.textContent = periodo;
+  const t2 = document.getElementById('md-tab-periodo'); if (t2) t2.textContent = periodo;
+  const baseTxt = { uteis:'dias úteis (seg a sex)', segsab:'dias de segunda a sábado', corridos:'dias corridos' }[D.base];
+  const sub = document.getElementById('md-sub');
+  if (sub) sub.innerHTML = D.metaMes > 0
+    ? `Meta do mês: <strong>${fmtBRL(D.metaMes)}</strong> · dividida em ${D.nBase} ${baseTxt} · vendas pela data da competência`
+    : `Sem meta de Venda cadastrada para ${meses[D.mes]}/${D.ano}. <a href="#" onclick="abrirModalMetasDre();return false;" style="color:#ea580c;font-weight:600">Definir metas</a>`;
+
+  // Gráfico de linhas
+  if (canvasEl && typeof Chart !== 'undefined') {
+    if (charts['chart-meta-diaria']) charts['chart-meta-diaria'].destroy();
+    const labels = D.linhas.map(l => String(l.d));
+    const vendido = D.linhas.map(l => l.futuro ? null : l.vendAc);
+    const datasets = [
+      { label:'Vendido acumulado', data: vendido, borderColor:'#2563eb', backgroundColor:'rgba(37,99,235,0.10)',
+        borderWidth:2.5, pointRadius:2.5, pointHoverRadius:5, tension:0.25, fill:true, spanGaps:false }
+    ];
+    if (D.metaMes > 0) datasets.push({ label:'Meta acumulada', data: D.linhas.map(l => l.metaAc), borderColor:'#ea580c',
+      backgroundColor:'transparent', borderWidth:2, borderDash:[6,4], pointRadius:0, pointHoverRadius:4, tension:0, fill:false });
+    charts['chart-meta-diaria'] = new Chart(canvasEl.getContext('2d'), {
+      type:'line',
+      data:{ labels, datasets },
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        interaction:{ mode:'index', intersect:false },
+        plugins:{
+          legend:{ labels:{ color:'#57534e', font:{ size:12 } } },
+          tooltip:{ callbacks:{
+            title: it => { const l = D.linhas[it[0].dataIndex]; return `${l.sem}, ${fmtDate(l.dataStr)}`; },
+            label: c => `${c.dataset.label}: ${fmtBRL(c.parsed.y)}`,
+            afterBody: it => { const l = D.linhas[it[0].dataIndex]; return (l.pct != null && !l.futuro) ? `Atingido: ${l.pct.toFixed(1).replace('.',',')}%` : ''; }
+          } }
+        },
+        scales:{
+          x:{ title:{ display:true, text:'Dia do mês', color:'#a8a29e', font:{ size:11 } }, ticks:{ color:'#a8a29e' }, grid:{ color:'#f5f4f2' } },
+          y:{ beginAtZero:true, ticks:{ color:'#a8a29e', callback:v => v.toLocaleString('pt-BR') }, grid:{ color:'#f5f4f2' } }
+        }
+      }
+    });
+  }
+
+  // Tabela
+  if (tb) {
+    const vazio = '<span style="color:#d6d3d1">—</span>';
+    const mono = 'font-family:DM Mono,monospace;';
+    let html = D.linhas.map(l => {
+      const hoje = l.dataStr === today();
+      const pct = (l.pct != null && !l.futuro)
+        ? `<strong style="color:${_corPctMeta(l.pct)}">${l.pct.toFixed(1).replace('.',',')}%</strong>` : vazio;
+      return `<tr style="${hoje ? 'background:#fff7ed;' : ''}${l.futuro ? 'color:#a8a29e;' : ''}">
+        <td>${String(l.d).padStart(2,'0')} <span style="color:#a8a29e;font-size:11px">${l.sem}</span>${hoje ? ' <span class="badge badge-yellow" style="font-size:10px">Hoje</span>' : ''}</td>
+        <td style="${mono}">${l.metaDia ? fmtBRL(l.metaDia) : vazio}</td>
+        <td style="${mono}">${l.futuro ? vazio : (l.valorDia ? fmtBRL(l.valorDia) : fmtBRL(0))}</td>
+        <td style="${mono}">${D.metaMes > 0 ? fmtBRL(l.metaAc) : vazio}</td>
+        <td style="${mono}">${l.futuro ? vazio : fmtBRL(l.vendAc)}</td>
+        <td>${pct}</td></tr>`;
+    }).join('');
+    const ult = D.linhas[D.linhas.length - 1];
+    const tot = ult ? ult.vendAc : 0;
+    const pctMes = D.metaMes > 0 ? (tot / D.metaMes) * 100 : null;
+    html += `<tr style="font-weight:700;background:#f5f4f2">
+      <td>Total do mês</td><td style="${mono}">${D.metaMes > 0 ? fmtBRL(D.metaMes) : vazio}</td>
+      <td style="${mono}">${fmtBRL(tot)}</td><td style="${mono}">${D.metaMes > 0 ? fmtBRL(D.metaMes) : vazio}</td>
+      <td style="${mono}">${fmtBRL(tot)}</td>
+      <td>${pctMes != null ? `<span style="color:${_corPctMeta(pctMes)}">${pctMes.toFixed(1).replace('.',',')}% da meta do mês</span>` : vazio}</td></tr>`;
+    tb.innerHTML = html;
+  }
+}
+
+function imprimirMetaDiaria() {
+  const D = window._metaDiaDados || _calcMetaDiaria();
+  const f = v => fmtBRL(v);
+  const pctTxt = p => p == null ? '—' : p.toFixed(1).replace('.',',') + '%';
+  const baseTxt = { uteis:'dias úteis (seg a sex)', segsab:'segunda a sábado', corridos:'dias corridos' }[D.base];
+  const linhas = D.linhas.map(l => `<tr${l.futuro ? ' class="fut"' : ''}>
+    <td>${String(l.d).padStart(2,'0')}/${String(D.mes).padStart(2,'0')} ${l.sem}</td>
+    <td>${l.metaDia ? f(l.metaDia) : '—'}</td>
+    <td>${l.futuro ? '—' : f(l.valorDia)}</td>
+    <td>${D.metaMes > 0 ? f(l.metaAc) : '—'}</td>
+    <td>${l.futuro ? '—' : f(l.vendAc)}</td>
+    <td style="color:${l.futuro ? '#999' : _corPctMeta(l.pct)};font-weight:700">${l.futuro ? '—' : pctTxt(l.pct)}</td></tr>`).join('');
+  const ult = D.linhas[D.linhas.length - 1];
+  const tot = ult ? ult.vendAc : 0;
+  const w = window.open('', '_blank');
+  if (!w) { alert('O navegador bloqueou a janela de impressão. Libere pop-ups para este site e tente de novo.'); return; }
+  w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Meta x Vendido — ${meses[D.mes]} ${D.ano}</title>
+  <style>
+    body{font-family:Arial,sans-serif;color:#1c1917;margin:24px;font-size:12px}
+    h1{font-size:18px;margin:0 0 4px} .sub{color:#57534e;margin-bottom:14px}
+    table{width:100%;border-collapse:collapse}
+    th,td{border:1px solid #d6d3d1;padding:5px 8px;text-align:right}
+    th:first-child,td:first-child{text-align:left}
+    th{background:#f5f4f2;font-size:11px;text-transform:uppercase}
+    tr.fut td{color:#a8a29e} tr.tot td{font-weight:700;background:#f5f4f2}
+    @media print{body{margin:10mm}}
+  </style></head><body>
+  <h1>Meta x Vendido por Dia — ${meses[D.mes]}/${D.ano}</h1>
+  <div class="sub">Meta do mês: <strong>${D.metaMes > 0 ? f(D.metaMes) : 'não cadastrada'}</strong>${D.metaMes > 0 ? ` · dividida em ${D.nBase} ${baseTxt}` : ''} · Emitido em ${new Date().toLocaleString('pt-BR')}</div>
+  <table><thead><tr><th>Dia</th><th>Meta Dia</th><th>Valor Dia</th><th>Meta Acumulada</th><th>Vendido Acumulado</th><th>% Atingido (Acum.)</th></tr></thead>
+  <tbody>${linhas}<tr class="tot"><td>Total do mês</td><td>${D.metaMes > 0 ? f(D.metaMes) : '—'}</td><td>${f(tot)}</td><td>${D.metaMes > 0 ? f(D.metaMes) : '—'}</td><td>${f(tot)}</td><td>${D.metaMes > 0 ? pctTxt(tot / D.metaMes * 100) : '—'}</td></tr></tbody></table>
+  <script>window.onload=function(){window.print();}<\/script>
+  </body></html>`);
+  w.document.close();
+}
 
 // ══════════════════════════════════════════
 // CALENDÁRIO MENSAL DASHBOARD
@@ -10890,6 +11066,7 @@ function renderLancReceber() {
   const valorMin = document.getElementById('lrf-valor-min') ? parseFloat(document.getElementById('lrf-valor-min').value) : NaN;
   const valorMax = document.getElementById('lrf-valor-max') ? parseFloat(document.getElementById('lrf-valor-max').value) : NaN;
   const nfLR = document.getElementById('lrf-nf') ? document.getElementById('lrf-nf').value.trim().toLowerCase() : '';
+  const romLR = document.getElementById('lrf-romaneio') ? document.getElementById('lrf-romaneio').value.trim().toLowerCase() : '';
   const tipoDocLR = document.getElementById('lrf-tipodoc') ? document.getElementById('lrf-tipodoc').value : '';
   const tb=document.getElementById('tb-lancreceber');
   let list=db.lancreceber.filter(l=>{
@@ -10911,6 +11088,7 @@ function renderLancReceber() {
     if(!isNaN(valorMin) && (l.valor||0) < valorMin) return false;
     if(!isNaN(valorMax) && (l.valor||0) > valorMax) return false;
     if(nfLR && !String(l.nf||'').toLowerCase().includes(nfLR)) return false;
+    if(romLR && !String(l.romaneio||'').toLowerCase().includes(romLR)) return false;
     if(!clienteBate(l.cliente, (document.getElementById('lrf-cli-busca')||{}).value||'')) return false;
     if(tipoDocLR && getClienteDocTipo(l.cliente) !== tipoDocLR) return false;
     return true;
@@ -10965,7 +11143,7 @@ function renderLancReceber() {
   }).join('');
 }
 function clearLancReceberFiltros() {
-  ['lrf-mes','lrf-ano','lrf-cliente','lrf-recebido','lrf-categoria','lrf-data','lrf-data-de','lrf-data-ate','lrf-valor-min','lrf-valor-max','lrf-nf','lrf-tipodoc','lrf-cli-busca'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  ['lrf-mes','lrf-ano','lrf-cliente','lrf-recebido','lrf-categoria','lrf-data','lrf-data-de','lrf-data-ate','lrf-valor-min','lrf-valor-max','lrf-nf','lrf-romaneio','lrf-tipodoc','lrf-cli-busca'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
   const tipoDataEl = document.getElementById('lrf-tipo-data'); if (tipoDataEl) tipoDataEl.value = 'venda';
   renderLancReceber();
 }
@@ -11176,6 +11354,7 @@ function renderAReceber() {
   const situacaoR=document.getElementById('arf-situacao') ? document.getElementById('arf-situacao').value : '';
   const tipoRecF=document.getElementById('arf-tipo-pag') ? document.getElementById('arf-tipo-pag').value : '';
   const nfAR=document.getElementById('arf-nf') ? document.getElementById('arf-nf').value.trim().toLowerCase() : '';
+  const romAR = document.getElementById('arf-romaneio') ? document.getElementById('arf-romaneio').value.trim().toLowerCase() : '';
   const tb=document.getElementById('tb-areceber');
   let list=getParcelasReceber(false);
   list=list.filter(p=>{
@@ -11205,6 +11384,7 @@ function renderAReceber() {
       else if (p.tipoPag !== tipoRecF) return false;
     }
     if(nfAR && !String(p.nf||'').toLowerCase().includes(nfAR)) return false;
+    if(romAR && !String(p.romaneio||'').toLowerCase().includes(romAR)) return false;
     if(!clienteBate(p.cliente, (document.getElementById('arf-cli-busca')||{}).value||'')) return false;
     return true;
   });
@@ -11288,7 +11468,7 @@ function _parcialAReceber(p) {
   return `<br><small style="color:#16a34a;font-size:11px">recebido ${fmtBRL(pago)} · saldo ${fmtBRL(saldo)}</small>`;
 }
 function clearAReceberFiltros() {
-  ['arf-mes','arf-ano','arf-cliente','arf-categoria','arf-data','arf-data-de','arf-data-ate','arf-valor-min','arf-valor-max','arf-situacao','arf-tipo-pag','arf-nf','arf-cli-busca'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  ['arf-mes','arf-ano','arf-cliente','arf-categoria','arf-data','arf-data-de','arf-data-ate','arf-valor-min','arf-valor-max','arf-situacao','arf-tipo-pag','arf-nf','arf-romaneio','arf-cli-busca'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
   renderAReceber();
 }
 function marcarRecebido(id, parcIdx) {
@@ -11386,6 +11566,7 @@ function renderRecebido() {
   const dataVenda=document.getElementById('recf-data-venda').value;
   const tipoRecFR=document.getElementById('recf-tipo-pag') ? document.getElementById('recf-tipo-pag').value : '';
   const nfREC=document.getElementById('recf-nf') ? document.getElementById('recf-nf').value.trim().toLowerCase() : '';
+  const romREC = document.getElementById('recf-romaneio') ? document.getElementById('recf-romaneio').value.trim().toLowerCase() : '';
   const tb=document.getElementById('tb-recebido');
   let list=getParcelasReceber(true);
   list=list.filter(p=>{
@@ -11399,6 +11580,7 @@ function renderRecebido() {
       else if (p.tipoPag !== tipoRecFR) return false;
     }
     if(nfREC && !String(p.nf||'').toLowerCase().includes(nfREC)) return false;
+    if(romREC && !String(p.romaneio||'').toLowerCase().includes(romREC)) return false;
     if(!clienteBate(p.cliente, (document.getElementById('recf-cli-busca')||{}).value||'')) return false;
     if(!dataVenc && !dataRec && !dataVenda) {
       const dateRef=p.venc||p.dtvenda;
@@ -11463,7 +11645,7 @@ function renderRecebido() {
   }).join('');
 }
 function clearRecebidoFiltros() {
-  ['recf-mes','recf-ano','recf-cliente','recf-categoria','recf-data-venc','recf-data-rec','recf-data-venda','recf-tipo-pag','recf-nf','recf-cli-busca'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  ['recf-mes','recf-ano','recf-cliente','recf-categoria','recf-data-venc','recf-data-rec','recf-data-venda','recf-tipo-pag','recf-nf','recf-romaneio','recf-cli-busca'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
   renderRecebido();
 }
 
@@ -20122,7 +20304,7 @@ function navMesCobranca(passo) {
   renderCobranca();
 }
 function clearCobrancaFiltros() {
-  ['cob-cliente','cob-codigo','cob-busca','cob-atraso-min','cob-tipodoc'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  ['cob-cliente','cob-codigo','cob-busca','cob-atraso-min','cob-tipodoc','cob-romaneio','cob-valor-min','cob-valor-max'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
   document.getElementById('cob-situacao').value = 'atraso';
   document.getElementById('cob-escopo').value = 'mes';
   document.getElementById('cob-ano').value = new Date().getFullYear();
@@ -20756,6 +20938,9 @@ function renderCobranca() {
   const codFiltro = normText((document.getElementById('cob-codigo') || {}).value || '');
   const atrasoMin = parseInt(document.getElementById('cob-atraso-min').value);
   const tipoDocCob = document.getElementById('cob-tipodoc') ? document.getElementById('cob-tipodoc').value : '';
+  const romCob = ((document.getElementById('cob-romaneio') || {}).value || '').trim().toLowerCase();
+  const valorMinCob = parseFloat((document.getElementById('cob-valor-min') || {}).value);
+  const valorMaxCob = parseFloat((document.getElementById('cob-valor-max') || {}).value);
 
   const ini = mes === 0 ? `${ano}-01-01` : `${ano}-${String(mes).padStart(2,'0')}-01`;
   const fim = mes === 0 ? `${ano}-12-31`
@@ -20768,6 +20953,10 @@ function renderCobranca() {
     if (cliente && p.cliente !== cliente) return false;
     if (codFiltro && !normText(getClienteCodigo(p.cliente)).includes(codFiltro)) return false;
     if (tipoDocCob && getClienteDocTipo(p.cliente) !== tipoDocCob) return false;
+    if (romCob && !String(p.romaneio || '').toLowerCase().includes(romCob)) return false;
+    // Valor da parcela (coluna "Valor")
+    if (!isNaN(valorMinCob) && (p.valParc || 0) < valorMinCob - 0.005) return false;
+    if (!isNaN(valorMaxCob) && (p.valParc || 0) > valorMaxCob + 0.005) return false;
     if (_cobEmAdvogado(p.lancId, p.parcIdx)) return false;   // está com o advogado
     // Saldo zerado = parcela paga: nunca aparece na cobrança.
     if (p.valParc - cobTotalBaixas(p.lancId, p.parcIdx) <= 0.005) return false;
